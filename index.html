@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101f36">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Éco Révisions · 1re STMG</title>
+<style>
+:root{
+  --bg:#eef2f7;
+  --surface:#ffffff;
+  --surface-2:#f7f8fc;
+  --text:#112031;
+  --muted:#5c6b7b;
+  --line:#d9e0ea;
+  --navy:#101f36;
+  --navy-2:#163151;
+  --red:#e63946;
+  --red-dark:#b71f2d;
+  --gold:#f0b44c;
+  --green:#2f9e44;
+  --teal:#2f7b7c;
+  --shadow:0 12px 34px rgba(17,32,49,.08);
+  --radius:22px;
+  --phone:860px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:linear-gradient(180deg,#f8fafc 0%,#ecf1f6 220px,#eef2f7 100%);
+  color:var(--text);
+  font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  overflow-wrap:anywhere;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+img{max-width:100%;display:block}
+#app{max-width:var(--phone);margin:0 auto;padding:18px 16px 110px}
+.screen{display:flex;flex-direction:column;gap:16px}
+.card,.panel,.hero,.module,.chapter-card,.stat,.question-card,.flash-wrap,.doc-card,.case-nav,.section-card,.install-card,.progress-card,.theme-card,.lesson-hero,.activity-card,.empty-card{
+  background:var(--surface);
+  border:1px solid rgba(16,31,54,.06);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.app-top{
+  position:sticky;top:0;z-index:12;margin:0 -16px 14px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;
+  background:rgba(248,250,252,.84);backdrop-filter:blur(14px);border-bottom:1px solid rgba(16,31,54,.06);
+}
+.topbar{display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.brand-mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--red),#ff7b54);display:grid;place-items:center;box-shadow:0 10px 24px rgba(230,57,70,.24)}
+.brand-mark svg{width:28px;height:28px}
+.brand-text{min-width:0}
+.brand-title{font-size:30px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.brand-sub{font-size:13px;color:var(--muted)}
+.top-actions{display:flex;gap:10px}
+.icon-btn,.ghost-btn,.answer-btn,.chip-btn,.small-btn,.nav-answer,.activity-main-btn,.tab-btn,.topic-pill,.activity-list-btn{
+  appearance:none;border:0;background:var(--surface);color:var(--text)
+}
+.icon-btn{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;border:1px solid rgba(16,31,54,.08);box-shadow:0 8px 18px rgba(16,31,54,.07)}
+.icon-btn svg{width:21px;height:21px;stroke:var(--text)}
+.hero{overflow:hidden;background:linear-gradient(140deg,#0f2742 0%,#19385d 35%,#203b62 60%,#f1b548 130%);color:#fff}
+.hero-media{position:relative;padding:18px}
+.hero-overlay{display:grid;grid-template-columns:1.25fr .9fr;gap:12px;align-items:end;min-height:220px}
+.hero-copy{align-self:start;padding-top:8px}
+.kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.13);font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.hero h1{margin:14px 0 10px;font-size:40px;line-height:1.02;letter-spacing:-.04em}
+.hero p{margin:0;color:rgba(255,255,255,.86);font-size:15px;max-width:36ch}
+.hero-figure{align-self:end;justify-self:end;width:min(100%,295px)}
+.quick-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{padding:14px 14px 13px;background:linear-gradient(180deg,#fff 0%,#f8fbff 100%)}
+.stat-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.stat-icon{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:#edf3fd;color:#355982;flex:none}
+.stat strong{font-size:26px;line-height:1}
+.stat span{display:block;font-size:13px;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px}
+.section-head h2,.section-head h3,.panel h2,.panel h3{margin:0}
+.section-head p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.chapters{display:flex;flex-direction:column;gap:14px}
+.chapter-card{overflow:hidden;display:grid;grid-template-columns:140px 1fr;gap:0;min-height:150px}
+.chapter-cover{background:linear-gradient(135deg,#14263f,#203d63);display:flex;align-items:stretch;justify-content:center;padding:10px}
+.chapter-cover .illustration{width:100%;height:auto;border-radius:18px;overflow:hidden}
+.chapter-info{padding:16px;display:flex;flex-direction:column;gap:10px}
+.chapter-meta{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.label{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:#fce9ec;color:var(--red-dark)}
+.valid-pill{padding:7px 10px;border-radius:999px;background:#eaf8ee;color:var(--green);font-weight:800;font-size:12px}
+.chapter-title{font-size:29px;line-height:1.08;letter-spacing:-.035em;margin:0}
+.chapter-sub{margin:0;color:var(--muted);font-size:14px}
+.progress-line{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.bar{height:10px;border-radius:999px;background:#e2e8f0;overflow:hidden}
+.bar > span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--green),#6ed38b)}
+.theme-card,.install-card,.progress-card,.activity-card,.section-card,.question-card,.flash-wrap,.doc-card{padding:16px}
+.theme-card{background:linear-gradient(180deg,#fff,#f7f9fc)}
+.theme-card h3{font-size:20px}
+.install-card p,.progress-card p,.activity-card p,.theme-card p,.question-card p,.flash-wrap p,.doc-card p,.panel p,.section-card p{margin:.35rem 0 0}
+.activity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.activity-list-btn,.activity-card{display:flex;align-items:center;gap:14px;padding:14px;border-radius:20px;text-align:left}
+.activity-card{justify-content:space-between}
+.activity-list-btn{width:100%;border:1px solid rgba(16,31,54,.08);background:linear-gradient(180deg,#fff,#f7f9fd)}
+.activity-list-btn .left,.activity-card .left{display:flex;align-items:center;gap:14px;min-width:0}
+.activity-icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;flex:none}
+.activity-icon svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2.2}
+.activity-title{font-weight:850;font-size:18px;letter-spacing:-.02em}
+.activity-desc{font-size:13px;color:var(--muted)}
+.activity-trail{font-size:22px;color:var(--red)}
+.module-hero,.lesson-hero{overflow:hidden}
+.lesson-hero{padding:0;background:linear-gradient(160deg,#132742,#1a3557)}
+.lesson-hero .inner{display:grid;grid-template-columns:1.1fr .9fr;align-items:stretch;color:#fff}
+.lesson-copy{padding:18px}
+.lesson-copy h2{font-size:36px;line-height:1.05;letter-spacing:-.04em;margin:0 0 8px}
+.lesson-copy p{color:rgba(255,255,255,.86);font-size:14px}
+.lesson-media{min-height:180px;padding:10px;display:flex;align-items:flex-end;justify-content:flex-end}
+.topic-pills{display:flex;gap:10px;overflow:auto;padding-bottom:4px}
+.topic-pill{flex:none;padding:11px 14px;border-radius:999px;border:1px solid rgba(16,31,54,.09);background:#fff;font-weight:700}
+.topic-pill.active{background:var(--red);color:#fff;border-color:var(--red)}
+.section-card .illustration,.doc-card .illustration,.theme-card .illustration,.activity-banner .illustration{border-radius:18px;overflow:hidden;background:#f4f6fb;margin-top:14px}
+.activity-banner{padding:0;overflow:hidden}
+.activity-banner .header{display:grid;grid-template-columns:1.05fr .95fr;align-items:end;background:linear-gradient(150deg,#152b47,#20395c);color:#fff}
+.activity-banner .copy{padding:18px}
+.activity-banner .copy h2{font-size:34px;letter-spacing:-.04em;line-height:1.05;margin:4px 0 8px}
+.activity-banner .copy p{margin:0;color:rgba(255,255,255,.84)}
+.activity-banner .media{padding:10px 10px 0}
+.meta-strip{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:14px 16px;border-top:1px solid rgba(255,255,255,.08);background:#fff;color:var(--text)}
+.meta-strip small{display:block;color:var(--muted)}
+.meta-strip strong{font-size:18px}
+.panel h2{font-size:29px;letter-spacing:-.03em}
+.panel h3{font-size:22px;letter-spacing:-.025em}
+.panel .tablewrap,.doc-card .tablewrap{margin-top:12px;overflow:auto;border-radius:16px;border:1px solid var(--line)}
+.panel table,.doc-card table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th,td{padding:11px 10px;border-bottom:1px solid #e8edf4;text-align:left;vertical-align:top}
+th{background:#f5f8fc;color:#31455f;font-size:13px}
+.formula,.highlight{margin-top:12px;border-radius:18px;padding:14px 15px}
+.formula{background:#edf5ff;border:1px solid #d7e5fa;color:#14395e;font-weight:700}
+.highlight{background:#fff3df;border:1px solid #f6db9d}
+.recap-list{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.recap-list li{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:12px 14px;border-radius:18px;background:#f8fafc;border:1px solid rgba(16,31,54,.06)}
+.recap-list li::before{content:'✓';display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#e9f7ee;color:var(--green);font-weight:900}
+.case-nav{display:flex;gap:8px;padding:10px}
+.tab-btn{flex:1;padding:12px 14px;border-radius:14px;border:1px solid rgba(16,31,54,.08);background:#f8fafc;font-weight:800;text-align:center;min-height:48px}
+.tab-btn.active{background:var(--red);color:#fff;border-color:var(--red)}
+.qa-item{padding:16px;border-radius:18px;background:#f8fafc;border:1px solid rgba(16,31,54,.06);margin-top:12px}
+.qa-item h4{margin:0 0 8px;font-size:18px}
+details summary{cursor:pointer;font-weight:800;color:var(--red)}
+.question-card{display:flex;flex-direction:column;gap:16px}
+.quiz-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.quiz-head h2{font-size:30px;letter-spacing:-.03em}
+.progress-mini{font-size:14px;color:var(--muted);font-weight:700}
+.answer-stack{display:grid;gap:10px}
+.answer-btn,.nav-answer{border:1px solid rgba(16,31,54,.09);border-radius:18px;min-height:56px;padding:14px 16px;text-align:left;background:#fff;font-weight:700;transition:transform .15s ease, box-shadow .15s ease, background .15s ease}
+.answer-btn:hover,.nav-answer:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(16,31,54,.08)}
+.answer-btn.correct,.nav-answer.correct{background:#2f9e44!important;color:#fff!important;border-color:#2f9e44!important}
+.answer-btn.wrong,.nav-answer.wrong{background:#d62828!important;color:#fff!important;border-color:#d62828!important}
+.feedback{padding:14px 16px;border-radius:18px;background:#f8fafc;border:1px solid rgba(16,31,54,.06)}
+.feedback.good{background:#ebf8ef;border-color:#caebd3;color:#196633}
+.feedback.bad{background:#fdf0f1;border-color:#f5c3c7;color:#8f1d26}
+.nav-row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.nav-answer,.ghost-btn,.small-btn{padding:12px 16px;border-radius:14px;border:1px solid rgba(16,31,54,.08);background:#fff;font-weight:800;min-height:48px}
+.ghost-btn.secondary{background:#f8fafc}
+.primary-btn{border:0;background:var(--red);color:#fff;padding:14px 18px;border-radius:16px;font-weight:800;min-height:50px;box-shadow:0 10px 24px rgba(230,57,70,.22)}
+.primary-btn:disabled,.ghost-btn:disabled,.nav-answer:disabled{opacity:.5;cursor:not-allowed}
+.score-banner{padding:16px;border-radius:18px;background:linear-gradient(180deg,#fff,#f7f9fd);border:1px solid rgba(16,31,54,.06)}
+.score-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.score-chip{padding:12px;border-radius:16px;background:#f5f8fc;text-align:center}
+.score-chip strong{display:block;font-size:22px}
+.flash-wrap{display:flex;flex-direction:column;gap:14px}
+.flash-card{position:relative;min-height:340px;perspective:1000px}
+.flash-card .stage{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s ease}
+.flash-card.flipped .stage{transform:rotateY(180deg)}
+.flash-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:24px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;background:#fff;box-shadow:var(--shadow);border:1px solid rgba(16,31,54,.08)}
+.flash-face.back{transform:rotateY(180deg);background:linear-gradient(180deg,#fff7f8,#ffffff)}
+.flash-visual{border-radius:18px;overflow:hidden;background:#f4f7fb}
+.flash-term{font-size:34px;line-height:1.05;letter-spacing:-.04em;font-weight:900;margin:0}
+.flash-def{font-size:20px;line-height:1.35;margin:0;color:#243748}
+.flash-footer{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(248,250,252,0),rgba(248,250,252,.95) 26%,rgba(248,250,252,1));pointer-events:none}
+.bottom-shell{max-width:var(--phone);margin:0 auto;background:var(--navy);border-radius:24px;padding:10px 8px;box-shadow:0 18px 32px rgba(16,31,54,.28);display:flex;justify-content:space-around;gap:6px;pointer-events:auto}
+.bottom-item{flex:1;min-width:0;border:0;background:transparent;color:rgba(255,255,255,.82);padding:8px 4px;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:700}
+.bottom-item.active{background:rgba(255,255,255,.11);color:#fff}
+.bottom-item svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2}
+.screen-title{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.screen-title h1{margin:0;font-size:36px;line-height:1.05;letter-spacing:-.04em}
+.screen-title p{margin:6px 0 0;color:var(--muted)}
+.empty-card{text-align:center;padding:24px}
+.empty-card h3{margin:0 0 6px;font-size:22px}
+.empty-card p{color:var(--muted)}
+.helper{font-size:13px;color:var(--muted)}
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (max-width:720px){
+  .hero-overlay,.lesson-hero .inner,.activity-banner .header{grid-template-columns:1fr}
+  .hero h1{font-size:34px}
+  .chapter-card{grid-template-columns:1fr}
+  .chapter-cover{min-height:170px}
+}
+@media (max-width:420px){
+  #app{padding-left:12px;padding-right:12px;padding-bottom:105px}
+  .app-top{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}
+  .brand-title{font-size:26px}
+  .hero h1,.screen-title h1,.lesson-copy h2,.activity-banner .copy h2{font-size:30px}
+  .chapter-title{font-size:24px}
+  .quick-row,.score-grid{grid-template-columns:1fr}
+  .activity-grid{grid-template-columns:1fr}
+  th,td{padding:9px 8px;font-size:12px}
+  .flash-card{min-height:300px}
+  .flash-term{font-size:28px}
+  .flash-def{font-size:18px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav class="bottom-nav" aria-label="Navigation principale">
+  <div class="bottom-shell" id="bottomNav"></div>
+</nav>
+<script>
+const svgWrap = (body,label,viewBox='0 0 320 220') => `<svg class="illustration" viewBox="${viewBox}" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+const icon = {
+  home:`<svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M6.5 10.5V20h11V10.5"/></svg>`,
+  book:`<svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.67 4.67 4 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5V5.5Z"/><path d="M20 5.5C20 4.67 19.33 4 18.5 4H13v15h5.5A1.5 1.5 0 0 1 20 20.5V5.5Z"/></svg>`,
+  layers:`<svg viewBox="0 0 24 24"><path d="m12 4 8 4-8 4-8-4 8-4Z"/><path d="m4 12 8 4 8-4"/><path d="m4 16 8 4 8-4"/></svg>`,
+  chart:`<svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-4"/></svg>`,
+  user:`<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 19c1.8-3 4.2-4.5 7-4.5s5.2 1.5 7 4.5"/></svg>`,
+  back:`<svg viewBox="0 0 24 24"><path d="M15 18 9 12l6-6"/></svg>`,
+  menu:`<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>`,
+  search:`<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2"/></svg>`,
+  bell:`<svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0v4l1.5 2.5H4.5L6 13V9Z"/><path d="M10 18a2 2 0 0 0 4 0"/></svg>`,
+  check:`<svg viewBox="0 0 24 24"><path d="m4 13 5 5L20 7"/></svg>`,
+  play:`<svg viewBox="0 0 24 24"><path d="m8 6 10 6-10 6z"/></svg>`,
+  cards:`<svg viewBox="0 0 24 24"><path d="M7 6h11a2 2 0 0 1 2 2v9"/><rect x="4" y="9" width="13" height="11" rx="2"/></svg>`,
+  qcm:`<svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="2.5"/><circle cx="8" cy="16" r="2.5"/><path d="M13 8h7M13 16h7"/></svg>`,
+  truefalse:`<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>`,
+  case:`<svg viewBox="0 0 24 24"><path d="M7 3.5h8l4 4V20a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z"/><path d="M15 3.5V8h4"/></svg>`,
+  progress:`<svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 20v-6"/><path d="M12 20V9"/><path d="M17 20V5"/></svg>`,
+  target:`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M20 4 12 12"/></svg>`
+};
+const illustrations = {
+  hero: svgWrap(`
+    <defs>
+      <linearGradient id="g1" x1="0" x2="1"><stop stop-color="#203d63"/><stop offset="1" stop-color="#f0b44c"/></linearGradient>
+      <linearGradient id="g2" x1="0" x2="1"><stop stop-color="#ff7f50"/><stop offset="1" stop-color="#e63946"/></linearGradient>
+    </defs>
+    <rect width="320" height="220" rx="26" fill="url(#g1)"/>
+    <rect x="0" y="142" width="320" height="78" fill="#10213a" opacity=".35"/>
+    <rect x="30" y="140" width="90" height="70" rx="18" fill="#f6f7fb"/>
+    <rect x="145" y="116" width="128" height="94" rx="18" fill="#f6f7fb"/>
+    <path d="M64 142V76m0 0-15 16m15-16 15 16" stroke="#1f3d63" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M180 176v-28m24 28v-46m24 46v-66" stroke="#e63946" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="247" cy="62" r="28" fill="#ffffff20"/>
+    <circle cx="229" cy="52" r="7" fill="#fff"/>
+    <circle cx="248" cy="52" r="7" fill="#fff"/>
+    <circle cx="267" cy="52" r="7" fill="#fff"/>
+    <path d="M220 80c10-10 23-16 38-16s28 6 38 16" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <circle cx="90" cy="54" r="20" fill="#fff" opacity=".18"/>
+    <path d="M86 43h8v23m20 0h-16" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  `,'Ville économique stylisée, graphiques et symboles de progression'),
+  ch1cover: svgWrap(`
+    <rect width="320" height="220" rx="24" fill="#d7e8ff"/>
+    <rect x="10" y="10" width="300" height="200" rx="22" fill="#9fd0ff" opacity=".55"/>
+    <circle cx="70" cy="75" r="32" fill="#f7bd50"/>
+    <circle cx="70" cy="75" r="14" fill="#fff" opacity=".75"/>
+    <path d="M160 54h100" stroke="#1f4170" stroke-width="10" stroke-linecap="round"/>
+    <path d="M160 86h72" stroke="#1f4170" stroke-width="10" stroke-linecap="round"/>
+    <g transform="translate(34 118)">
+      <path d="M0 25 78 0l78 25-78 25Z" fill="#0d223b" opacity=".92"/>
+      <g fill="#fff" font-size="18" font-weight="700" text-anchor="middle">
+        <text x="78" y="24">Consommer</text>
+      </g>
+    </g>
+    <g transform="translate(58 140)">
+      <path d="M0 20 66 0l66 20-66 20Z" fill="#f0b44c"/>
+      <g fill="#0d223b" font-size="16" font-weight="700" text-anchor="middle"><text x="66" y="22">Épargner</text></g>
+    </g>
+    <g transform="translate(83 160)">
+      <path d="M0 18 53 0l53 18-53 18Z" fill="#e63946"/>
+      <g fill="#fff" font-size="14" font-weight="700" text-anchor="middle"><text x="53" y="20">Investir</text></g>
+    </g>
+    <g transform="translate(110 178)">
+      <path d="M0 16 40 0l40 16-40 16Z" fill="#2f7b7c"/>
+      <g fill="#fff" font-size="12" font-weight="700" text-anchor="middle"><text x="40" y="19">Se former</text></g>
+    </g>
+    <path d="M248 170c14-18 24-40 28-66" stroke="#1f4170" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M264 102h16v16" stroke="#1f4170" stroke-width="8" fill="none" stroke-linecap="round"/>
+  `,'Panneaux de choix économiques'),
+  ch2cover: svgWrap(`
+    <defs><linearGradient id="factorySky" x1="0" x2="1"><stop stop-color="#0f2742"/><stop offset="1" stop-color="#355981"/></linearGradient></defs>
+    <rect width="320" height="220" rx="24" fill="url(#factorySky)"/>
+    <rect y="145" width="320" height="75" fill="#d8e4f2"/>
+    <rect x="22" y="106" width="118" height="78" rx="14" fill="#fff"/>
+    <rect x="165" y="92" width="130" height="92" rx="14" fill="#fff"/>
+    <path d="M45 158V78m0 0 16 16m-16-16-16 16" stroke="#e63946" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M195 154v-28m26 28v-48m26 48V92" stroke="#1c4e7d" stroke-width="12" stroke-linecap="round"/>
+    <g fill="#f0b44c"><circle cx="235" cy="42" r="20"/><circle cx="270" cy="66" r="14"/></g>
+    <path d="M172 70h112" stroke="#ffffffaa" stroke-width="10" stroke-linecap="round"/>
+    <path d="M175 48h82" stroke="#ffffffaa" stroke-width="10" stroke-linecap="round"/>
+  `,'Production et consommation stylisées'),
+  sec1: svgWrap(`
+    <defs><linearGradient id="s1" x1="0" x2="1"><stop stop-color="#19375b"/><stop offset="1" stop-color="#ffb35f"/></linearGradient></defs>
+    <rect width="320" height="220" rx="24" fill="#edf3fb"/>
+    <circle cx="96" cy="108" r="68" fill="url(#s1)"/>
+    <circle cx="96" cy="92" r="24" fill="#fff" opacity=".92"/>
+    <path d="M66 150c12-20 28-30 48-30 18 0 35 10 48 30" fill="#fff" opacity=".92"/>
+    <path d="M198 54h92" stroke="#1d3e65" stroke-width="12" stroke-linecap="round"/>
+    <path d="M198 90h68" stroke="#1d3e65" stroke-width="12" stroke-linecap="round"/>
+    <path d="M198 168c28-44 50-69 66-74 16-5 26 4 26 20 0 14-8 23-24 27" stroke="#e63946" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M252 101h32v32" stroke="#e63946" stroke-width="8" fill="none" stroke-linecap="round"/>
+  `,'Jeune consommatrice et graphique croissant'),
+  sec2: svgWrap(`
+    <rect width="320" height="220" rx="24" fill="#f6f9fc"/>
+    <rect x="16" y="132" width="288" height="60" rx="20" fill="#dce6f4"/>
+    <circle cx="82" cy="112" r="38" fill="#ffce73"/>
+    <circle cx="82" cy="112" r="18" fill="#fff"/>
+    <rect x="150" y="56" width="120" height="96" rx="20" fill="#fff"/>
+    <path d="M174 136v-28m24 28V84m24 52V72" stroke="#e63946" stroke-width="12" stroke-linecap="round"/>
+    <path d="M176 70h66" stroke="#173657" stroke-width="8" stroke-linecap="round"/>
+    <path d="M44 158h70" stroke="#173657" stroke-width="8" stroke-linecap="round"/>
+    <path d="M50 178h58" stroke="#173657" stroke-width="8" stroke-linecap="round"/>
+  `,'Utilité et graphique de satisfaction'),
+  sec3: svgWrap(`
+    <rect width="320" height="220" rx="24" fill="#eef3f9"/>
+    <rect x="20" y="100" width="124" height="84" rx="20" fill="#fff"/>
+    <rect x="172" y="76" width="128" height="108" rx="20" fill="#fff"/>
+    <path d="M48 144h68m-68 18h44" stroke="#1d3e65" stroke-width="10" stroke-linecap="round"/>
+    <path d="M202 154v-22m22 22v-38m22 38V98" stroke="#1d3e65" stroke-width="12" stroke-linecap="round"/>
+    <rect x="32" y="44" width="82" height="38" rx="12" fill="#e63946"/>
+    <text x="73" y="67" text-anchor="middle" font-size="18" fill="#fff" font-weight="700">Travail</text>
+    <rect x="140" y="28" width="110" height="38" rx="12" fill="#f0b44c"/>
+    <text x="195" y="51" text-anchor="middle" font-size="18" fill="#132742" font-weight="700">Capital</text>
+    <path d="M115 63h25v79" stroke="#1d3e65" stroke-width="6" fill="none"/>
+    <path d="M195 66v34" stroke="#1d3e65" stroke-width="6" fill="none"/>
+  `,'Facteurs de production et profit'),
+  case1: svgWrap(`
+    <rect width="320" height="220" rx="24" fill="#fff4f5"/>
+    <rect x="20" y="22" width="122" height="176" rx="22" fill="#e63946"/>
+    <text x="40" y="60" font-size="22" fill="#fff" font-weight="800">Étude</text>
+    <text x="40" y="86" font-size="22" fill="#fff" font-weight="800">de cas</text>
+    <text x="40" y="122" font-size="34" fill="#fff" font-weight="900">Budget</text>
+    <text x="40" y="156" font-size="34" fill="#fff" font-weight="900">900 €</text>
+    <rect x="165" y="40" width="120" height="136" rx="24" fill="#fff"/>
+    <path d="M190 150V96m27 54v-38m27 38V76" stroke="#203d63" stroke-width="14" stroke-linecap="round"/>
+    <path d="M174 60h88" stroke="#e63946" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="240" cy="42" r="16" fill="#f0b44c"/>
+  `,'Cas BAC sur un budget associatif'),
+  case2: svgWrap(`
+    <rect width="320" height="220" rx="24" fill="#eef3f9"/>
+    <rect x="20" y="24" width="130" height="172" rx="22" fill="#1a3557"/>
+    <text x="36" y="60" font-size="18" fill="#fff" font-weight="700">Étude de cas</text>
+    <text x="36" y="100" font-size="34" fill="#fff" font-weight="900">Choisir</text>
+    <text x="36" y="132" font-size="34" fill="#fff" font-weight="900">sa</text>
+    <text x="36" y="164" font-size="34" fill="#fff" font-weight="900">production</text>
+    <rect x="174" y="38" width="110" height="64" rx="20" fill="#fff"/>
+    <path d="M196 88v-16m20 16V58m20 30V48" stroke="#e63946" stroke-width="10" stroke-linecap="round"/>
+    <rect x="172" y="116" width="116" height="68" rx="20" fill="#fff"/>
+    <path d="M196 164c18-24 34-40 50-46 16-6 28-2 38 10" stroke="#203d63" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M260 124h24v24" stroke="#203d63" stroke-width="8" fill="none" stroke-linecap="round"/>
+  `,'Cas BAC sur le producteur'),
+  flash1: svgWrap(`
+    <rect width="320" height="220" rx="24" fill="#fff5e7"/>
+    <circle cx="88" cy="112" r="44" fill="#f0b44c"/>
+    <circle cx="88" cy="112" r="20" fill="#fff" opacity=".85"/>
+    <rect x="168" y="52" width="102" height="112" rx="22" fill="#fff"/>
+    <path d="M196 90h44M196 112h44M196 134h26" stroke="#1d3e65" stroke-width="10" stroke-linecap="round"/>
+  `,'Arbitrage et choix'),
+  flash2: svgWrap(`
+    <rect width="320" height="220" rx="24" fill="#eef3f9"/>
+    <rect x="46" y="82" width="86" height="84" rx="18" fill="#fff"/>
+    <rect x="176" y="46" width="100" height="120" rx="20" fill="#fff"/>
+    <path d="M72 144v-34m18 34v-20m18 20v-50" stroke="#e63946" stroke-width="10" stroke-linecap="round"/>
+    <path d="M200 136c12-22 28-36 46-42 16-5 28-1 38 10" stroke="#1d3e65" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M254 104h24v24" stroke="#1d3e65" stroke-width="8" fill="none" stroke-linecap="round"/>
+  `,'Profit et marge')
+};
+const chapters = [
+  {id:'eco-1', theme:'Thème 1 · Les grandes questions économiques et leurs enjeux actuels', color:'#e63946', cover:'ch1cover', number:1, title:'Pourquoi faut-il faire des choix en économie ?', intro:['Nos envies et nos nécessités évoluent tout au long de la vie.','Les moyens disponibles imposent de fixer des priorités.','Apprends à distinguer les réponses aux besoins et les acteurs qui les rendent possibles.'], sections:[
+    {title:'1. Des besoins aux arbitrages', image:'sec1', html:'<p>Un besoin traduit un manque ressenti. Certains sont indispensables, comme se nourrir ou se protéger du froid ; d’autres concernent les loisirs ou le confort. Ils évoluent avec les individus et la société.</p><p>Les ressources sont les moyens mobilisables : argent, temps, énergie, matériaux, travail ou équipements. La rareté apparaît lorsque ces moyens ne suffisent pas à tous les usages envisagés, même si la ressource est courante.</p><div class="formula">Arbitrage = sélection d’une possibilité parmi plusieurs, compte tenu des contraintes.</div><p>Avec 60 € pour des projets coûtant 90 €, il faut reporter ou abandonner certaines dépenses. L’économie analyse cette allocation des ressources.</p>'},
+    {title:'2. Les biens et les services', image:'sec2', html:'<div class="tablewrap"><table><tr><th>Catégorie</th><th>Caractéristique</th><th>Exemple</th></tr><tr><td>Bien libre</td><td>Accessible naturellement en quantité suffisante dans le contexte considéré</td><td>Vent naturel sur une plage</td></tr><tr><td>Bien économique matériel</td><td>Objet dont l’obtention mobilise des ressources limitées</td><td>Boîte de rangement</td></tr><tr><td>Service</td><td>Activité fournie à un bénéficiaire, sans remise nécessaire d’un objet</td><td>Réparation d’une fermeture</td></tr></table></div><p>Un service marchand est proposé à un prix économiquement significatif. Un service non marchand est accessible gratuitement ou contre une contribution faible au regard du coût de production. La gratuité pour l’usager ne signifie pas absence de coût.</p>'},
+    {title:'3. Les acteurs et leurs échanges', image:'sec3', html:'<p>On classe les agents économiques d’après leur rôle dominant, même s’ils accomplissent plusieurs activités.</p><div class="tablewrap"><table><tr><th>Agent</th><th>Rôle principal</th><th>Ressources typiques</th></tr><tr><td>Ménages</td><td>Achats de consommation et offre de travail</td><td>Revenus du travail, transferts, patrimoine</td></tr><tr><td>Entreprises non financières</td><td>Offre marchande de biens ou services non financiers</td><td>Ventes</td></tr><tr><td>Institutions financières</td><td>Financement et collecte de l’épargne</td><td>Intérêts, commissions, fonds collectés</td></tr><tr><td>Administrations publiques</td><td>Services collectifs non marchands et redistribution</td><td>Prélèvements obligatoires</td></tr><tr><td>Associations / ISBLSM</td><td>Prestations surtout non marchandes destinées aux ménages</td><td>Dons, cotisations, aides</td></tr><tr><td>Reste du monde</td><td>Relations économiques avec les acteurs non résidents</td><td>Recettes des échanges internationaux</td></tr></table></div><p>Ces acteurs dépendent les uns des autres : par exemple, une société rémunère ses salariés, emprunte auprès d’une banque et vend à des clients.</p>'}
+  ], remember:['Les besoins se transforment et peuvent se multiplier.','La rareté résulte de moyens insuffisants pour tous les usages souhaités.','Arbitrer revient à établir des priorités sous contrainte.','Les biens et services répondent aux besoins ; un service gratuit peut avoir un coût.','Les six catégories d’agents se distinguent par leur fonction et leurs échanges.'], case:{title:'Les Ateliers du Canal — association fictive', image:'case1', docs:[{title:'Document 1 · Des activités pour le quartier', html:'<p>Une association propose des ateliers créatifs gratuits aux habitants. Elle dispose de 900 € pour un nouveau programme. Elle envisage trois projets indivisibles et souhaite en réaliser deux, dont l’atelier de réparation. Les kits sont achetés auprès d’un fabricant local. Une banque tient le compte de l’association.</p>'},{title:'Document 2 · Les projets envisagés', html:'<div class="tablewrap"><table><tr><th>Projet</th><th>Coût (€)</th></tr><tr><td>Kits de dessin</td><td>450</td></tr><tr><td>Atelier de réparation (intervenant)</td><td>350</td></tr><tr><td>Location de matériel audiovisuel</td><td>400</td></tr><tr><td>Total</td><td>1 200</td></tr></table></div>'}], questions:[['Explique pourquoi l’association doit arbitrer. Calcule le manque de financement.',3,'Les projets coûtent 450 + 350 + 400 = 1 200 €. L’enveloppe est de 900 € : il manque 300 €. La rareté du budget oblige à choisir.'],['Propose deux projets compatibles avec la priorité annoncée. Calcule le solde et indique le projet abandonné.',3,'Deux réponses possibles : réparation et kits, soit 800 €, laissant 100 € et reportant la location ; ou réparation et location, soit 750 €, laissant 150 € et reportant les kits.'],['Classe l’association, le fabricant et la banque parmi les agents économiques. Qualifie les kits et les ateliers gratuits.',4,'L’association relève des ISBLSM, le fabricant des entreprises non financières et la banque des institutions financières. Les kits sont des biens économiques matériels ; les ateliers gratuits sont des services non marchands, financés par les ressources de l’association.']]}, qcm:[['Quel élément constitue une ressource pour préparer une exposition ?',['Le désir de découvrir des œuvres','Les heures de travail disponibles','Le besoin de culture','L’envie de rencontrer des artistes'],1,'Le temps disponible est un moyen mobilisable pour atteindre un objectif.'],['Une salle est disponible 4 heures pour des activités demandant 7 heures. Que montre cette situation ?',['Une absence de choix','Une production gratuite','Un besoin déjà satisfait','Une rareté du temps disponible'],3,'Les usages souhaités dépassent les moyens disponibles.'],['Une commune choisit de rénover un gymnase plutôt qu’une place faute de fonds. De quel mécanisme s’agit-il ?',['Un arbitrage','Une redistribution automatique','Une collecte d’épargne','Une absence de contrainte'],0,'Elle établit une priorité entre deux projets sous contrainte budgétaire.'],['Quel exemple correspond à un bien économique matériel ?',['Une séance de soutien scolaire','Le vent naturel librement accessible','Un casque de vélo fabriqué en usine','Une prestation de traduction'],2,'Le casque est un objet tangible dont la fabrication nécessite des ressources.'],['Quelle est la fonction caractéristique des institutions financières ?',['Organiser les loisirs gratuits','Collecter l’épargne et apporter des financements','Produire exclusivement des objets','Percevoir les impôts'],1,'Les institutions financières assurent notamment l’intermédiation financière.'],['Un atelier municipal coûte 25 € par participant et est entièrement gratuit pour les usagers. Comment le qualifier ?',['Un bien libre','Un bien matériel','Un service marchand','Un service non marchand'],3,'La prestation a un coût, mais aucun prix n’est demandé aux bénéficiaires.']], vf:[['Les besoins d’une personne restent identiques tout au long de sa vie.',['Vrai','Faux'],1,'Ils évoluent notamment avec l’âge et les conditions de vie.'],['Un bien accessible naturellement peut être libre si sa disponibilité suffit aux usages.',['Vrai','Faux'],0,'Il ne nécessite alors ni production ni paiement direct dans ce contexte.'],['Une association qui fournit des prestations gratuites n’engage jamais de ressources.',['Vrai','Faux'],1,'Elle peut mobiliser du matériel, des locaux et du travail.'],['Les acteurs non résidents qui échangent avec l’économie nationale relèvent du reste du monde.',['Vrai','Faux'],0,'Le classement repose sur la résidence économique.'],['Les ménages et les entreprises sont indépendants les uns des autres.',['Vrai','Faux'],1,'Les entreprises vendent aux ménages et peuvent employer leurs membres.']], cards:[['Besoin','Manque ressenti dont une personne souhaite réduire ou supprimer les effets.'],['Ressource','Moyen utilisable pour atteindre un objectif ou répondre à un besoin.'],['Rareté','Situation où les moyens disponibles ne couvrent pas tous les usages souhaités.'],['Arbitrage','Décision consistant à privilégier une option sous contrainte au détriment d’une autre.'],['Bien économique','Bien dont la disponibilité suppose la mobilisation de moyens limités et un coût.'],['Agent économique','Individu ou organisation participant aux décisions et échanges de l’économie.']]},
+  {id:'eco-2', theme:'Thème 1 · Les grandes questions économiques et leurs enjeux actuels', color:'#e63946', cover:'ch2cover', number:2, title:'Les décisions du consommateur et du producteur', intro:['Les ressources disponibles ne permettent pas de satisfaire tous les besoins.','Chaque agent doit donc comparer plusieurs possibilités.','Découvre comment le budget, la satisfaction et le profit orientent ces décisions.'], sections:[
+    {title:'1. Choisir sous contraintes', image:'sec1', html:'<p>La rareté oblige les agents à faire des arbitrages. Le coût d’opportunité est la valeur de la meilleure possibilité abandonnée.</p><p>Dans le modèle de rationalité, un agent sélectionne l’option la plus adaptée à son objectif et à ses moyens. En pratique, le manque d’information, les émotions, la publicité ou le temps disponible limitent cette rationalité.</p><div class="tablewrap"><table><tr><th>Agent</th><th>Exemple de décision</th></tr><tr><td>Ménage</td><td>Dépenser ou épargner</td></tr><tr><td>Entreprise</td><td>Choisir une quantité à fabriquer</td></tr><tr><td>État</td><td>Répartir ses moyens financiers</td></tr></table></div>'},
+    {title:'2. Le consommateur', image:'sec2', html:'<p>L’utilité mesure la satisfaction ressentie. Les préférences individuelles, les prix et les ressources financières influencent les achats.</p><div class="formula">Utilité marginale : gain de satisfaction lié à une unité de plus.</div><p>Exemple fictif : trois séances de jeu successives apportent 9, 6 puis 2 points de satisfaction supplémentaire. Cette baisse illustre une utilité marginale décroissante, fréquente mais non systématique. La valeur perçue dépend notamment de cette utilité et de la rareté du bien.</p>'},
+    {title:'3. Le producteur', image:'sec3', html:'<p>Le producteur choisit ses produits, ses volumes et ses facteurs de production (travail et capital). Il tient compte des coûts et du prix de vente pour rechercher le profit maximal.</p><div class="formula">CA = prix unitaire × quantité vendue<br>Profit = CA − coût total<br>Variation du profit = recette marginale − coût marginal</div><div class="tablewrap"><table><tr><th>Comparaison</th><th>Décision pour une unité de plus</th></tr><tr><td>Rm &gt; Cm</td><td>Le profit augmente</td></tr><tr><td>Rm = Cm</td><td>Le profit reste identique</td></tr><tr><td>Rm &lt; Cm</td><td>Le profit diminue</td></tr></table></div><p>Dans le modèle du cours, avec un coût marginal croissant et une recette marginale stable, l’égalité indique la zone optimale.</p>'}
+  ], remember:['La rareté impose de choisir.','Un arbitrage implique une possibilité abandonnée.','La rationalité est un modèle, pas une description parfaite des comportements.','Le consommateur recherche la satisfaction en respectant ses moyens.','Le producteur compare recettes et coûts supplémentaires pour optimiser son profit.'], case:{title:'Atelier Plume — cas fictif', image:'case2', docs:[{title:'Document 1 · Une petite activité', html:'<p>Un atelier fabrique des carnets personnalisés. Il vend chaque carnet 15 €. Il utilise une presse et le travail d’une personne. Lina dispose de 30 € et hésite entre deux carnets ou une place de concert à 30 €. Elle préfère les carnets.</p>'},{title:'Document 2 · Production et coûts', html:'<p>Tous les carnets produits sont vendus. Le coût fixe initial est de 4 €.</p><div class="tablewrap"><table><tr><th>Quantité</th><th>Coût total (€)</th><th>CA (€)</th></tr><tr><td>0</td><td>4</td><td>0</td></tr><tr><td>1</td><td>10</td><td>15</td></tr><tr><td>2</td><td>20</td><td>30</td></tr><tr><td>3</td><td>35</td><td>45</td></tr><tr><td>4</td><td>57</td><td>60</td></tr></table></div>'}], questions:[['Identifie le coût d’opportunité du choix de Lina et justifie son choix rationnel.',3,'Lina renonce au concert, sa meilleure option alternative. Les deux carnets coûtent 30 €, ce qui respecte son budget. Ils correspondent davantage à ses préférences.'],['Calcule le profit pour 2, 3 et 4 carnets et identifie les volumes optimaux parmi les possibilités.',3,'Pour 2 : 30 − 20 = 10 €. Pour 3 : 45 − 35 = 10 €. Pour 4 : 60 − 57 = 3 €. Les volumes de 2 et 3 maximisent le profit (à 0 : −4 €, à 1 : 5 €).'],['Calcule la recette et le coût marginaux du 3e puis du 4e carnet. Explique la décision de production.',4,'3e : Rm = 45 − 30 = 15 €, Cm = 35 − 20 = 15 €. Le profit reste stable. 4e : Rm = 60 − 45 = 15 €, Cm = 57 − 35 = 22 €. Le profit baisse de 7 €. Il est donc inutile de dépasser 3 carnets dans ce tableau.']]}, qcm:[['Pourquoi les agents doivent-ils arbitrer ?',['Les ressources sont limitées','Tous les prix sont identiques','Les besoins sont tous satisfaits','Les revenus sont illimités'],0,'La rareté empêche de réaliser toutes les possibilités.'],['Tu choisis un livre plutôt qu’une sortie, seule autre option. Quel est ton coût d’opportunité ?',['Le prix du livre uniquement','La sortie abandonnée','Le revenu du libraire','Le nombre de pages'],1,'Il correspond à la meilleure alternative sacrifiée.'],['Quel objectif guide le consommateur dans le modèle rationnel ?',['Augmenter les coûts','Maximiser la production','Obtenir la meilleure satisfaction possible avec son budget','Acheter toujours le bien le plus cher'],2,'Les choix dépendent des préférences et des moyens disponibles.'],['Que désigne l’utilité marginale ?',['Le prix moyen','Le budget restant','La satisfaction de tous les achats','La satisfaction supplémentaire d’une unité consommée'],3,'Elle concerne une unité additionnelle.'],['Une entreprise vend 8 objets à 12 € et supporte 70 € de coûts. Quel est son profit ?',['26 €','96 €','70 €','166 €'],0,'8 × 12 − 70 = 26 €.'],['Une unité de plus rapporte 18 € et coûte 21 €. Quel est son effet ?',['Le profit augmente de 3 €','Le profit baisse de 3 €','Le profit ne change pas','Le chiffre d’affaires baisse de 21 €'],1,'18 − 21 = −3 € : produire cette unité réduit le profit.']], vf:[['La publicité peut limiter la rationalité des décisions.',['Vrai','Faux'],0,'Elle peut influencer les préférences et les décisions.'],['Deux consommateurs ayant le même budget font nécessairement les mêmes achats.',['Vrai','Faux'],1,'Leurs goûts et leurs besoins peuvent différer.'],['La rareté peut contribuer à la valeur perçue d’un bien.',['Vrai','Faux'],0,'Un bien difficile à obtenir peut être davantage valorisé.'],['Les machines constituent le facteur travail.',['Vrai','Faux'],1,'Les machines relèvent du capital ; le travail correspond à l’activité humaine.'],['Lorsque recette et coût marginaux sont égaux, l’unité supplémentaire ne change pas le profit.',['Vrai','Faux'],0,'La variation du profit vaut alors zéro.']], cards:[['Coût d’opportunité','Valeur de la meilleure possibilité à laquelle on renonce.'],['Rationalité limitée','Décision imparfaite en raison notamment du temps, des informations ou des capacités disponibles.'],['Utilité','Satisfaction ressentie par une personne lorsqu’elle consomme.'],['Utilité marginale','Satisfaction additionnelle apportée par une unité de consommation.'],['Coût marginal','Augmentation du coût total liée à une unité produite de plus.'],['Recette marginale','Augmentation des recettes liée à la vente d’une unité de plus.']]}
+];
+const KEY = 'eco-revisions-v1';
+const navItems = [
+  {id:'home',label:'Accueil',icon:'home'},
+  {id:'chapters',label:'Chapitres',icon:'book'},
+  {id:'cases',label:'Dossiers BAC',icon:'layers'},
+  {id:'progress',label:'Progression',icon:'chart'},
+  {id:'profile',label:'Profil',icon:'user'}
+];
+const activityMeta = {
+  cours:{title:'Le cours',desc:'Les notions essentielles',icon:'book',bg:'linear-gradient(135deg,#1f3d63,#355982)'},
+  case:{title:'Le cas BAC',desc:'S’entraîner sur un sujet type',icon:'case',bg:'linear-gradient(135deg,#e63946,#ff7b54)'},
+  qcm:{title:'Le QCM',desc:'Tester ses connaissances',icon:'qcm',bg:'linear-gradient(135deg,#2f7b7c,#55a2a5)'},
+  vf:{title:'Vrai / Faux',desc:'Valider les idées clés',icon:'truefalse',bg:'linear-gradient(135deg,#f0b44c,#ffcc67)'},
+  cards:{title:'Flashcards',desc:'Mémoriser l’essentiel',icon:'cards',bg:'linear-gradient(135deg,#2946a6,#4468de)'}
+};
+let state = {};
+try{ state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ state = {}; }
+let storageOK = true;
+const app = document.getElementById('app');
+const bottomNav = document.getElementById('bottomNav');
+let route = {screen:'home', chapterId:null, activity:null, caseTab:'docs', quizIndex:0, vfIndex:0, cardIndex:0, flipped:false};
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){ storageOK = false; } }
+function chapterState(ch){ return state[ch.id] || (state[ch.id] = { qcm:{}, vf:{}, cards:{} }); }
+function isCompleted(ch,key){ return Object.keys(chapterState(ch)[key]).length === (key==='cards' ? ch.cards.length : ch[key].length); }
+function validated(ch){ return ['qcm','vf','cards'].every(key => isCompleted(ch,key)); }
+function doneCount(ch){ return ['qcm','vf','cards'].filter(key => isCompleted(ch,key)).length; }
+function pct(n,d){ return d ? Math.round((n/d)*100) : 0; }
+function chapterById(id){ return chapters.find(c => c.id===id); }
+function chapterProgress(ch){ return pct(doneCount(ch),3); }
+function totalValidated(){ return chapters.filter(validated).length; }
+function totalCompletedActivities(){ return chapters.reduce((sum,ch)=>sum+doneCount(ch),0); }
+function totalActivities(){ return chapters.length*3; }
+function iconHTML(name){ return icon[name] || ''; }
+function bottomNavHTML(){
+  bottomNav.innerHTML = navItems.map(item => `<button class="bottom-item ${route.screen===item.id ? 'active':''}" data-nav="${item.id}">${iconHTML(item.icon)}<span>${item.label}</span></button>`).join('');
+  bottomNav.querySelectorAll('[data-nav]').forEach(btn => btn.addEventListener('click', () => {
+    const target = btn.dataset.nav;
+    if(target==='home' || target==='chapters') route = {...route, screen:'home', chapterId:null, activity:null};
+    else if(target==='cases') route = {...route, screen:'cases'};
+    else if(target==='progress') route = {...route, screen:'progress'};
+    else route = {...route, screen:'profile'};
+    render();
+  }));
+}
+function topBar(title='STMG Économie', subtitle='1re STMG · Révisions BAC', showBack=false){
+  return `
+  <div class="app-top">
+    <div class="topbar">
+      <div class="brand">
+        ${showBack ? `<button class="icon-btn" data-back aria-label="Retour">${iconHTML('back')}</button>` : `<div class="brand-mark">${iconHTML('chart')}</div>`}
+        <div class="brand-text">
+          <div class="brand-title">${title}</div>
+          <div class="brand-sub">${subtitle}</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" aria-label="Recherche">${iconHTML('search')}</button>
+        <button class="icon-btn" aria-label="Profil">${iconHTML('user')}</button>
+      </div>
+    </div>
+  </div>`;
+}
+function homeScreen(){
+  const validatedCount = totalValidated();
+  const totalChapters = chapters.length;
+  const progressPct = pct(validatedCount,totalChapters);
+  const theme = chapters[0].theme;
+  return `
+    ${topBar('STMG Économie','1re STMG · Révisions BAC',false)}
+    <section class="screen">
+      <section class="hero">
+        <div class="hero-media">
+          <div class="hero-overlay">
+            <div class="hero-copy">
+              <span class="kicker">${iconHTML('target')} Objectif Bac</span>
+              <h1>Comprendre l’économie qui nous entoure</h1>
+              <p>Révise à ton rythme avec des cours synthétiques, des cas BAC, des quiz et des flashcards conçus pour le téléphone.</p>
+            </div>
+            <div class="hero-figure">${illustrations.hero}</div>
+          </div>
+        </div>
+      </section>
+      <div class="quick-row">
+        <section class="stat"><div class="stat-top"><div class="stat-icon">${iconHTML('book')}</div><span>Chapitres</span></div><strong>${totalChapters}</strong><span>déjà disponibles</span></section>
+        <section class="stat"><div class="stat-top"><div class="stat-icon">${iconHTML('check')}</div><span>Activités</span></div><strong>${totalCompletedActivities()}/${totalActivities()}</strong><span>terminées</span></section>
+        <section class="stat"><div class="stat-top"><div class="stat-icon">${iconHTML('progress')}</div><span>Progression</span></div><strong>${progressPct}%</strong><span>${validatedCount} chapitre(s) validé(s)</span></section>
+      </div>
+      <section class="progress-card">
+        <div class="section-head"><div><h2>Mon parcours</h2><p>Un chapitre est validé quand le QCM, le Vrai / Faux et les flashcards sont terminés.</p></div><strong>${progressPct}%</strong></div>
+        <div class="bar" style="margin-top:12px"><span style="width:${progressPct}%"></span></div>
+      </section>
+      <section class="theme-card">
+        <div class="section-head"><div><h2>${theme}</h2><p>Les bases du raisonnement économique pour la 1re STMG.</p></div></div>
+      </section>
+      <section>
+        <div class="section-head"><div><h2>Mes chapitres</h2><p>Choisis un chapitre pour accéder au cours et aux entraînements.</p></div></div>
+        <div class="chapters">
+          ${chapters.map(ch => `
+            <article class="chapter-card">
+              <div class="chapter-cover">${illustrations[ch.cover]}</div>
+              <div class="chapter-info">
+                <div class="chapter-meta"><span class="label">Chapitre ${ch.number}</span>${validated(ch)?'<span class="valid-pill">Validé</span>':''}</div>
+                <h3 class="chapter-title">${ch.title}</h3>
+                <p class="chapter-sub">${ch.intro[0]}</p>
+                <div class="progress-line"><div class="bar"><span style="width:${chapterProgress(ch)}%"></span></div><strong>${doneCount(ch)}/3</strong></div>
+                <button class="primary-btn open-chapter" data-open="${ch.id}">Ouvrir le chapitre</button>
+              </div>
+            </article>`).join('')}
+        </div>
+      </section>
+      <section class="install-card">
+        <div class="section-head"><div><h2>Installer l’application</h2><p>Elle reste utilisable hors connexion après la première ouverture en ligne.</p></div></div>
+        <p><strong>Android :</strong> dans Chrome, ouvre le menu puis choisis <em>Installer l’application</em> ou <em>Ajouter à l’écran d’accueil</em>.</p>
+        <p><strong>iPhone :</strong> dans Safari, touche <em>Partager</em> puis <em>Sur l’écran d’accueil</em>.</p>
+        <p class="helper">Aucune donnée n’est envoyée ailleurs. La progression est enregistrée uniquement sur l’appareil.${storageOK?'':' Le stockage local semble indisponible sur cet appareil.'}</p>
+      </section>
+    </section>`;
+}
+function chapterHub(ch){
+  return `
+    ${topBar('Chapitre '+ch.number, ch.title, true)}
+    <section class="screen">
+      <section class="activity-banner">
+        <div class="header">
+          <div class="copy">
+            <span class="kicker">${ch.theme}</span>
+            <h2>${ch.title}</h2>
+            <p>${ch.intro.join(' ')}</p>
+          </div>
+          <div class="media">${illustrations[ch.cover]}</div>
+        </div>
+        <div class="meta-strip"><div><small>Activités terminées</small><strong>${doneCount(ch)}/3 validantes</strong></div><div style="min-width:130px;width:45%"><div class="bar"><span style="width:${chapterProgress(ch)}%"></span></div></div></div>
+      </section>
+      <section class="activity-card">
+        <div class="left"><div class="activity-icon" style="background:linear-gradient(135deg,#1f3d63,#355982)">${iconHTML('layers')}</div><div><div class="activity-title">Les activités du chapitre</div><div class="activity-desc">Cours, cas BAC et révisions actives.</div></div></div>
+      </section>
+      <div class="activity-grid">
+        ${Object.entries(activityMeta).map(([key,meta]) => `
+          <button class="activity-list-btn open-activity" data-activity="${key}">
+            <div class="left"><div class="activity-icon" style="background:${meta.bg}">${iconHTML(meta.icon)}</div><div><div class="activity-title">${meta.title}${['qcm','vf','cards'].includes(key) && isCompleted(ch,key)?' ✓':''}</div><div class="activity-desc">${meta.desc}</div></div></div>
+            <div class="activity-trail">›</div>
+          </button>`).join('')}
+      </div>
+    </section>`;
+}
+function activityHeader(ch,key,title,subtitle,illu){
+  return `
+  ${topBar('Chapitre '+ch.number, ch.title, true)}
+  <section class="screen">
+    <section class="lesson-hero">
+      <div class="inner">
+        <div class="lesson-copy"><span class="kicker">${title}</span><h2>${subtitle}</h2><p>${ch.title}</p></div>
+        <div class="lesson-media">${illustrations[illu]}</div>
+      </div>
+    </section>`;
+}
+function courseScreen(ch){
+  return `${activityHeader(ch,'cours','Cours','Les notions essentielles du chapitre',ch.cover)}
+    <section class="panel"><h2>Introduction</h2><p>${ch.intro.join(' ')}</p></section>
+    <div class="topic-pills">${ch.sections.map((s,i)=>`<button class="topic-pill ${i===0?'active':''}" data-scroll="section-${i}">${i+1}. ${s.title}</button>`).join('')}</div>
+    ${ch.sections.map((s,i)=>`<section class="section-card" id="section-${i}"><div class="section-head"><div><h3>${s.title}</h3><p>À connaître pour le bac</p></div></div>${illustrations[s.image]}${s.html}</section>`).join('')}
+    <section class="panel"><h2>À retenir</h2><ul class="recap-list">${ch.remember.map(item=>`<li>${item}</li>`).join('')}</ul></section>
+  </section>`;
+}
+function caseScreen(ch){
+  const caseTab = route.caseTab || 'docs';
+  return `${activityHeader(ch,'case','Cas BAC',ch.case.title,ch.case.image)}
+    <div class="case-nav">
+      <button class="tab-btn ${caseTab==='docs'?'active':''}" data-case-tab="docs">Documents</button>
+      <button class="tab-btn ${caseTab==='questions'?'active':''}" data-case-tab="questions">Questions</button>
+      <button class="tab-btn ${caseTab==='correction'?'active':''}" data-case-tab="correction">Correction</button>
+    </div>
+    ${caseTab==='docs' ? ch.case.docs.map(doc=>`<section class="doc-card"><h3>${doc.title}</h3>${doc.html}</section>`).join('') : ''}
+    ${caseTab==='questions' ? ch.case.questions.map((q,i)=>`<section class="qa-item"><h4>${i+1}. ${q[0]} <span class="helper">(${q[1]} pts)</span></h4><p>Rédige une réponse structurée en mobilisant le vocabulaire du chapitre.</p></section>`).join('') : ''}
+    ${caseTab==='correction' ? ch.case.questions.map((q,i)=>`<section class="qa-item"><h4>${i+1}. ${q[0]} <span class="helper">(${q[1]} pts)</span></h4><details open><summary>Afficher la correction rédigée</summary><p>${q[2]}</p></details></section>`).join('') : ''}
+  </section>`;
+}
+function markAnswered(ch,key,index,choice){ chapterState(ch)[key][index] = choice; save(); }
+function resetActivity(ch,key){ chapterState(ch)[key] = {}; save(); }
+function questionScreen(ch,key){
+  const data = ch[key];
+  const idx = key==='qcm' ? route.quizIndex : route.vfIndex;
+  const q = data[idx];
+  const answers = chapterState(ch)[key];
+  const answer = Object.prototype.hasOwnProperty.call(answers, idx) ? answers[idx] : null;
+  const score = Object.entries(answers).filter(([i,val])=> data[i][2]===val).length;
+  const complete = Object.keys(answers).length;
+  const title = key==='qcm'?'QCM':'Vrai / Faux';
+  const subtitle = key==='qcm'?'Teste tes connaissances':'Valide les idées clés';
+  const optionButtons = q[1].map((ans,i)=>`<button class="answer-btn ${answer!==null && i===q[2] ? 'correct':''} ${answer!==null && i===answer && answer!==q[2] ? 'wrong':''}" data-answer="${i}" ${answer!==null?'disabled':''}>${answer!==null && i===q[2] ? '✓ ' : answer!==null && i===answer ? '✗ ' : ''}${ans}</button>`).join('');
+  return `${activityHeader(ch,key,title,subtitle,ch.cover)}
+    <section class="score-banner">
+      <div class="section-head"><div><h2>${title}</h2><p>${subtitle} question par question.</p></div><div class="progress-mini">${idx+1} / ${data.length}</div></div>
+      <div class="bar" style="margin-top:12px"><span style="width:${pct(idx+1,data.length)}%"></span></div>
+      <div class="score-grid">
+        <div class="score-chip"><strong>${score}</strong><span>bonnes réponses</span></div>
+        <div class="score-chip"><strong>${complete}</strong><span>réponses données</span></div>
+        <div class="score-chip"><strong>${pct(score,data.length)}%</strong><span>de réussite</span></div>
+      </div>
+    </section>
+    <section class="question-card" data-question-root="${key}-${idx}">
+      <div class="quiz-head"><h2>${idx+1}. ${q[0]}</h2></div>
+      <div class="answer-stack">${optionButtons}</div>
+      <div class="feedback ${answer===null ? '' : (answer===q[2] ? 'good' : 'bad')}" aria-live="polite">${answer===null ? 'Choisis une réponse pour voir l’explication.' : (answer===q[2] ? 'Bonne réponse ! ' : 'À revoir. ') + q[3]}</div>
+      <div class="nav-row">
+        <button class="ghost-btn secondary" data-prev-q ${idx===0?'disabled':''}>← Question précédente</button>
+        <button class="ghost-btn" data-reset-activity="${key}">Recommencer ${title.toLowerCase()}</button>
+        <button class="primary-btn" data-next-q ${idx===data.length-1?'disabled':''}>Question suivante →</button>
+      </div>
+      ${idx===data.length-1 ? `<p class="helper">${isCompleted(ch,key) ? '✓ Toutes les questions ont reçu une réponse.' : 'Dernière question du parcours.'}</p>` : ''}
+    </section>
+  </section>`;
+}
+function flashScreen(ch){
+  const cards = ch.cards; const idx = route.cardIndex; const flipped = route.flipped; const card = cards[idx]; const seen = chapterState(ch).cards;
+  return `${activityHeader(ch,'cards','Flashcards','Mémoriser l’essentiel', idx % 2 === 0 ? 'flash1' : 'flash2')}
+    <section class="flash-wrap">
+      <div class="section-head"><div><h2>Flashcards</h2><p>Touche la carte pour la retourner et mémoriser la notion.</p></div><div class="progress-mini">${Object.keys(seen).length}/${cards.length}</div></div>
+      <div class="bar"><span style="width:${pct(Object.keys(seen).length,cards.length)}%"></span></div>
+      <div class="flash-card ${flipped ? 'flipped' : ''}" id="flashCard">
+        <div class="stage">
+          <div class="flash-face front"><div class="flash-visual">${illustrations[idx % 2 === 0 ? 'flash1' : 'flash2']}</div><div><h3 class="flash-term">${card[0]}</h3><p class="helper">Tape pour afficher la définition.</p></div><div class="flash-footer"><span>Carte ${idx+1}/${cards.length}</span><span>Recto</span></div></div>
+          <div class="flash-face back"><div><h3 class="flash-term">${card[0]}</h3><p class="flash-def">${card[1]}</p></div><div class="flash-footer"><span>Carte ${idx+1}/${cards.length}</span><span>Verso</span></div></div>
+        </div>
+      </div>
+      <div class="nav-row">
+        <button class="ghost-btn secondary" data-prev-card ${idx===0?'disabled':''}>← Précédente</button>
+        <button class="ghost-btn" data-reset-cards>Recommencer les cartes</button>
+        <button class="primary-btn" data-next-card ${idx===cards.length-1?'disabled':''}>Suivante →</button>
+      </div>
+      ${isCompleted(ch,'cards') ? '<p class="helper">✓ Toutes les cartes ont été découvertes.</p>' : ''}
+    </section>
+  </section>`;
+}
+function casesScreen(){
+  return `${topBar('Dossiers BAC','Retrouve les études de cas des chapitres',false)}
+  <section class="screen">
+    <section class="screen-title"><div><h1>Dossiers BAC</h1><p>Accès direct aux cas d’entraînement de chaque chapitre.</p></div></section>
+    <div class="chapters">${chapters.map(ch=>`<article class="chapter-card"><div class="chapter-cover">${illustrations[ch.case.image]}</div><div class="chapter-info"><div class="chapter-meta"><span class="label">Chapitre ${ch.number}</span></div><h3 class="chapter-title">${ch.case.title}</h3><p class="chapter-sub">${ch.title}</p><button class="primary-btn open-direct-case" data-case-open="${ch.id}">Ouvrir le cas BAC</button></div></article>`).join('')}</div>
+  </section>`;
+}
+function progressScreen(){
+  const validatedCount = totalValidated();
+  return `${topBar('Progression','Suivi local sur cet appareil',false)}
+  <section class="screen">
+    <section class="screen-title"><div><h1>Ma progression</h1><p>Les données sont stockées en local, sans compte et sans envoi vers un serveur.</p></div></section>
+    <section class="progress-card"><div class="section-head"><div><h2>Vue d’ensemble</h2><p>Validation d’un chapitre = QCM + Vrai / Faux + flashcards terminés.</p></div><strong>${pct(validatedCount,chapters.length)}%</strong></div><div class="bar" style="margin-top:12px"><span style="width:${pct(validatedCount,chapters.length)}%"></span></div></section>
+    ${chapters.map(ch=>`<section class="progress-card"><div class="section-head"><div><h3>Chapitre ${ch.number}</h3><p>${ch.title}</p></div><span class="valid-pill" style="background:${validated(ch)?'#eaf8ee':'#f5f8fc'};color:${validated(ch)?'var(--green)':'var(--muted)'}">${validated(ch)?'Validé':'En cours'}</span></div><div class="score-grid"><div class="score-chip"><strong>${isCompleted(ch,'qcm')?'✓':'•'}</strong><span>QCM</span></div><div class="score-chip"><strong>${isCompleted(ch,'vf')?'✓':'•'}</strong><span>Vrai / Faux</span></div><div class="score-chip"><strong>${isCompleted(ch,'cards')?'✓':'•'}</strong><span>Flashcards</span></div></div><div class="bar" style="margin-top:12px"><span style="width:${chapterProgress(ch)}%"></span></div></section>`).join('')}
+  </section>`;
+}
+function profileScreen(){
+  return `${topBar('Profil élève','Application installable hors connexion',false)}
+  <section class="screen">
+    <section class="screen-title"><div><h1>À propos de l’application</h1><p>Version V3 au style magazine économique moderne.</p></div></section>
+    <section class="panel"><h2>Fonctionnement</h2><ul class="recap-list"><li>Application de révision PWA installable sur téléphone.</li><li>Progression enregistrée uniquement sur l’appareil via localStorage.</li><li>Illustrations originales intégrées localement.</li><li>Deux chapitres déjà disponibles, extensibles sans changer le moteur.</li></ul></section>
+    <section class="install-card"><h2>Installation</h2><p><strong>Android :</strong> Chrome → menu → Installer l’application.</p><p><strong>iPhone :</strong> Safari → Partager → Sur l’écran d’accueil.</p><p class="helper">Première ouverture avec Internet nécessaire pour mettre en cache les fichiers.</p></section>
+  </section>`;
+}
+function render(){
+  const ch = route.chapterId ? chapterById(route.chapterId) : null;
+  let html='';
+  if(route.screen==='home') html = homeScreen();
+  else if(route.screen==='chapter' && ch && !route.activity) html = chapterHub(ch);
+  else if(route.screen==='chapter' && ch && route.activity==='cours') html = courseScreen(ch);
+  else if(route.screen==='chapter' && ch && route.activity==='case') html = caseScreen(ch);
+  else if(route.screen==='chapter' && ch && route.activity==='qcm') html = questionScreen(ch,'qcm');
+  else if(route.screen==='chapter' && ch && route.activity==='vf') html = questionScreen(ch,'vf');
+  else if(route.screen==='chapter' && ch && route.activity==='cards') html = flashScreen(ch);
+  else if(route.screen==='cases') html = casesScreen();
+  else if(route.screen==='progress') html = progressScreen();
+  else html = profileScreen();
+  app.innerHTML = html;
+  bindEvents();
+  bottomNavHTML();
+  window.scrollTo({top:0,behavior:'auto'});
+}
+function bindEvents(){
+  document.querySelectorAll('[data-open]').forEach(btn => btn.addEventListener('click', () => { route = {...route, screen:'chapter', chapterId:btn.dataset.open, activity:null}; render(); }));
+  document.querySelectorAll('[data-case-open]').forEach(btn => btn.addEventListener('click', () => { route = {...route, screen:'chapter', chapterId:btn.dataset.caseOpen, activity:'case', caseTab:'docs'}; render(); }));
+  document.querySelectorAll('.open-activity').forEach(btn => btn.addEventListener('click', () => { const activity = btn.dataset.activity; route = {...route, activity, caseTab:'docs', quizIndex:0, vfIndex:0, cardIndex:0, flipped:false}; render(); }));
+  const backBtn = document.querySelector('[data-back]');
+  if(backBtn) backBtn.addEventListener('click', () => {
+    if(route.screen==='chapter' && route.activity) route = {...route, activity:null};
+    else route = {...route, screen:'home', chapterId:null, activity:null};
+    render();
+  });
+  document.querySelectorAll('[data-scroll]').forEach(btn=>btn.addEventListener('click',()=>{ document.querySelectorAll('[data-scroll]').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); document.getElementById(btn.dataset.scroll)?.scrollIntoView({behavior:'smooth',block:'start'}); }));
+  document.querySelectorAll('[data-case-tab]').forEach(btn=>btn.addEventListener('click',()=>{ route={...route, caseTab:btn.dataset.caseTab}; render(); }));
+  if(route.screen==='chapter' && route.chapterId && (route.activity==='qcm' || route.activity==='vf')){
+    const ch=chapterById(route.chapterId); const key=route.activity; const data=ch[key]; const idx=key==='qcm'?route.quizIndex:route.vfIndex; const answers=chapterState(ch)[key];
+    document.querySelectorAll('[data-answer]').forEach(btn => btn.addEventListener('click', ()=>{
+      if(Object.prototype.hasOwnProperty.call(answers, idx)) return;
+      markAnswered(ch,key,idx,Number(btn.dataset.answer));
+      render();
+    }));
+    const prev=document.querySelector('[data-prev-q]'); if(prev) prev.addEventListener('click',()=>{ route={...route, [key==='qcm'?'quizIndex':'vfIndex']:Math.max(0,idx-1)}; render(); });
+    const next=document.querySelector('[data-next-q]'); if(next) next.addEventListener('click',()=>{ route={...route, [key==='qcm'?'quizIndex':'vfIndex']:Math.min(data.length-1,idx+1)}; render(); });
+    document.querySelectorAll('[data-reset-activity]').forEach(btn=>btn.addEventListener('click',()=>{ resetActivity(ch,key); if(key==='qcm') route={...route,quizIndex:0}; else route={...route,vfIndex:0}; render(); }));
+  }
+  if(route.screen==='chapter' && route.chapterId && route.activity==='cards'){
+    const ch=chapterById(route.chapterId); const seen=chapterState(ch).cards;
+    const flash=document.getElementById('flashCard'); if(flash) flash.addEventListener('click',()=>{ route={...route, flipped:!route.flipped}; if(route.flipped===false){ seen[route.cardIndex]=true; save(); } render(); });
+    const prev=document.querySelector('[data-prev-card]'); if(prev) prev.addEventListener('click',()=>{ route={...route, cardIndex:Math.max(0,route.cardIndex-1), flipped:false}; render(); });
+    const next=document.querySelector('[data-next-card]'); if(next) next.addEventListener('click',()=>{ route={...route, cardIndex:Math.min(ch.cards.length-1,route.cardIndex+1), flipped:false}; render(); });
+    const reset=document.querySelector('[data-reset-cards]'); if(reset) reset.addEventListener('click',()=>{ chapterState(ch).cards={}; save(); route={...route,cardIndex:0,flipped:false}; render(); });
+  }
+}
+render();
+if('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
