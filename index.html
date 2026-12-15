@@ -552,7 +552,7 @@ function progressScreen(){
 function profileScreen(){
   return `${topBar('Profil élève','Application installable hors connexion',false)}
   <section class="screen">
-    <section class="screen-title"><div><h1>À propos de l’application</h1><p>Version V4.0 au style magazine économique moderne.</p></div></section>
+    <section class="screen-title"><div><h1>À propos de l’application</h1><p>Version V4.1 au style magazine économique moderne.</p></div></section>
     <section class="panel"><h2>Fonctionnement</h2><ul class="recap-list"><li>Application de révision PWA installable sur téléphone.</li><li>Progression enregistrée uniquement sur l’appareil via localStorage.</li><li>Illustrations originales intégrées localement.</li><li>Deux chapitres déjà disponibles, extensibles sans changer le moteur.</li></ul></section>
     <section class="install-card"><h2>Installation</h2><p><strong>Android :</strong> Chrome → menu → Installer l’application.</p><p><strong>iPhone :</strong> Safari → Partager → Sur l’écran d’accueil.</p><p class="helper">Première ouverture avec Internet nécessaire pour mettre en cache les fichiers.</p></section>
   </section>`;
@@ -567,6 +567,7 @@ function render(){
   else if(route.screen==='chapter' && ch && route.activity==='qcm') html = questionScreen(ch,'qcm');
   else if(route.screen==='chapter' && ch && route.activity==='vf') html = questionScreen(ch,'vf');
   else if(route.screen==='chapter' && ch && route.activity==='cards') html = flashScreen(ch);
+  else if(route.screen==='engine') html = screen41();
   else if(route.screen==='preview') html = previewScreen();
   else if(route.screen==='testmenu') html = testMenu();
   else if(route.screen==='chapters') html = programScreen();
@@ -577,6 +578,7 @@ function render(){
   app.innerHTML = html + (route.screen==='home'?'':'<footer class="edition-footer inner-footer">Révisions BAC · Lycée Montaigne · Mulhouse</footer>');
   bindEvents();
   bindV4();
+  bind41();
   bottomNavHTML();
   window.scrollTo({top:0,behavior:'auto'});
 }
@@ -612,7 +614,7 @@ function bindEvents(){
     const reset=document.querySelector('[data-reset-cards]'); if(reset) reset.addEventListener('click',()=>{ chapterState(ch).cards={}; save(); route={...route,cardIndex:0,flipped:false}; render(); });
   }
 }
-</script><script src="v4-program.js"></script><script src="v4-ui.js"></script><script>
+</script><script src="v4-program.js"></script><script src="v4-ui.js"></script><script src="v41-data.js"></script><script src="v41-engine.js"></script><script>
 render();
 if('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
