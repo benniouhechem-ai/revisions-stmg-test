@@ -59,39 +59,146 @@
     const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
     const btn=(label,cls,data='')=>'<button class="ec3-btn '+cls+'" type="button" '+data+'>'+label+'</button>';
     const focus=q=>root.querySelector(q)?.focus({preventScroll:true});
-    const showMap=()=>{const el=root.querySelector('[data-city-map]');el?.focus({preventScroll:true});el?.scrollIntoView({block:'nearest',behavior:'auto'});};
+    const showMap=({keepFocus=false}={})=>{const el=root.querySelector('[data-city-map]');if(!keepFocus)el?.focus({preventScroll:true});el?.querySelector('.ec3-map')?.scrollIntoView({block:'nearest',behavior:'auto'});};
     const announce=t=>{root.querySelector('.ec3-announcement').textContent=t;};
-    function geometry(f,index,multiple) {
-      const a=agents[f.from],b=agents[f.to],x=a.x*10,y=a.y*6.2,X=b.x*10,Y=b.y*6.2,dx=X-x,dy=Y-y,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
-      const start={x:x+ux*80,y:y+uy*40},end={x:X-ux*86,y:Y-uy*49};
-      const off=65+index*24;
-      const control={x:(x+X)/2-uy*off,y:(y+Y)/2+ux*off};
-      return {d:'M '+start.x+' '+start.y+' Q '+control.x+' '+control.y+' '+end.x+' '+end.y,px:(start.x+2*control.x+end.x)/40,py:(start.y+2*control.y+end.y)/24.8};
-    }
-    function draw({flows=[],highlights=[],sequential=false,animate=false,onSelect}={}) {
+    let stopMotion, observer;
+    function draw({flows=[],highlights=[],animate=false,onSelect,animateIndices}={}) {
       const host=root.querySelector('[data-city-map]');
       if(!host)return;
+      stopMotion?.();
+      observer?.disconnect();
       const focused=document.activeElement?.dataset?.pin;
       const g=flows.filter(f=>agents[f.from]&&agents[f.to]&&f.from!==f.to&&typeNames[f.type]);
       const nodes=new Set([...highlights,...g.flatMap(f=>[f.from,f.to])]);
-      const motion=animate&&!reduce();
-      const seq=motion&&sequential;
-      const ends=[];
-      const shapes=g.map((f,k)=>{
-        const i=g.slice(0,k).filter(x=>x.from===f.from&&x.to===f.to).length;
-        const geom=geometry(f,i),delay=seq?.5+k*1.35:0;
-        ends.push({...geom,delay,f});
-        return '<g'+(seq?' class="ec3-arrive" style="--ec3-show:'+delay+'s"':'')+'><path class="ec3-flow-shadow" d="'+geom.d+'"/><path class="ec3-flow ec3-flow-'+f.type+'" d="'+geom.d+'" marker-end="url(#'+id+'-arr-'+f.type+')"/>'+
-          (motion?'<g><path d="M -10 -10 L 5 0 L -10 10" class="ec3-chevron ec3-flow-'+f.type+'" opacity="0"><set attributeName="opacity" to="1" begin="'+delay+'s" dur="1.25s"/><animateMotion rotate="auto" dur="1.25s" begin="'+delay+'s" repeatCount="1" path="'+geom.d+'"/></path></g>':'')+'</g>';
-      });
-      const svg='<svg class="ec3-network-arrows" aria-hidden="true" viewBox="0 0 1000 620" preserveAspectRatio="none"><defs>'+['r','m'].map(t=>'<marker id="'+id+'-arr-'+t+'" markerWidth="38" markerHeight="38" markerUnits="userSpaceOnUse" orient="auto" refX="5.6" refY="3" viewBox="0 0 6 6"><path d="m0 0 6 3-6 3z" class="ec3-marker-'+t+'"/></marker>').join('')+'</defs>'+shapes.join('')+'</svg>';
-      const captions='<div class="ec3-flow-captions" aria-hidden="true">'+ends.map(({px,py,delay,f})=>'<span class="is-'+f.type+(seq?' ec3-arrive':'')+'" style="--ec3-fx:'+px+'%;--ec3-fy:'+py+'%;--ec3-show:'+delay+'s"><b>'+(f.type==='m'?'€':'→')+'</b><span>'+esc(f.label)+'</span></span>').join('')+'</div>';
-      host.innerHTML='<figure class="ec3-map" aria-label="Carte illustrée des cinq pôles économiques"><img src="./c03-art/city.webp" alt="" class="ec3-scenery" fetchpriority="high">'+svg+captions+
+      const animated=g.map((_,i)=>i).filter(i=>animate&&(!animateIndices||animateIndices.includes(i)));
+      const motion=animated.length>0&&!reduce();
+      host.innerHTML='<figure class="ec3-map" aria-label="Carte illustrée des cinq pôles économiques"><img src="./c03-art/city.webp" alt="" class="ec3-scenery" fetchpriority="high"><svg class="ec3-network-arrows" aria-hidden="true"></svg>'+
         entries.map(([key,item])=>{
           const active=nodes.has(key), tag=onSelect?'button':'span';
           const name=key==='a'?'<span class="ec3-map-full">Administrations publiques</span><span class="ec3-map-compact" aria-hidden="true">Adm. publiques</span>':item.name;
           return '<'+tag+' class="ec3-pin'+(active?' is-selected':'')+(nodes.size&&!active?' ec3-background-pin':'')+'" style="--ec3-x:'+item.x+'%;--ec3-y:'+item.y+'%;--ec3-agent:'+item.color+'" data-pin="'+key+'"'+(onSelect?' type="button" aria-pressed="'+active+'"':'')+'><span class="ec3-map-medal">'+icon(item.icon)+'</span><span class="ec3-map-name">'+name+'</span></'+tag+'>';
-        }).join('')+'<figcaption class="ec3-map-caption">La place des échanges</figcaption></figure>';
+        }).join('')+'<figcaption class="ec3-map-caption">La place des échanges</figcaption></figure>'+
+        (g.length?'<div class="ec3-map-phase" data-map-phase hidden aria-live="off"></div><ol class="ec3-map-key" aria-label="Légende numérotée de la carte">'+g.map((f,i)=>'<li class="is-'+f.type+'"><b aria-hidden="true">'+(i+1)+'</b><span><strong>'+esc(f.label)+' · '+typeNames[f.type]+'</strong><small>'+agents[f.from].name+' → '+agents[f.to].name+'</small></span></li>').join('')+'</ol>':'');
+      const map=host.querySelector('.ec3-map'), svg=map.querySelector('.ec3-network-arrows'), phase=host.querySelector('[data-map-phase]');
+      const pins=Object.fromEntries([...map.querySelectorAll('[data-pin]')].map(pin=>[pin.dataset.pin,pin]));
+      const lerp=(a,b,t)=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});
+      const point=(a,c,b,t)=>lerp(lerp(a,c,t),lerp(c,b,t),t);
+      const inside=(p,r)=>p.x>r.x-4&&p.x<r.x+r.w+4&&p.y>r.y-4&&p.y<r.y+r.h+4;
+      const travelGlyph={
+        book:'<path d="M2 5c4-2 7-1 10 1 3-2 6-3 10-1v14c-4-1-7-1-10 1-3-2-6-2-10-1zM12 6v14M5 8l4 1m6 0 4-1M5 12l4 1m6 0 4-1"/>',
+        work:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a1 1 0 011-1h6a1 1 0 011 1v2M3 12c5 4 13 4 18 0m-9 1v4"/>',
+        bike:'<circle cx="5" cy="17" r="4"/><circle cx="19" cy="17" r="4"/><path d="M5 17l4-7 5 7H5l4-7-2-3m3 0H6m8 10 3-9h3l1 2"/>',
+        cash:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M5 9c2 0 3-1 3-2m8 10c0-1 1-2 3-2m-5-6a3 3 0 100 6m-5-3h4"/>',
+        box:'<path d="m2 7 10-4 10 4v11l-10 4-10-4zm0 0 10 4 10-4m-10 4v11m-5-17 10 4v4"/>',
+        service:'<path d="M9 19h6m-5 3h4m-6-6v-2a6 6 0 1 1 8 0v2z"/>'
+      };
+      const tokenFor=f=>f.type==='m'?'cash':/livre|prêt(?! gratuit de vélos)/i.test(f.label)?'book':/travail fourni|travail de/i.test(f.label)?'work':/vélo|réparation/i.test(f.label)&&!/banc/i.test(f.label)?'bike':/import|pièce|composant|banc/i.test(f.label)?'box':'service';
+      const fixedAmount=f=>f.label.match(/\d[\d   ]*\s*€/u)?.[0]??'';
+      const defs=['r','m'].map(t=>'<marker id="'+id+'-arr-'+t+'" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto" refX="11.5" refY="6" viewBox="0 0 13 12"><path d="M1 1L12 6L1 11z" class="ec3-marker-'+t+'" stroke="white" stroke-width="1.2" stroke-linejoin="round"/></marker>').join('');
+      let geometry=[],lastSize='',active=-2,startTime,frame;
+      let statusCode='';
+      function layout(){
+        const width=map.clientWidth,height=map.clientHeight;
+        if(!width||!height||lastSize===width+'x'+height)return;
+        lastSize=width+'x'+height;
+        svg.setAttribute('viewBox','0 0 '+width+' '+height);
+        svg.setAttribute('preserveAspectRatio','none');
+        const base=svg.getBoundingClientRect();
+        const rect=Object.fromEntries(Object.entries(pins).map(([k,el])=>{const r=el.getBoundingClientRect();return [k,{x:r.left-base.left,y:r.top-base.top,w:r.width,h:r.height}];}));
+        const center=k=>({x:rect[k].x+rect[k].w/2,y:rect[k].y+rect[k].h/2});
+        const markerCenter=k=>{
+          const m=pins[k].querySelector('.ec3-map-medal').getBoundingClientRect();
+          return {x:m.left-base.left+m.width/2-(width>340?4:0),y:m.top-base.top+m.height/2-(width<=340?8:0)};
+        };
+        const reserved=[];
+        geometry=g.map((f,i)=>{
+          const a=center(f.from),b=center(f.to),dx=b.x-a.x,dy=b.y-a.y,len=Math.max(1,Math.hypot(dx,dy));
+          const parallel=g.filter(x=>x.from===f.from&&x.to===f.to);
+          const opposite=g.some(x=>x.from===f.to&&x.to===f.from);
+          const sameIndex=g.slice(0,i).filter(x=>x.from===f.from&&x.to===f.to).length;
+          const lane=Math.min(100,len*.37)*(opposite?(1+sameIndex*.68):parallel.length>1?(sameIndex%2?-1:1)*(1+Math.floor(sameIndex/2)*.75):.34);
+          const c={x:(a.x+b.x)/2-dy/len*lane,y:(a.y+b.y)/2+dx/len*lane};
+          let t0=0,t1=1;
+          // Clip the line outside the actual HTML labels; the traveler goes all the way to the destination.
+          while(t0<.49&&inside(point(a,c,b,t0),rect[f.from]))t0+=.0125;
+          while(t1>.51&&inside(point(a,c,b,t1),rect[f.to]))t1-=.0125;
+          const u=point(a,c,b,t0),v=point(a,c,b,t1);
+          const tangent=lerp({x:c.x-a.x,y:c.y-a.y},{x:b.x-c.x,y:b.y-c.y},t0);
+          const ctrl={x:u.x+(t1-t0)*tangent.x,y:u.y+(t1-t0)*tangent.y};
+          const d='M'+u.x+' '+u.y+' Q'+ctrl.x+' '+ctrl.y+' '+v.x+' '+v.y;
+          const order=[.48,.61,.35,.72,.25,.82,.16];
+          const locations=order.map(fr=>point(u,ctrl,v,fr));
+          const collisionFree=p=>p.x>14&&p.x<width-14&&p.y>14&&p.y<height-14&&!Object.values(rect).some(r=>inside(p,{x:r.x-10,y:r.y-10,w:r.w+20,h:r.h+20}))&&reserved.every(r=>Math.hypot(r.x-p.x,r.y-p.y)>23);
+          let marker=locations.find(collisionFree);
+          if(!marker){
+            const normal={x:-dy/len,y:dx/len};
+            marker=locations.flatMap(p=>[22,-22,38,-38].map(o=>({x:p.x+normal.x*o,y:p.y+normal.y*o}))).find(collisionFree);
+          }
+          marker=marker||locations[0];reserved.push(marker);
+          return {f,a,b,c,d,marker,ins:markerCenter(f.from),out:markerCenter(f.to)};
+        });
+        svg.innerHTML='<defs>'+defs+'</defs>'+geometry.map(({f,d,marker},i)=>'<g class="ec3-route" data-flow-index="'+i+'" data-from="'+f.from+'" data-to="'+f.to+'" data-type="'+f.type+'"><path class="ec3-flow-shadow" d="'+d+'"/><path class="ec3-flow ec3-flow-'+f.type+'" d="'+d+'" marker-end="url(#'+id+'-arr-'+f.type+')"/><g transform="translate('+marker.x+' '+marker.y+')" class="ec3-index ec3-index-'+f.type+'"><circle r="10.5"/><text text-anchor="middle" dominant-baseline="central">'+(i+1)+'</text></g></g>').join('')+'<g class="ec3-traveler" data-flow-token hidden></g>';
+      }
+      const cssState=(i,arriving)=>{
+        const gf=g[i];
+        if(!gf)return;
+        Object.values(pins).forEach(p=>p.classList.remove('ec3-sending','ec3-receiving'));
+        pins[arriving?gf.to:gf.from]?.classList.add(arriving?'ec3-receiving':'ec3-sending');
+        if(phase){
+          const verb=arriving?'À l’arrivée':'En circulation';
+          const message=arriving?(gf.why||'Le flux est arrivé chez le destinataire.'):(agents[gf.from].name+' → '+agents[gf.to].name);
+          phase.hidden=false;phase.className='ec3-map-phase is-'+gf.type;
+          phase.innerHTML='<strong>'+verb+' · '+esc(gf.label)+' — '+typeNames[gf.type]+'</strong><small>'+esc(message)+'</small>';
+        }
+      };
+      function clearMotion(){
+        cancelAnimationFrame(frame);
+        Object.values(pins).forEach(p=>p.classList.remove('ec3-sending','ec3-receiving'));
+        const token=svg.querySelector('[data-flow-token]');
+        if(token){token.setAttribute('hidden','');token.style.visibility='hidden';}
+        svg.querySelectorAll('.ec3-route').forEach(el=>{el.style.opacity='1';});
+        map.classList.remove('ec3-map-playing');
+      }
+      function tick(now){
+        if(!map.isConnected||reduce()){clearMotion();return;}
+        if(startTime==null)startTime=now;
+        const elapsed=now-startTime;
+        const span=1510, n=Math.floor(elapsed/span);
+        const t=elapsed%span;
+        if(n>=animated.length){clearMotion();return;}
+        const i=animated[n], geom=geometry[i];
+        if(!geom){frame=requestAnimationFrame(tick);return;}
+        const token=svg.querySelector('[data-flow-token]');
+        const kind=tokenFor(geom.f);
+        if(active!==i||token.dataset.kind!==kind){
+          active=i;
+          const amount=fixedAmount(geom.f);
+          token.dataset.kind=kind;token.dataset.flow=i;
+          token.setAttribute('class','ec3-traveler is-'+geom.f.type);
+          token.innerHTML='<circle r="16.5"/><g transform="translate(-11,-11) scale(.92)">'+travelGlyph[kind]+'</g>'+(amount?'<rect x="-29" y="18" width="58" height="17" rx="7"/><text x="0" y="30" text-anchor="middle">'+esc(amount)+'</text>':'');
+        }
+        token.removeAttribute('hidden');token.style.visibility='visible';
+        const pct=Math.max(0,Math.min(1,(t-175)/990));
+        let p=point(geom.a,geom.c,geom.b,pct);
+        if(pct<.24)p=lerp(geom.ins,p,pct/.24);
+        else if(pct>.76)p=lerp(p,geom.out,(pct-.76)/.24);
+        token.setAttribute('transform','translate('+p.x+' '+p.y+')');
+        token.dataset.progress=pct.toFixed(3);
+        token.style.opacity=t<1220?'1':String(Math.max(0,1-(t-1220)/235));
+        const nextStatus=i+':'+(pct>=1);
+        if(nextStatus!==statusCode){statusCode=nextStatus;cssState(i,pct>=1);}
+        svg.querySelectorAll('.ec3-route').forEach((el,k)=>{el.style.opacity=animated.indexOf(k)<=n?'1':'0';});
+        frame=requestAnimationFrame(tick);
+      }
+      layout();
+      const resizeObserver=new ResizeObserver(()=>{if(!map.isConnected)resizeObserver.disconnect();else layout();});
+      observer=resizeObserver;observer.observe(map);
+      stopMotion=clearMotion;
+      if(motion){
+        map.classList.add('ec3-map-playing');
+        svg.querySelectorAll('.ec3-route').forEach((el,i)=>{if(animated.includes(i))el.style.opacity='0';});
+        frame=requestAnimationFrame(tick);
+      }
       host.querySelectorAll('button[data-pin]').forEach(b=>b.onclick=()=>onSelect(b.dataset.pin));
       if(focused)focus('button[data-pin="'+focused+'"]');
     }
@@ -113,16 +220,16 @@
       controls.innerHTML='';
       const mod=mode==='build'?window.C03CityBuild:window.C03CityStory;
       draw();
-      if(mod?.mount)dispose=mod.mount(host,{agents,draw,announce,renderFlows,showMap});
+      if(mod?.mount)dispose=mod.mount(host,{agents,draw,announce,renderFlows,showMap,onComplete:options.onComplete});
       else host.textContent='Ce module n’est pas chargé.';
     }
     function play(animate){
       const o=operations[op],g=o.flows.filter(f=>filter==='all'||f.type===filter);
-      draw({flows:g,highlights:o.flows.flatMap(f=>[f.from,f.to]),animate,sequential:true});
+      draw({flows:g,highlights:o.flows.flatMap(f=>[f.from,f.to]),animate});
     }
     function render(){
-      dispose?.();dispose=null;
-      root.innerHTML='<section class="ec3-circuit"><div class="ec3-heading"><div><span class="ec3-eyebrow">Chapitre 3 · Laboratoire</span><h1>Le circuit économique <em>interactif</em></h1><p>'+modes[mode][2]+'</p></div><span class="ec3-city-badge">'+icon('building')+' Les 5 pôles de la ville</span></div><nav class="ec3-modebar" aria-label="Modes du circuit">'+Object.entries(modes).map(([key,[label,symbol]])=>btn(icon(symbol)+label,'ec3-mode','data-mode="'+key+'" aria-pressed="'+(mode===key)+'"')).join('')+'</nav><div data-city-controls></div><div class="ec3-city-grid"><div data-city-map tabindex="-1" role="region" aria-label="Carte des échanges"></div><div class="ec3-side" data-city-panel></div></div><div class="ec3-legend"><span><i class="is-r"></i> Flux réel</span><span><i class="is-m"></i> Flux monétaire</span><span>La pointe indique le destinataire.</span></div><p class="ec3-announcement ec3-sr" role="status"></p></section>';
+      stopMotion?.();observer?.disconnect();dispose?.();dispose=null;
+      root.innerHTML='<section class="ec3-circuit"><div class="ec3-heading"><div><span class="ec3-eyebrow">Chapitre 3 · Laboratoire</span><h1>Le circuit économique <em>interactif</em></h1><p>'+modes[mode][2]+'</p></div><span class="ec3-city-badge">'+icon('building')+' Les 5 pôles de la ville</span></div><nav class="ec3-modebar" aria-label="Modes du circuit">'+Object.entries(modes).map(([key,[label,symbol]])=>btn(icon(symbol)+label,'ec3-mode','data-mode="'+key+'" aria-pressed="'+(mode===key)+'"')).join('')+'</nav><div data-city-controls></div><p class="ec3-orientation-note">Tu peux tourner ton écran pour agrandir la carte.</p><div class="ec3-city-grid"><div data-city-map tabindex="-1" role="region" aria-label="Carte des échanges"></div><div class="ec3-side" data-city-panel></div></div><div class="ec3-legend"><span><i class="is-r"></i> Flux réel</span><span><i class="is-m"></i> Flux monétaire</span><span>La pointe indique le destinataire.</span></div><p class="ec3-announcement ec3-sr" role="status"></p></section>';
       show();
     }
     const click=ev=>{
@@ -133,12 +240,12 @@
       else if(d.pick){agent=d.pick;show();focus('[data-pick="'+agent+'"]');}
       else if(d.chooseOp){mode='observe';op=d.chooseOp;filter='all';render();focus('[data-op]');}
       else if(d.filter){filter=d.filter;show();focus('[data-filter="'+filter+'"]');}
-      else if('replay' in d){play(true);announce(reduce()?'Les flux sont affichés sans animation.':'Animation relancée.');}
+      else if('replay' in d){play(true);showMap();announce(reduce()?'Les flux sont affichés sans animation.':'Animation relancée.');}
       else if('instant' in d){play(false);announce('Les flux sont affichés.');}
     };
     const change=ev=>{if(ev.target.matches('select[data-op]')){op=ev.target.value;filter='all';show();focus('[data-op]');}};
     root.addEventListener('click',click);root.addEventListener('change',change);
-    root._ec3CircuitDestroy=()=>{dispose?.();root.removeEventListener('click',click);root.removeEventListener('change',change);};
+    root._ec3CircuitDestroy=()=>{stopMotion?.();observer?.disconnect();dispose?.();root.removeEventListener('click',click);root.removeEventListener('change',change);};
     render();
   }
   window.C03Circuit={mount,operations,agents};

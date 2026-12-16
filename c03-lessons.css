@@ -62,12 +62,6 @@
 .c03ls-line i{position:relative;display:block;border-bottom:3px solid var(--flow);height:.56rem;margin:0 .14rem}
 .c03ls-line i::after{content:"";position:absolute;right:0;bottom:-6px;border-right:3px solid var(--flow);border-top:3px solid var(--flow);width:9px;height:9px;transform:rotate(45deg)}
 .c03ls-line.g i::after{right:auto;left:0;transform:rotate(-135deg)}
-.c03ls-line i::before{content:"";position:absolute;display:block;bottom:-5px;color:var(--flow);width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 1px #fff;opacity:0}
-.play-flows .c03ls-line{animation:c03ls-appear .45s backwards;animation-delay:calc(.12s + var(--step)*.82s)}
-.play-flows .c03ls-line i::before{animation:c03ls-travel .65s ease-in-out both;animation-delay:calc(.28s + var(--step)*.82s)}
-.play-flows .c03ls-line.g i::before{animation-direction:reverse;animation-timing-function:ease-in-out}
-@keyframes c03ls-appear{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
-@keyframes c03ls-travel{from{left:1%;opacity:.94}93%{opacity:1}to{left:calc(100% - 7px);opacity:0}}
 .c03ls-flow-sr{position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap}
 .c03ls-practice-end{display:flex;align-items:center;gap:.75rem;margin:.78rem 0 0}
 .c03ls-practice-end>div{display:flex;flex-wrap:wrap;gap:.45rem;flex:none}
@@ -124,7 +118,6 @@
   .c03ls-scene-name{top:.13rem;left:.34rem;padding-right:.4rem;font-size:.76rem}
   .c03ls-scenes li p{font-size:.86rem}
 }
-@media (prefers-reduced-motion:reduce){.c03ls .play-flows .c03ls-line,.c03ls .play-flows .c03ls-line i::before{animation:none}}
 /* Le panorama de Léa est cadré sur les visages et les décors de l'atelier. */
 .c03ls-hero img[src$="lea-hero.webp"]{object-position:center 22%}
 .c03ls-expert-side .c03ls-flow-agent img{aspect-ratio:1.04;max-width:none;object-position:45% center}
@@ -133,3 +126,22 @@
   .c03ls-hero:has(img[src$="lea-hero.webp"])>div{max-width:65%}
   .c03ls-hero:has(img[src$="lea-hero.webp"]) h1{white-space:nowrap;font-size:clamp(2.5rem,3.55vw,3.36rem)}
 }
+/* Each object traverses the actual positions of the two actors, including on mobile. */
+.c03ls-flow{position:relative}
+.c03ls-flow-agent{outline:2px solid transparent;outline-offset:2px}
+.c03ls-flow-agent.flow-emitting{outline-color:#a24818}
+.c03ls-line.flow-current .c03ls-line-label{box-shadow:inset 0 0 0 1px currentColor}
+.c03ls-traveler{position:absolute;top:0;left:0;z-index:4;display:flex;align-items:center;gap:.2rem;padding:.27rem;border:2px solid #145487;border-radius:8px;color:#0b3965;background:#f8fbff;white-space:nowrap;pointer-events:none;box-shadow:0 2px 6px #13294d44}
+.c03ls-traveler.m{color:#075b34;border-color:#087647;background:#f4fff7}
+.c03ls .c03ls-traveler svg{width:24px;height:24px;flex:none}
+.c03ls-motion-note{margin:.5rem 0 0;min-height:2.4em;font-size:.88rem;font-weight:650;text-align:center}
+.c03ls-key h3{word-break:normal;overflow-wrap:normal;hyphens:none;align-items:flex-start}
+.c03ls-key h3 svg{flex-shrink:0}
+@media(min-width:681px) and (max-width:1220px){.c03ls-cards.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:440px){.c03ls-cards.five .c03ls-key h3{font-size:.84rem}}
+.c03ls-motion-controls{display:flex;justify-content:center;margin:.15rem 0 .66rem}
+.c03ls .c03ls-replay{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.55rem .95rem;border:1px solid #980631;border-radius:11px;background:linear-gradient(#c8124b,#a20837);box-shadow:0 3px 6px #46012136;color:#fff;font:inherit;font-weight:840;cursor:pointer}
+.c03ls .c03ls-replay svg{width:20px;height:20px;flex:none}
+.c03ls .c03ls-replay:hover{background:#a20837}
+@media(max-width:365px){.c03ls-cards.five .c03ls-key h3{display:block}.c03ls-cards.five .c03ls-key h3 svg{display:none}}
+@media(min-width:1221px) and (max-width:1390px){.c03ls-cards.five .c03ls-key h3{font-size:clamp(.93rem,1.3vw,1.1rem)}}

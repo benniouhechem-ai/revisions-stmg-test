@@ -54,13 +54,14 @@
         <div class="ec3s-agents"><b>Agents concernés</b><span>${point.highlights.map(name).map(escape).join(' · ')}</span></div>
         ${point.flows.length?`<ul class="ec3s-flows" aria-label="Sens et nature des flux">${point.flows.map(flow=>`<li data-nature="${flow.type}"><b>Flux ${flow.type==='r'?'réel':'monétaire'} · ${escape(flow.label)}</b><span>${escape(name(flow.from))} → ${escape(name(flow.to))}</span><small>${escape(flow.why)}</small></li>`).join('')}</ul>`:'<p class="ec3s-noflow">Pas de nouveau flux représenté à cette étape.</p>'}
       </div>
-      <div class="ec3s-actions">${index>0?'<button type="button" data-story-prev>← Étape précédente</button>':''}${index<current.steps.length-1?'<button type="button" class="ec3s-main" data-story-next>Étape suivante →</button>':'<button type="button" class="ec3s-main" data-story-restart>Rejouer le scénario ↻</button>'}${point.flows.length?'<button type="button" data-story-replay>↻ Rejouer les flux</button>':''}</div>
+      <div class="ec3s-actions">${index>0?'<button type="button" data-story-prev>← Étape précédente</button>':''}${index<current.steps.length-1?'<button type="button" class="ec3s-main" data-story-next>Étape suivante →</button>':'<button type="button" class="ec3s-main" data-story-restart>Rejouer le scénario ↻</button>'}${point.flows.length?'<button type="button" data-story-replay aria-label="Rejouer les flux sur la carte">↻ Rejouer les flux</button>':''}</div>
       </section>`;
       ctx.draw({flows:point.flows,highlights:point.highlights,sequential:true,animate});
       if(focus)host.querySelector(focus)?.focus({preventScroll:true});
     }
     function advance(i,focus){
       index=i;render(true,focus);
+      if(data[scenario].steps[i].flows.length&&matchMedia('(max-width:730px)').matches)ctx.showMap?.({keepFocus:true});
       ctx.announce?.('Étape '+(index+1)+' : '+data[scenario].steps[index].title);
     }
     const change=e=>{

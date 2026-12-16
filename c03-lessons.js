@@ -147,7 +147,7 @@ function essential(i,notions){
 }
 function practice(i){
  const [title,description,scenes,learn]=situation[i];
- return '<h2 class="c03ls-practice-title">'+escapeHtml(title)+'</h2><p class="c03ls-story">'+escapeHtml(description)+'</p><ol class="c03ls-scenes">'+scenes.map(([sub,caption,pic,alt],j)=>'<li><span class="c03ls-scene-name"><b>'+(j+1)+'</b>'+escapeHtml(sub)+'</span>'+img(pic,alt)+'<p>'+caption+'</p>'+(j<scenes.length-1?'<span class="c03ls-scene-arrow">'+ico('arrow')+'</span>':'')+'</li>').join('')+'</ol><div class="c03ls-animated"><div class="c03ls-flow-legend"><span>Bleu : flux réel</span><span>Vert : flux monétaire</span></div><div class="c03ls-graphs '+(links[i].length>1?'has-two':'')+'" data-graphs>'+links[i].map(x=>flow(x)).join('')+'</div></div><div class="c03ls-practice-end"><div>'+replay()+'<button type="button" data-view="circuit">'+ico('eye')+'Observer les échanges</button></div>'+note(escapeHtml(learn))+'</div>';
+ return '<h2 class="c03ls-practice-title">'+escapeHtml(title)+'</h2><p class="c03ls-story">'+escapeHtml(description)+'</p><ol class="c03ls-scenes">'+scenes.map(([sub,caption,pic,alt],j)=>'<li><span class="c03ls-scene-name"><b>'+(j+1)+'</b>'+escapeHtml(sub)+'</span>'+img(pic,alt)+'<p>'+caption+'</p>'+(j<scenes.length-1?'<span class="c03ls-scene-arrow">'+ico('arrow')+'</span>':'')+'</li>').join('')+'</ol><div class="c03ls-animated"><div class="c03ls-motion-controls">'+replay()+'</div><div class="c03ls-flow-legend"><span>Bleu : flux réel</span><span>Vert : flux monétaire</span></div><div class="c03ls-graphs '+(links[i].length>1?'has-two':'')+'" data-graphs>'+links[i].map(x=>flow(x)).join('')+'</div><p class="c03ls-motion-note" role="status" data-motion-status>Les flèches indiquent ce qui circule et dans quel sens.</p></div><div class="c03ls-practice-end">'+note(escapeHtml(learn))+'</div>';
 }
 function expert(i){
  const [word,definition,ex,words,headings,custom]=experts[i];
@@ -167,27 +167,66 @@ function mount(root, options={}){
    const view=btn.dataset.view;
    options.onNavigate?.(view,i+Number(btn.dataset.offset||0),view==='circuit'?{mode:'observe',operation:['velo','import','emploi','import','velo','velo','velo'][i]}:undefined);
  }
- function animate(btn){
-  const graph=panel.querySelector('[data-graphs]');
-  if(!graph)return;
-  graph.classList.remove('play-flows');void graph.offsetWidth;
-  graph.classList.add('play-flows');
-  if(btn)panel.querySelector('[data-motion-status]').textContent='Animation rejouée : la pointe indique la destination de chaque flux.';
+ let motionRun=0, motionEffect=null;
+ const stopMotion=()=>{++motionRun;motionEffect?.cancel();motionEffect=null;};
+ const objectArt={
+   money:'M3 5h18v14H3z M6 8h1m10 8h1 M14 9c-1-2-5-1-5 3s4 5 5 3m-7-4h5m-5 3h4',
+   work:'M3 8h18v12H3z M8 8V5h8v3 M3 12c5 4 13 4 18 0 M10 13h4v4h-4z',
+   box:'m3 8 9-5 9 5v9l-9 5-9-5z M3 8l9 5 9-5m-9 5v9m-4-16 9 5',
+   bike:'M9 17a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm14 0a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM5 17l5-8 4 8H5m9 0 3-10h3m-12 2h4'
+ };
+ async function animate(){
+  stopMotion();
+  const graph=panel.querySelector('[data-graphs]'), status=panel.querySelector('[data-motion-status]');
+  if(!graph||!status)return;
+  graph.querySelectorAll('.flow-emitting,.flow-receiving,.flow-current').forEach(el=>el.classList.remove('flow-emitting','flow-receiving','flow-current'));
+  graph.querySelectorAll('.c03ls-traveler').forEach(el=>el.remove());
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate){status.textContent='Version statique : lis le libellé et suis la pointe de chaque flèche jusqu’à l’agent destinataire.';return;}
+  const run=motionRun;
+  for(const [k,d] of links[i].entries()){
+   const diagram=graph.children[k], agents=diagram.querySelectorAll('.c03ls-flow-agent'), rows=diagram.querySelectorAll('.c03ls-line');
+   for(const [j,[kind,dir,what]] of d.links.entries()){
+    if(run!==motionRun||!diagram.isConnected)return;
+    const goesRight=dir==='d', [from,to]=goesRight?[agents[0],agents[1]]:[agents[1],agents[0]];
+    const [fromName,toName]=goesRight?[d.left[0],d.right[0]]:[d.right[0],d.left[0]];
+    const nature=kind==='m'?'Flux monétaire':'Flux réel', amount=kind==='m'?what.match(/[0-9][0-9   ]*€/u)?.[0]:null;
+    const obj=kind==='m'?'money':/travail/i.test(what)?'work':/répar|révision/i.test(what)?'bike':'box';
+    const token=document.createElement('span');token.className='c03ls-traveler '+kind;
+    token.setAttribute('aria-hidden','true');
+    token.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+objectArt[obj]+'"/></svg>'+(amount?'<small>'+escapeHtml(amount)+'</small>':'');
+    diagram.append(token);
+    const base=diagram.getBoundingClientRect(), arrow=rows[j].querySelector('i').getBoundingClientRect();
+    const center=el=>{const r=el.querySelector('img').getBoundingClientRect();return [r.left+r.width/2-base.left,r.top+r.height/2-base.top];};
+    const [x0,y0]=center(from),[x1,y1]=center(to),yArrow=arrow.bottom-base.top-1;
+    const xy=(x,y)=>'translate('+x+'px,'+y+'px) translate(-50%,-50%)';
+    const start=xy(x0,y0),end=xy(x1,y1);
+    from.classList.add('flow-emitting');rows[j].classList.add('flow-current');
+    status.textContent=nature+' : '+what+' · '+fromName+' → '+toName+'.';
+    motionEffect=token.animate([{transform:start,opacity:0},{transform:start,opacity:1,offset:.12},{transform:xy(x0+(x1-x0)*.24,yArrow),opacity:1,offset:.30},{transform:xy(x0+(x1-x0)*.76,yArrow),opacity:1,offset:.57},{transform:end,opacity:1,offset:.76},{transform:end,opacity:1,offset:.9},{transform:end,opacity:0}],{duration:1420,fill:'forwards'});
+    motionEffect.onfinish=()=>{to.classList.remove('flow-receiving');};
+    // The destination is highlighted as the object reaches it, not before.
+    const arrival=to.animate([{outlineColor:'transparent',offset:0},{outlineColor:'transparent',offset:.73},{outlineColor:kind==='m'?'#087647':'#145d9e',offset:.77},{outlineColor:'transparent',offset:1}],{duration:1420});
+    try{await motionEffect.finished;}catch{arrival.cancel();return;}
+    finally{token.remove();if(run===motionRun){from.classList.remove('flow-emitting');rows[j].classList.remove('flow-current');}}
+   }
+  }
+  if(run===motionRun)status.textContent='Échanges terminés. Les flèches montrent toujours les trajets et la nature des flux.';
  }
  function render(){
+  stopMotion();
   buttons.forEach((b,j)=>{b.setAttribute('aria-selected',String(j===selected));b.tabIndex=j===selected?0:-1;});
   panel.setAttribute('aria-labelledby',id+'-t'+selected);
   panel.className='c03ls-panel tab-'+key[selected];
   if(selected===0)panel.innerHTML=essential(i,notions);
   if(selected===1){
-    panel.innerHTML=practice(i)+'<p role="status" class="c03ls-flow-sr" data-motion-status></p>';
+    panel.innerHTML=practice(i);
     panel.querySelector('[data-replay]').addEventListener('click',e=>animate(e.currentTarget));
-    animate();
+
   }
   if(selected===2)panel.innerHTML=expert(i);
   if(selected===3){
     panel.innerHTML='';
-    if(window.C03Challenges)window.C03Challenges.mount(panel,{index:i,initial:challengeState,onUpdate:state=>{challengeState=state;options.onChallenge?.(state);}});
+    if(window.C03Challenges)window.C03Challenges.mount(panel,{index:i,onNext:i<6?()=>options.onNavigate?.('lesson',i+1):()=>options.onNavigate?.('path',i),initial:challengeState,onUpdate:state=>{challengeState=state;options.onChallenge?.(state);}});
     else panel.textContent='Les défis ne sont pas disponibles dans cette version.';
   }
   panel.querySelectorAll('[data-view]').forEach(btn=>btn.addEventListener('click',()=>nav(btn)));

@@ -46,8 +46,8 @@
   const get=()=>missions[step];
   const optionsFor=(values,selected)=>values.map(([k,label])=>`<option value="${scrub(k)}" ${selected===k?'selected':''}>${scrub(label)}</option>`).join('');
   const reset=()=>{flows=[];feedback=null;draft={from:'',to:'',type:'',label:''};explained='';};
-  const paint=(animate=false)=>{
-   const model={flows,highlights:[...new Set(flows.flatMap(x=>[x.from,x.to]))],animate:animate,animateKey:animate?++serial:null,sequential:animate,onSelect:animate?undefined:onAgent};
+  const paint=(animate=false,animateIndices)=>{
+   const model={flows,highlights:[...new Set(flows.flatMap(x=>[x.from,x.to]))],animate:animate,animateKey:animate?++serial:null,animateIndices,onSelect:animate?undefined:onAgent};
    draw(model);
   };
   function onAgent(key){
@@ -66,9 +66,9 @@
     ${[['from','1. Point de départ',Object.entries(names)],['to','2. Destination',Object.entries(names)],['type','3. Nature du flux',Object.entries(nature)],['label','4. Intitulé du flux',labelList.map(x=>[x,x])]].map(([k,t,values])=>`<label>${t}<select name="${k}" required><option value="">Choisir…</option>${optionsFor(values,draft[k])}</select></label>`).join('')}
     <button class="c03build-main" type="submit">Tracer la flèche</button></form>
     <p role="status" data-build-notice class="c03build-notice">${scrub(explained)}</p>
-    ${flows.length?`<button type="button" data-build-map>Voir mes flèches sur la carte</button><ol aria-label="Flèches tracées" class="c03build-list">${flows.map((x,i)=>`<li><strong class="c03build-${x.type}">${nature[x.type]} · ${scrub(x.label)}</strong><span>${names[x.from]} → ${names[x.to]}</span>${!finished?`<button type="button" data-build-remove="${i}" aria-label="Retirer le flux : ${scrub(x.label)}">Retirer</button>`:''}</li>`).join('')}</ol>`:''}
+    ${flows.length?`<button type="button" data-build-map>Voir mes flèches sur la carte</button><ol aria-label="Flèches tracées" class="c03build-list">${flows.map((x,i)=>`<li><strong class="c03build-${x.type}">${nature[x.type]} · ${scrub(x.label)}</strong><span>${names[x.from]} → ${names[x.to]}</span>${!finished?`<button type="button" data-build-verify="${i}" aria-label="Vérifier le flux : ${scrub(x.label)}">Vérifier ce flux</button><button type="button" data-build-remove="${i}" aria-label="Retirer le flux : ${scrub(x.label)}">Retirer</button>`:''}</li>`).join('')}</ol>`:''}
     ${feedback?`<div class="c03build-feedback ${finished?'is-correct':''}" role="status"><strong>${finished?'Circuit correct !':'Circuit à compléter ou à corriger.'}</strong>${feedback.missing>0?`<p>Il reste ${feedback.missing} flux à tracer.</p>`:''}${feedback.messages.map(x=>`<p>${scrub(x.explain)}</p>`).join('')}${finished?m.flows.map(x=>`<p>${scrub(x.why)}</p>`).join(''):feedback.messages.length?'<p>Retire la flèche incorrecte avant de la retracer.</p>':''}</div>`:''}
-    <div class="c03build-actions"><button type="button" data-build-check class="c03build-main" ${finished||!flows.length?'hidden':''}>Valider le circuit</button>${finished?'<button type="button" data-build-replay class="c03build-main">Rejouer les flux</button>':''}<button type="button" data-build-reset>Recommencer</button>${finished&&step<3?'<button type="button" data-build-next>Mission suivante →</button>':''}</div></article>`;
+    <div class="c03build-actions"><button type="button" data-build-check class="c03build-main" ${finished||!flows.length?'hidden':''}>Valider le circuit</button>${finished?'<button type="button" data-build-replay class="c03build-main">Rejouer mon circuit</button>':''}<button type="button" data-build-reset>Recommencer</button>${finished&&step<3?'<button type="button" data-build-next>Mission suivante →</button>':''}</div></article>`;
     panel.querySelector('[data-build-step]').onchange=e=>{step=Number(e.target.value);reset();render();paint();panel.querySelector('[data-build-step]').focus();};
     const form=panel.querySelector('form');
     form.onchange=e=>{draft[e.target.name]=e.target.value;};
@@ -80,8 +80,18 @@
      else {flows.push({...p,why:''});feedback=null;draft={from:'',to:'',type:'',label:''};explained='Flèche tracée : '+names[p.from]+' vers '+names[p.to]+'.';render();paint();panel.querySelector(flows.length===m.flows.length?'[data-build-check]':'[name=from]').focus();return;}
      panel.querySelector('[data-build-notice]').textContent=explained;
     };
+    panel.querySelectorAll('[data-build-verify]').forEach(btn=>btn.onclick=()=>{
+      const i=+btn.dataset.buildVerify,x=flows[i],expected=m.flows.find(f=>f.label===x.label);
+      const result=evaluate([x],m.flows);
+      if(result.messages.length){explained=result.messages[0].explain;panel.querySelector('[data-build-notice]').textContent=explained;paint();return;}
+      if(!expected)return;
+      flows[i]={...x,why:expected.why};
+      explained='Flux correct : '+expected.why;
+      panel.querySelector('[data-build-notice]').textContent=explained;
+      paint(true,[i]);options.showMap?.();
+    });
     panel.querySelectorAll('[data-build-remove]').forEach(btn=>btn.onclick=()=>{const i=+btn.dataset.buildRemove;draft=flows[i];flows.splice(i,1);feedback=null;explained='Flèche retirée. Tu peux modifier ses quatre propriétés puis la tracer à nouveau.';render();paint();panel.querySelector('[name=from]').focus();});
-    panel.querySelector('[data-build-check]').onclick=()=>{feedback=evaluate(flows,m.flows);explained='';render();paint(feedback.correct);panel.querySelector('[role=status].c03build-feedback').setAttribute('tabindex','-1');panel.querySelector('.c03build-feedback').focus({preventScroll:true});};
+    panel.querySelector('[data-build-check]').onclick=()=>{feedback=evaluate(flows,m.flows);explained='';if(feedback.correct){flows=m.flows.map(x=>({...x}));options.onComplete?.({activityId:'city-build-'+(step+1),status:'verified',kind:'city-build',completed:true,correct:flows.length,total:m.flows.length});}render();paint(feedback.correct);const msg=panel.querySelector('.c03build-feedback');msg.setAttribute('tabindex','-1');msg.focus({preventScroll:true});if(feedback.correct)options.showMap?.();};
     panel.querySelector('[data-build-map]')?.addEventListener('click',()=>options.showMap?.());
     panel.querySelector('[data-build-replay]')?.addEventListener('click',()=>{paint(true);options.showMap?.();});
     panel.querySelector('[data-build-reset]').onclick=()=>{reset();render();paint();panel.querySelector('[name=from]').focus();};

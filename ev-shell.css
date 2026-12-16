@@ -1,0 +1,18 @@
+/* ÉduVision — navigation du seul chapitre pilote */
+.ev424-mobile{display:none}
+.ev424-hub,.ev424-progress,.ev424-extras{padding:clamp(14px,2.1vw,24px);background:#fff;border:1px solid #d5dfeb;border-radius:20px;margin-block:16px}
+.ev424-hub h2,.ev424-progress h2{margin:.2em 0;letter-spacing:-.03em}.ev424-hub p{margin-block:5px 16px}
+.ev424-links,.ev424-progress>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ev424-link,.ev424-progress button{min-width:0;min-height:84px;display:flex;align-items:center;gap:12px;padding:12px;text-align:left;background:#f4f7fc;color:#10294a;border:1px solid #cedbeb;border-radius:13px;font:inherit}
+.ev424-link>span{display:grid;place-items:center;min-width:34px;width:34px;height:34px;color:#a01739;background:#fff;border-radius:10px}
+.ev424-link strong,.ev424-progress strong{display:block;color:#112847}
+.ev424-link small,.ev424-progress small{font-size:.84rem;line-height:1.32;color:#465b74;display:block}
+.ev424-link:hover,.ev424-progress button:hover{border-color:#a01739;background:#fff7f9}
+.ev424-progress button{display:block;min-height:76px}.ev424-progress button strong{margin-bottom:3px}
+.ev424-extras>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ev424-extras summary{min-height:32px;color:#213e66}
+.ev424-custom{min-width:0}.ev424-custom :is(h1,h2)[tabindex="-1"]:focus{outline:none}
+@media(max-width:1100px){.ev424-links,.ev424-progress>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:840px){.ev424-mobile{display:block;border:1px solid #d7e1ef;border-radius:12px;margin:0 0 12px;background:#fff;padding:6px 12px}.ev424-mobile summary{cursor:pointer;min-height:35px;padding-top:6px;color:#183558;font-size:.88rem}.ev424-mobile>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:6px 0}.ev424-mobile .c42-rail-btn{color:#10294a;background:#edf3fb;width:100%;min-height:46px;font-size:.83rem;padding:5px 6px;justify-content:center;gap:5px}.ev424-mobile .c42-rail-btn[aria-current="page"]{color:white;background:#ad1c43}.ev424-mobile .c42-rail-btn svg{width:16px!important;height:16px!important}}
+@media(max-width:390px){.ev424-link{padding:9px;min-height:92px;align-items:flex-start;gap:5px}.ev424-link>span{min-width:23px;width:23px;height:25px}.ev424-link svg{width:14px!important;height:14px!important}.ev424-link small{font-size:.76rem}}
+@media(max-width:840px){.c42-shell{grid-template-rows:auto 1fr}.c42-rail{display:none}.ev424-mobile .c42-rail-btn{white-space:normal}}

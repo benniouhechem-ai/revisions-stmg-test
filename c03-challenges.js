@@ -6,7 +6,23 @@ const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const badge=s=>esc(s).replace(/(flux réel|, réel)/gi,'<span class="c3q-real">$1</span>').replace(/(flux monétaire|, monétaire)/gi,'<span class="c3q-money">$1</span>');
 function grade(q,value){return q.pairs?Array.isArray(value)&&value.length===q.pairs.length&&value.every((x,j)=>x===j):value===q.correct;}
 let count=0;
-function mount(root,{index=0,initial,onUpdate}={}){
+let rewardID=0;
+function rewardArt(rank){
+ const id='evMedal'+(++rewardID), gold=rank===4, silver=rank===3, bronze=rank===2;
+ const colors=gold?['#fff1c1','#edb540','#9c5416']:silver?['#fff','#c8d6e5','#61758b']:['#ffe1bd','#cd844b','#84482e'];
+ const shape=gold?
+ '<path d="M37 24h54v24c0 21-12 30-22 34v12h17v11H42V94h17V82c-10-4-22-13-22-34Z" fill="url(#'+id+')" stroke="#885517" stroke-width="2"/><path d="M37 32H19v11c0 11 8 20 24 22m48-33h18v11c0 11-8 20-24 22" fill="none" stroke="#ad7629" stroke-width="5"/><path d="M48 33h12" stroke="#fff3c6" stroke-width="3" stroke-linecap="round"/><path d="m64 41 3.8 8 9 1.3-6.5 6.4 1.5 9.2-7.8-4.4-8 4.4 1.5-9.2-6.5-6.4 9-1.3Z" fill="#fff6d5"/>':
+ (silver||bronze)?'<path d="M34 14h25l25 45H59Z" fill="#12396b"/><path d="M94 14H69L44 59h25Z" fill="#9c254b"/><circle cx="64" cy="76" r="32" fill="url(#'+id+')" stroke="'+colors[2]+'" stroke-width="2"/><circle cx="64" cy="76" r="24" fill="none" stroke="'+colors[2]+'" stroke-width="1"/><path d="m52 77 8 8 17-17" fill="none" stroke="'+colors[2]+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>':
+ '<path d="M30 100V32h70v68Z" fill="#edf6fb" stroke="#8bb4ca" stroke-width="2"/><path d="M40 89h11V72H40zm17 0h11V61H57zm17 0h11V51H74z" fill="#46809a"/><path d="m41 62 17-13 13 1 17-11m-9 0h9v9" fill="none" stroke="#0a475f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+ return '<svg class="c3q-reward-art" viewBox="0 0 128 120" aria-hidden="true"><defs><linearGradient id="'+id+'" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="'+colors[0]+'"/><stop offset=".48" stop-color="'+colors[1]+'"/><stop offset="1" stop-color="'+colors[2]+'"/></linearGradient></defs>'+shape+'</svg>';
+}
+function result(answers,index,onNext){
+ const score=answers.filter(a=>a.ok).length;
+ const titles=['Un premier essai','Continue à progresser','Médaille de bronze','Médaille d’argent','Coupe dorée'];
+ const message=['Reprends une explication à la fois, puis essaie de nouveau.','Reprends les étapes à revoir avant un nouvel essai.','Deux défis réussis. Revois les deux autres pour consolider tes acquis.','Trois défis réussis. Il te reste une étape à retravailler.','Tu as réussi les quatre défis de cette mini-leçon.'];
+ return '<div class="c3q-panel c3q-reward rank-'+score+'"><div class="c3q-reward-head">'+rewardArt(score)+'<div><p class="c3q-eyebrow">RÉSULTAT DE CET ESSAI</p><h4 tabindex="-1">'+titles[score]+' · '+score+'/4</h4><p>'+message[score]+'</p></div></div><ol class="c3q-result-steps">'+answers.map((a,i)=>'<li class="'+(a.ok?'ok':'wrong')+'"><b>'+levels[i]+'</b><span>'+(a.ok?'Réussi':'À revoir')+'</span></li>').join('')+'</ol><p>Ce résultat ne mesure pas à lui seul la maîtrise de tout le chapitre.</p><div class="c3q-reward-actions"><button type="button" data-reset>Recommencer</button>'+(onNext?'<button type="button" data-next-lesson>'+(index<6?'Mini-leçon suivante':'Retour au parcours')+' →</button>':'')+'</div></div>';
+}
+function mount(root,{index=0,initial,onUpdate,onNext}={}){
  const qs=groups[index];if(!qs||!root)return;
  ++count;
  let answers=Array.isArray(initial?.answers)?initial.answers.slice(0,4):[],step=Math.min(3,answers.length,Math.max(0,Number(initial?.step)||0)),done=initial?.done===true&&answers.length===4;
@@ -14,7 +30,7 @@ function mount(root,{index=0,initial,onUpdate}={}){
  function render(move=false){
   const q=qs[step], r=answers[step];
   root.innerHTML='<section class="c3q"><header><p>À TOI DE JOUER</p><h3>Quatre défis pour progresser</h3></header><ol class="c3q-steps" aria-label="Progression">'+levels.map((s,i)=>'<li '+(!done&&i===step?'aria-current="step"':'')+'><span>'+ (i+1)+'</span>'+s+(answers[i]?' <span class="c3q-sr">terminé</span>':'')+'</li>').join('')+'</ol>'+(done?
-  '<div class="c3q-panel"><h4 tabindex="-1">Bilan : '+answers.filter(a=>a.ok).length+' / 4</h4><p>Le score indique les défis réussis à cet essai, pas la maîtrise définitive du chapitre.</p><ol>'+answers.map((a,i)=>'<li>'+levels[i]+' : '+(a.ok?'réussi':'à revoir')+'</li>').join('')+'</ol><button type="button" data-reset>Recommencer</button></div>':
+  result(answers,index,onNext):
   '<div class="c3q-panel"><p class="c3q-eyebrow">DÉFI '+(step+1)+' SUR 4 · '+levels[step].toUpperCase()+'</p><form novalidate><fieldset '+(r?'disabled':'')+'><legend tabindex="-1">'+esc(q.q)+'</legend>'+(q.pairs?(!r?'<div class="c3q-chips" aria-hidden="true"><small>Glisse une étiquette vers une ligne, ou utilise les listes ci-dessous.</small>'+[...q.pairs].reverse().map((p,k)=>'<span draggable="true" data-chip="'+(q.pairs.length-1-k)+'">'+badge(p[1])+'</span>').join('')+'</div>':'')+q.pairs.map(([label],j)=>'<label class="c3q-pair" data-pair="'+j+'"><span>'+badge(label)+'</span><select name="match" required><option value="">Choisir une réponse</option>'+q.pairs.map((_,k)=>(j+k+1)%q.pairs.length).map(k=>'<option value="'+k+'" '+(r?.value?.[j]===k?'selected':'')+'>'+esc(q.pairs[k][1])+'</option>').join('')+'</select></label>').join(''):
   q.choices.map((s,j)=>'<label class="c3q-option"><input type="radio" name="choice" value="'+j+'" '+(r?.value===j?'checked':'')+'><span>'+badge(s)+'</span></label>').join(''))+'</fieldset>'+(!r?'<button type="submit">Vérifier</button>':'')+'<p class="c3q-required" role="status"></p></form>'+
   (r?'<div class="c3q-feedback '+(r.ok?'ok':'wrong')+'" tabindex="-1"><strong>'+(r.ok?'Bien joué.':'À revoir.')+'</strong><p>'+badge(q.why)+'</p></div><button type="button" data-next>'+(step===3?'Voir mon bilan':'Défi suivant')+' →</button>':'')+'</div>')+'</section>';
@@ -29,10 +45,11 @@ function mount(root,{index=0,initial,onUpdate}={}){
    answers[step]={value,ok:grade(q,value)};save();render();root.querySelector('.c3q-feedback')?.focus();
   };
   const n=root.querySelector('[data-next]'); if(n)n.onclick=()=>{if(step===3)done=true;else step++;save();render(true);};
+  const forward=root.querySelector('[data-next-lesson]');if(forward)forward.onclick=()=>onNext(index+1);
   const b=root.querySelector('[data-reset]'); if(b)b.onclick=()=>{step=0;answers=[];done=false;save();render(true);};
   if(move)root.querySelector('legend,h4')?.focus();
  }
  render();
 }
-window.C03Challenges={mount,groups,grade};
+window.C03Challenges={mount,groups,grade,rewardArt};
 })();
