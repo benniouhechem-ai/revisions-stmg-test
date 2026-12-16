@@ -1,4 +1,4 @@
-/* V4.2.2 | Chapitre pilote, encapsulé dans le moteur existant. */
+/* V4.2.3 | Chapitre pilote, encapsulé dans le moteur existant. */
 (() => {
   'use strict';
   const baseOpen=openC03, baseBind=bindC03;
@@ -29,10 +29,11 @@
   const ctl=(label,view,ico,cls='',attrs='')=>`<button type="button" class="${cls}" data-c42="${view}" ${attrs}>${ico?paint(ico):''}<span>${label}</span></button>`;
   const count=()=>lessons.filter(l=>c3state[l.id]?.seen).length;
   const moduleName=m=>e3(c03.modules.find(a=>a.numero===m)?.titre||'');
-  function openView(view,index=0,tab=0,mode){
-    current={view,index:Math.max(0,Math.min(6,Number(index)||0)),tab,mode};
+  function openView(view,index=0,tab=0,mode,operation){
+    if(view==='activity'){view='circuit';mode='build';}
+    current={view,index:Math.max(0,Math.min(6,Number(index)||0)),tab,mode,operation};
     if(view==='lesson') {const r=c3rec(key);r.last=current.index;r.tab=tab;c3save();}
-    baseOpen(['path','lesson','detail'].includes(view)?1:view==='activity'?5:0);
+    baseOpen(['path','lesson','detail'].includes(view)?1:0);
     document.querySelector('.c42-stage')?.focus({preventScroll:true});
   }
   openC03=function(m=0,target=null){
@@ -49,23 +50,21 @@
     return `<div class="c42-shell" data-c42-view="${active}">
       <header class="c42-header">${ctl('<strong>Éco Révisions STMG</strong>','site-home','chart','c42-brand')}
       <span class="c42-divider"></span><span class="c42-head-label">CHAPITRE 03</span><span class="c42-head-title">Les échanges économiques</span>
-      <div class="c42-head-actions">${ctl('Programme','site-program','book','c42-head-button')}${ctl('Passeport','site-progress','chart','c42-head-button')}</div></header>
+      <div class="c42-head-actions">${ctl('Progression','path','chart','c42-head-button')}${ctl('Passeport','site-progress','chart','c42-head-button')}</div></header>
       <aside class="c42-rail" aria-label="Modules du chapitre">
         <div class="c42-rail-poster"><img src="c03-art/hero.webp" alt=""><span>ÉCONOMIE<br><b>Première STMG</b></span></div>
         <div class="c42-rail-items">${ctl('Accueil du chapitre','home','home','c42-rail-btn',active==='home'?'aria-current="page"':'')}
         ${c03.modules.map(m=>ctl(moduleLabels[m.numero-1],'module',navIcons[m.numero-1],'c42-rail-btn','data-mod="'+m.numero+'" '+(c3mod===m.numero?'aria-current="page"':''))).join('')}</div>
         <div class="c42-campus">${paint('city')}<span>Lycée Montaigne<br><b>Mulhouse</b></span></div>
       </aside>
-      <main class="c42-stage" tabindex="-1">${content}<footer class="c42-footer">Éco Révisions STMG <span>Chapitre pilote · V4.2.2</span> <span>Lycée Montaigne · Mulhouse</span></footer></main>
+      <main class="c42-stage" tabindex="-1">${content}<footer class="c42-footer">Éco Révisions STMG <span>Chapitre pilote · V4.2.3</span> <span>Lycée Montaigne · Mulhouse</span></footer></main>
     </div>`;
   }
   function home(){
     const n=count(), resume=Number.isInteger(saved().last);
     const tiles=[
-      ['Mini-leçons','7 étapes libres','path','book','#0978ab'],
-      ['Entraînement','Manipule les échanges','activity','bolt','#a84e09'],
-      ['Ville interactive','Explore le circuit','circuit','city','#17775e'],
-      ['Objectif BAC','2 dossiers corrigés','module','flag','#6c46a5']
+      ['Les sept mini-leçons','Comprendre et jouer à ton rythme','path','book','#0978ab'],
+      ['La ville économique','Explorer, observer, construire, raisonner','circuit','city','#18714f']
     ];
     return `<section class="c42-home">
       <div class="c42-hero"><img class="c42-hero-img" src="c03-art/hero.webp" alt="Deux lycéens traversent un centre-ville alsacien, entre commerces, marché, mairie et port." fetchpriority="high"><div class="c42-hero-copy">
@@ -74,7 +73,7 @@
         ${ctl(resume?'Reprendre ma mini-leçon':'Commencer le chapitre',resume?'resume':'path','play','c42-cta')}
         <p class="c42-hero-note">${n} / 7 mini-leçons consultées · suivi sur cet appareil</p>
       </div></div>
-      <div class="c42-entry">${tiles.map(([t,d,v,ic,color])=>`<button type="button" class="c42-entry-card" style="--ac:${color}" data-c42="${v}" ${v==='module'?'data-mod="7"':''}><span class="c42-entry-icon">${paint(ic)}</span><span><strong>${t}</strong><small>${d}</small></span>${paint('arrow')}</button>`).join('')}</div>
+      <div class="c42-entry">${tiles.map(([t,d,v,ic,color])=>`<button type="button" class="c42-entry-card" style="--ac:${color}" data-c42="${v}" ><span class="c42-entry-icon">${paint(ic)}</span><span><strong>${t}</strong><small>${d}</small></span>${paint('arrow')}</button>`).join('')}</div>
       <details class="c42-module-drawer"><summary>Tous les modules du chapitre</summary><div>${c03.modules.map(m=>ctl(moduleLabels[m.numero-1],'module',navIcons[m.numero-1],'c42-secondary','data-mod="'+m.numero+'"')).join('')}</div></details>
       <section class="c42-home-strip"><div><p class="c42-tag">AVANT DE COMMENCER</p><h2>Ce que je sais déjà</h2><p>${Object.values(C3P[0].items).map(x=>e3(x.eleve)).join(' · ')}</p><button class="c42-secondary" type="button" data-c3-target="${C3P[0].diagnostic}">Vérifier mes prérequis</button></div><div><p class="c42-tag">CAP DU CHAPITRE</p><h2>Ce que je vais apprendre</h2>${c3list(c03.chapitre.objectifs)}</div></section>
       <details class="c42-pass-sneak"><summary>Et après ? La suite de mon parcours</summary>${c3p(C3P[3].items[0].eleve)}${c3p(C3P[3].items[0].vers_palier_suivant)}${ctl('Ouvrir le passeport du chapitre','passport','chart','c42-secondary')}</details>
@@ -85,7 +84,7 @@
     return `<section class="c42-path"><header class="c42-path-header"><div><p class="c42-tag">COMPRENDRE · CHAPITRE 03</p><h1>Mon parcours d’apprentissage</h1><p>Sept mini-leçons illustrées. Choisis librement où commencer.</p></div><div class="c42-meter"><b>${seen} sur 7 consultées</b><progress max="7" value="${seen}" aria-label="Mini-leçons consultées"></progress><small>La consultation ne mesure pas la maîtrise.</small></div></header>
     <div class="c42-path-map"><svg class="c42-trail" viewBox="0 0 1000 550" preserveAspectRatio="none" aria-hidden="true"><path d="M95 218H905Q982 218 970 330Q965 460 850 460H174" fill="none" stroke="#fff4e7" stroke-width="24" stroke-linecap="round"/><path d="M95 218H905Q982 218 970 330Q965 460 850 460H174" fill="none" stroke="#ffc357" stroke-width="10" stroke-linecap="round" stroke-dasharray="16 14"/></svg>
     <ol class="c42-path-grid">${titles.map((title,i)=>`<li data-step="${i+1}"><button type="button" data-c42="lesson" data-index="${i}" class="c42-lesson-tile"><span class="c42-num">${i+1}</span><img src="c03-art/lesson-${i+1}.webp" alt=""><strong>${title}</strong><span class="c42-lesson-meta">${paint('clock')}${durations[i]} min <span class="c42-state ${c3state[lessons[i].id]?.seen?'is-seen':''}">${c3state[lessons[i].id]?.seen?'Consultée':'À découvrir'}</span></span></button></li>`).join('')}</ol>
-    </div><div class="c42-path-foot">${ctl('Retour au chapitre','home','home','c42-secondary')}${ctl('Explorer la ville','circuit','city','c42-secondary')}${ctl('Entraînement interactif','activity','bolt','c42-secondary')}</div>
+    </div><div class="c42-path-foot">${ctl('Retour au chapitre','home','home','c42-secondary')}${ctl('Explorer la ville','circuit','city','c42-secondary')}</div>
     </section>`;
   }
   function passport(){
@@ -112,7 +111,7 @@
   function legacy(){
     const m=c3mod;
     return `<section class="c42-legacy"><header class="c42-path-header"><div><p class="c42-tag">CHAPITRE 03 · MODULE 0${m}</p><h1>${moduleName(m)}</h1><p>Les échanges économiques · Situations et données fictives</p></div>${ctl('Les huit modules','home','home','c42-secondary')}</header>
-    ${m===5?`<div class="c42-promo"><div><h2>Construis des échanges dans la ville</h2><p>Choisis les agents, le type de flux et son sens.</p></div>${ctl('Jouer','activity','target','c42-cta')}</div>`:''}
+    ${m===5?`<div class="c42-promo"><div><h2>Construis des échanges dans la ville</h2><p>Relève quatre missions pour relier les agents dans la ville.</p></div>${ctl('Construire dans la ville','circuit','target','c42-cta','data-mode="build"')}</div>`:''}
     ${m===4?'<div class="c3-links"><button class="edition-open" data-c3-target="ECO-C03-M4-Q01">QCM</button><button class="edition-open" data-c3-target="ECO-C03-M4-V01">Vrai/faux</button></div>':''}
     ${C3.filter(a=>a.module===m).map(c3activity).join('')}
     <div class="c42-path-foot">${ctl(m<8?'Module suivant':'Retour au chapitre',m<8?'module':'home','arrow','c42-secondary',`data-mod="${m+1}"`)}</div></section>`;
@@ -135,7 +134,7 @@
       else if(v.startsWith('site-')) goV4({ 'site-home':'home','site-program':'chapters','site-progress':'progress','site-all-progress':'progress' }[v]);
       else if(v==='module')openC03(Number(btn.dataset.mod));
       else if(v==='resume')openView('lesson',saved().last,saved().tab||0);
-      else openView(v,btn.dataset.index);
+      else openView(v,btn.dataset.index,0,btn.dataset.mode);
     });
     document.querySelectorAll('[data-c42-self]').forEach(sel=>sel.onchange=()=>{
       const bag=c3rec(key);(bag.self||(bag.self={}))[sel.dataset.c42Self]=sel.value;c3save();
@@ -144,15 +143,16 @@
     if(!pane)return;
     const i=current.index, record=()=>c3rec(lessons[i].id);
     if(current.view==='lesson'){
-      window.C03Lessons.mount(pane,{index:i,tab:current.tab,initialResult:record().c42Practice,initialClassic:record().miniChoice,
+      window.C03Lessons.mount(pane,{index:i,tab:current.tab,initialResult:record().c42Practice,initialClassic:record().miniChoice,challengeState:record().defis423,
         onVisit:()=>{record().seen=true;c3save()},
         onPractise:(...args)=>{record().c42Practice=args.at(-1);c3save()},
         onClassic:(idx,choice)=>{record().miniChoice=choice;c3save()},
+        onChallenge:(value)=>{record().defis423=value;c3save()},
         onTab:(t)=>{current.tab=t;c3rec(key).tab=t;c3save()},
-        onNavigate:(v,n,opts)=>openView(v,n,0,opts?.mode)
+        onNavigate:(v,n,opts)=>openView(v,n,0,opts?.mode,opts?.operation)
       });
     }else{
-      window.C03Circuit.mount(pane,{view:current.view,mode:current.mode,onComplete:(r)=>{c3rec(key)[r.activityId]=r;c3save()}});
+      window.C03Circuit.mount(pane,{view:current.view,mode:current.mode,operation:current.operation,onComplete:(r)=>{c3rec(key)[r.activityId]=r;c3save()}});
     }
   };
 })();

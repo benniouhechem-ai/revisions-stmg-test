@@ -3,8 +3,8 @@
   --ec3-navy:#092347;
   --ec3-dim:#415875;
   --ec3-red:#b90637;
-  --ec3-real:#007d85;
-  --ec3-money:#ad4e00;
+  --ec3-real:#1765bb;
+  --ec3-money:#167447;
   --ec3-edge:#cbd9ed;
   --ec3-surface:#fffdf8;
   --ec3-shadow:0 12px 25px #082a521a,0 2px 3px #082a5210;
@@ -126,9 +126,9 @@ button.ec3-pin{cursor:pointer}
 .ec3-roles .ec3-icon{color:var(--ec3-agent);margin-right:.38rem}
 .ec3-flow-list {display:grid;gap:.35rem;list-style:none;padding:0!important;margin:0 0 .6rem!important}
 .ec3-flow-list li,.ec3-flow-list .ec3-line{
-  display:grid;gap:.22rem;border-radius:.54rem;border-left:4px solid var(--ec3-real);padding:.50rem .45rem;background:#e9f8f8;
+  display:grid;gap:.22rem;border-radius:.54rem;border-left:4px solid var(--ec3-real);padding:.50rem .45rem;background:#eaf3ff;
 }
-.ec3-flow-list .is-m{border-left-color:var(--ec3-money);background:#fff1df}
+.ec3-flow-list .is-m{border-left-color:var(--ec3-money);background:#e8f6ec}
 .ec3-flow-list small{font-size:.8rem;color:#263a54}
 .ec3-flow-list span{font-size:.84rem;font-weight:750}
 .ec3-legend{display:flex;flex-wrap:wrap;gap:.4rem .8rem;padding:.65rem .15rem 0;font-size:.79rem;color:#273d5f;font-weight:720}
@@ -166,7 +166,7 @@ button.ec3-pin{cursor:pointer}
 .ec3-slider-label output{background:#e5f1ff;padding:.12rem .34rem;border-radius:.33rem;margin-left:.15rem}
 .ec3-circuit input[type=range]{width:100%;accent-color:#b90637;min-height:39px;margin:0}
 .ec3-sim-tags{display:grid;grid-template-columns:1fr 1fr;gap:.32rem;margin:0 0 .5rem}
-.ec3-sim-tags div{display:grid;gap:.12rem;border-radius:.6rem;background:#e9f8f8;padding:.35rem .4rem}
+.ec3-sim-tags div{display:grid;gap:.12rem;border-radius:.6rem;background:#eaf3ff;padding:.35rem .4rem}
 .ec3-sim-tags div+div{background:#fff0dc}
 .ec3-sim-tags small{font-size:.73rem}
 .ec3-sim-tags strong{font-size:1.15rem}
@@ -199,11 +199,11 @@ button.ec3-pin{cursor:pointer}
 .ec3-flow-captions{position:absolute;inset:0;pointer-events:none;z-index:1}
 .ec3-flow-captions>span{
  position:absolute;left:var(--ec3-fx);top:var(--ec3-fy);transform:translate(-50%,-50%);
- color:#063b40;border:1px solid var(--ec3-real);background:#f4fffe;padding:.13rem .38rem .13rem .19rem;
+ color:#104e9d;border:1px solid var(--ec3-real);background:#edf6ff;padding:.13rem .38rem .13rem .19rem;
  display:flex;align-items:center;gap:.22rem;border-radius:20px;box-shadow:0 2px 6px #0e2e4c4a;
  font-size:clamp(.65rem,1.08vw,.84rem);font-weight:860;white-space:nowrap;line-height:1.13;
 }
-.ec3-flow-captions>span.is-m{color:#662d00;border-color:var(--ec3-money);background:#fffaf0}
+.ec3-flow-captions>span.is-m{color:#145935;border-color:var(--ec3-money);background:#edf9ef}
 .ec3-flow-captions b{color:#fff;background:var(--ec3-real);border-radius:50%;width:1.23rem;height:1.23rem;display:grid;place-items:center}
 .ec3-flow-captions .is-m b{background:var(--ec3-money)}
 @media(max-width:560px){
@@ -221,3 +221,25 @@ button.ec3-pin{cursor:pointer}
   .ec3-map-full{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .ec3-pin .ec3-map-name:has(.ec3-map-compact){max-width:5.7em;overflow-wrap:normal;word-break:normal}
 }
+[data-city-map]{min-width:0}
+.ec3-main-role{display:grid;gap:.2rem;margin:.5rem 0;padding:.58rem .68rem;background:#e6f1ff;border:1px solid #c1d9fa;border-radius:.7rem;line-height:1.28}
+.ec3-main-role span{text-transform:uppercase;letter-spacing:.065em;color:#164e8b;font-size:.67rem;font-weight:840}
+.ec3-main-role strong{color:#112e55}
+.ec3-background-pin{opacity:.83;box-shadow:0 2px 6px #163c6240}
+.ec3-pin.is-selected .ec3-map-medal{box-shadow:inset 0 0 0 1px #fff,0 0 0 3px #fff9}
+.ec3-arrive{animation:ec3-reveal .23s ease var(--ec3-show) both}
+@keyframes ec3-reveal{from{opacity:0}to{opacity:1}}
+.ec3-chevron{stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none!important;paint-order:stroke}
+@media(prefers-reduced-motion:reduce){.ec3-arrive{animation:none}.ec3-chevron{display:none}}
+@media(max-width:560px){
+  .ec3-flow-captions{display:none}
+  .ec3-observe-controls{justify-content:flex-start}
+  .ec3-observe-controls .ec3-filters{display:flex;width:100%;gap:.28rem}
+  .ec3-observe-controls .ec3-filters .ec3-pill{font-size:.67rem;padding:.24rem .31rem;min-height:43px;flex:1}
+  .ec3-observe-controls [data-replay],.ec3-observe-controls [data-instant]{font-size:.79rem;min-height:43px;padding:.28rem .47rem}
+}
+[data-city-map]:focus-visible{outline:3px solid #1761b0;outline-offset:3px;border-radius:16px}
+@media(min-width:1000px){[data-city-map]{position:sticky;top:.65rem;align-self:start}}
+@media(min-width:731px) and (max-width:900px){.ec3-city-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+/* The shell sets generic SVG icon size; the map layer must span the illustration. */
+.ec3-map svg.ec3-network-arrows{width:100%;height:100%;display:block}

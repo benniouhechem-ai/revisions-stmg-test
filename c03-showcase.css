@@ -48,3 +48,9 @@ body.c42-app #app>.inner-footer,body.c42-app #bottomNav,body.c42-app .bottom-nav
 @media(max-width:350px){.c42-brand{font-size:.89rem}.c42-hero h1{font-size:clamp(1.75rem,10vw,2.1rem)}}
 .c42-module-drawer{display:none;margin:.75rem 0 0;padding:.6rem .7rem;border:1px solid #c9daea;border-radius:12px;background:#fff}.c42-module-drawer summary{font-size:.87rem;font-weight:780;cursor:pointer}.c42-module-drawer>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;padding-top:.45rem}.c42-module-drawer .c42-secondary{width:100%;padding:.4rem;font-size:.81rem}
 @media(max-width:840px){.c42-module-drawer{display:block}}
+.c42-entry{grid-template-columns:repeat(2,minmax(0,1fr))}
+.c42-entry-card strong{font-size:clamp(.95rem,1.8vw,1.29rem)}
+.c42-entry-card small{font-size:clamp(.72rem,1.15vw,.91rem)}
+.c42-entry-card{min-height:84px}
+@media(max-width:600px){.c42-entry-card{min-height:75px}}
+.c42-flow-r{color:#1761b0}.c42-flow-m{color:#14643f}.c3-flow strong small{display:block;font-weight:650;font-size:.81em}

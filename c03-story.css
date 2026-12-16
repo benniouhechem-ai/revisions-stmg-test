@@ -1,0 +1,26 @@
+.ec3s{color:#102d52;min-width:0;display:grid;gap:.7rem;--s-border:#cedceb}
+.ec3s-choice{display:grid;gap:.35rem;font-weight:800;font-size:.86rem}
+.ec3s select{font:inherit;min-height:44px;width:100%;padding:.46rem .58rem;color:inherit;background:#fff;border:1px solid #9db8d4;border-radius:10px}
+.ec3s .ec3s-summary{color:#415a77;font-size:.88rem}
+.ec3s .ec3s-progress{display:flex;flex-wrap:wrap;gap:.35rem;padding:0;list-style:none}
+.ec3s button{min-height:44px;padding:.37rem .65rem;background:#fff;color:#12375e;border:1px solid #bbcee3;border-radius:9px;font:inherit;font-weight:750;cursor:pointer}
+.ec3s button:hover{background:#e8f3fb}
+.ec3s button:focus-visible,.ec3s select:focus-visible{outline:3px solid #125895;outline-offset:2px}
+.ec3s .ec3s-progress button{min-height:36px;min-width:36px;padding:0;border-radius:50%}
+.ec3s .ec3s-progress button.is-past{background:#e1effe}
+.ec3s .ec3s-progress button[aria-current]{background:#132f58;color:white;border-color:#132f58}
+.ec3s .ec3s-step{display:grid;gap:.48rem;padding:.68rem;background:#f8fbff;border:1px solid var(--s-border);border-radius:11px}
+.ec3s .ec3s-step h2{font-size:clamp(1.05rem,2vw,1.43rem);line-height:1.13}
+.ec3s .ec3s-step p{font-size:.91rem;line-height:1.42}
+.ec3s .ec3s-step .ec3s-kicker{font-size:.72rem;letter-spacing:.07em;color:#9e1639;font-weight:850}
+.ec3s-kicker span{margin-left:.3rem;letter-spacing:.025em;background:#fae8c3;color:#6b4000;border-radius:20px;padding:.16rem .38rem}
+.ec3s .ec3s-agents{display:grid;padding:.4rem .53rem;border-radius:8px;background:#e8f1fb;font-size:.79rem}
+.ec3s .ec3s-flows{display:grid;gap:.32rem;padding:0;list-style:none}
+.ec3s-flows li{font-size:.79rem;border-left:3px solid #125a9d;border-radius:0 6px 6px 0;padding:.28rem .42rem;background:#e7f2ff;overflow-wrap:anywhere}
+.ec3s-flows li[data-nature=m]{border-left-color:#1d6c44;background:#e6f4eb}
+.ec3s-flows :is(b,span,small){display:block}
+.ec3s-flows small{font-size:.74rem;line-height:1.35}
+.ec3s .ec3s-noflow{color:#435978;font-style:italic}
+.ec3s-actions{display:flex;flex-wrap:wrap;gap:.35rem}
+.ec3s-actions .ec3s-main{background:#ae1139;color:#fff;border-color:#ae1139}
+.ec3s-actions .ec3s-main:hover{background:#8c0d2f}

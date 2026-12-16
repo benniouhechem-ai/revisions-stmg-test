@@ -30,51 +30,174 @@ const content = [
 ["Devis, paiement, épargne","Tu compares deux devis à 36 € et 42 €. Tu paies l’un et conserves une somme pour une autre réparation. Si son prix monte, les euros conservés ne permettent pas forcément d’acheter autant.","Comparer → unité de compte · Payer → intermédiaire","Conserver → réserve de valeur"],
 "Tu compares deux devis exprimés en euros. Quelle fonction de la monnaie utilises-tu ?",["Unité de compte.","Intermédiaire des échanges.","Réserve de valeur."],0,"Tu mesures deux prix dans une unité commune pour les comparer. Aucun paiement ni report d’achat n’est nécessaire pour effectuer cette comparaison."]
 ];
-const names=["L’essentiel","En pratique","Deviens expert","À toi de jouer"];
-const symbols=["◈","↔","✦","◎"];
-const key=["essentiel","pratique","expert","jeu"];
-const esc=s=>String(s).replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
-const prior=[{"title": "Qui échange avec qui ?", "objective": "Je distingue les agents économiques et leur rôle dans un échange.", "essentials": ["Un ménage consomme et peut offrir son travail.", "Une entreprise produit des biens ou services pour les vendre.", "Une administration publique fournit notamment des services non marchands."], "example": "Un atelier répare un vélo pour un client. Il achète des pièces à un fournisseur et rémunère ses salariés.", "steps": ["Client : demande une réparation", "Atelier : offre un service", "Fournisseur : vend des pièces"], "question": "Qui fournit le service de réparation ?", "options": ["Le ménage client", "L’atelier", "La mairie"], "correct": 1, "feedback": "L’atelier produit et vend le service.", "visual": "agents"}, {"title": "Pourquoi se spécialiser ?", "objective": "Je comprends pourquoi la spécialisation conduit aux échanges.", "essentials": ["Se spécialiser, c’est concentrer ses ressources sur certaines productions.", "La spécialisation peut améliorer l’efficacité et implique de renoncer à d’autres productions.", "Le coût d’opportunité est la valeur de la meilleure possibilité abandonnée.", "Les échanges rendent les agents interdépendants."], "example": "L’atelier A peut faire 4 réglages ou 2 réparations de freins en une heure. Une réparation implique de renoncer à 2 réglages. Il achète les pièces qu’il ne fabrique pas.", "steps": ["Production privilégiée", "Besoin d’autres produits", "Échanges"], "question": "Quel est le coût d’opportunité d’une réparation si l’atelier peut faire 4 réglages ou 2 réparations ?", "options": ["2 réglages", "4 réglages", "6 réglages"], "correct": 0, "feedback": "4 ÷ 2 = 2 réglages abandonnés par réparation.", "visual": "specialisation"}, {"title": "Comment fonctionne un marché ?", "objective": "Je repère un marché, son offre et sa demande.", "essentials": ["Un marché met en relation des offreurs et des demandeurs autour d’un objet d’échange.", "Il peut être physique ou à distance.", "Sur le marché du travail, les ménages offrent leur travail et les entreprises le demandent."], "example": "L’atelier offre des réparations aux clients qui les demandent. Il recherche aussi un salarié : il demande du travail.", "steps": ["Objet : réparation", "Offreur : atelier", "Demandeur : client"], "question": "Sur le marché du travail, qui offre son travail ?", "options": ["Les entreprises", "Les ménages", "Les banques"], "correct": 1, "feedback": "Les ménages offrent leur travail ; les entreprises en demandent.", "visual": "marche"}, {"title": "Les flux économiques", "objective": "Je distingue les flux réels et monétaires et leur sens.", "essentials": ["Un flux réel correspond à un bien, un service ou du travail.", "Un flux monétaire correspond à un paiement ou à un transfert d’argent.", "Un transfert monétaire n’a pas toujours de contrepartie réelle directe."], "example": "L’atelier fournit une réparation au ménage. Le ménage règle 36 € à l’atelier.", "steps": ["Service : atelier → ménage", "Paiement : ménage → atelier"], "question": "Un virement bancaire est…", "options": ["Un flux réel", "Un flux monétaire", "Toujours un salaire"], "correct": 1, "feedback": "Un virement est un mouvement d’argent, donc un flux monétaire.", "visual": "flux"}, {"title": "Le circuit économique", "objective": "Je lis un circuit et je repère l’interdépendance des agents.", "essentials": ["Le circuit économique représente de façon simplifiée les relations entre agents.", "Chaque flèche indique l’origine, la destination et la nature du flux.", "Une modification chez un agent peut avoir des conséquences sur les autres."], "example": "Une hausse des demandes de réparation peut conduire l’atelier à commander davantage de pièces. Il pourrait aussi utiliser ses stocks.", "steps": ["Ménages : travail et consommation", "Entreprises : production et salaires", "Administration, banque et reste du monde : autres échanges"], "question": "Dans quel sens circule le salaire ?", "options": ["Ménage → entreprise", "Entreprise → ménage", "Banque → administration"], "correct": 1, "feedback": "Le salaire est payé par l’entreprise au ménage salarié.", "visual": "circuit"}, {"title": "Du troc à la monnaie", "objective": "Je comprends comment la monnaie facilite les échanges.", "essentials": ["Le troc est un échange direct sans monnaie.", "Il exige une double coïncidence des besoins : chacun veut ce que l’autre propose.", "La monnaie permet de vendre à une personne puis d’acheter à une autre."], "example": "L’atelier propose une révision contre une sacoche, mais le vendeur veut des baskets. L’atelier peut vendre sa révision à un autre client puis payer la sacoche.", "steps": ["Troc : besoins incompatibles", "Monnaie : vente puis achat"], "question": "Pourquoi la monnaie facilite-t-elle l’échange ?", "options": ["Elle supprime tous les budgets", "Elle permet de séparer la vente et l’achat", "Elle garantit un bénéfice"], "correct": 1, "feedback": "La monnaie évite de devoir trouver une personne qui désire exactement ce que l’on offre.", "visual": "troc"}, {"title": "Les trois fonctions de la monnaie", "objective": "Je distingue les trois fonctions et les formes de la monnaie.", "essentials": ["Unité de compte : exprimer et comparer les prix.", "Intermédiaire des échanges : régler une transaction.", "Réserve de valeur : conserver des ressources pour acheter plus tard.", "Les pièces et billets sont de la monnaie fiduciaire ; les dépôts disponibles, de la monnaie scripturale. La carte et le virement sont des instruments de paiement.", "La monnaie peut perdre du pouvoir d’achat."], "example": "Comparer deux devis de 36 € et 42 €, payer une réparation, puis garder 50 € pour un futur achat illustrent trois fonctions distinctes.", "steps": ["Comparer : unité de compte", "Payer : intermédiaire", "Conserver : réserve de valeur"], "question": "Lucas conserve 80 € pour acheter des baskets le mois prochain. Quelle fonction utilise-t-il ?", "options": ["Unité de compte", "Intermédiaire des échanges", "Réserve de valeur"], "correct": 2, "feedback": "Il conserve de la monnaie pour un achat futur.", "visual": "monnaie"}];
-let count=0;
-function mount(root, options={}) {
- const i= Math.max(0, Math.min(6, Number.isInteger(options.index)?options.index:0));
- const [title,duration,goal,notions,situation,question,answers,right,why]=content[i];
- let selected=typeof options.tab==='number'?Math.max(0,Math.min(3,options.tab)):Math.max(0,key.indexOf(options.tab));
- if (!Number.isInteger(selected)) selected=0;
- let picked=Number.isInteger(options.initialResult?.choice)?options.initialResult.choice:null;
- let remembered=Number.isInteger(options.initialClassic)?options.initialClassic:null;
- const ident='c03Lesson'+(++count);
- root.innerHTML=`<article class="c03ls"><div class="c03ls-hero"><div><p class="c03ls-tag">MINI-LEÇON ${i+1} / 7 <span>≈ ${duration} min</span></p><h1>${title}</h1><p class="c03ls-goal"><b>Objectif.</b> ${goal}</p></div><img src="./c03-art/lesson-${i+1}.webp" alt=""></div>
- <div class="c03ls-tabs" role="tablist" aria-label="Explorer la mini-leçon">${names.map((n,j)=>`<button type="button" role="tab" id="${ident}-t${j}" aria-controls="${ident}-p" data-tab="${j}"><span aria-hidden="true">${symbols[j]}</span>${n}</button>`).join('')}</div>
- <div class="c03ls-panel" id="${ident}-p" role="tabpanel"></div><footer class="c03ls-footer"><button type="button" data-view="path">Voir le parcours</button>${i>0?'<button type="button" data-view="lesson" data-offset="-1">Précédente</button>':''}${i<6?'<button type="button" data-view="lesson" data-offset="1">Suivante →</button>':''}</footer></article>`;
- const panel=root.querySelector('.c03ls-panel'), buttons=[...root.querySelectorAll('[data-tab]')];
- function nav(el){options.onNavigate?.(el.dataset.view, i+Number(el.dataset.offset||0))}
- function render(focus=false){
-  buttons.forEach((b,j)=>{b.setAttribute("aria-selected",String(j===selected));b.tabIndex=j===selected?0:-1;});
-  panel.setAttribute("aria-labelledby",ident+"-t"+selected);
-  if(selected===0)panel.innerHTML=`<div class="c03ls-two"><section><p class="c03ls-kicker">01 / COMPRENDRE</p><h3>Les idées clés</h3><dl class="c03ls-keys">${notions.map(([title,text])=>`<div><dt>${title}</dt><dd>${text}</dd></div>`).join('')}</dl></section><aside><p class="c03ls-kicker">EN UN COUP D’ŒIL</p><h3>${situation[0]}</h3><p>${situation[1]}</p><ul class="c03ls-flows"><li>${situation[2]}</li><li>${situation[3]}</li></ul><div class="c03ls-note"><b>À retenir</b><p>${esc(source[i].retenir)}</p></div></aside></div>`;
-  if(selected===1)panel.innerHTML=`<p class="c03ls-kicker">02 / OBSERVER</p><h3>${situation[0]}</h3><p>${situation[1]}</p><div class="c03ls-reveal">${situation.slice(2).map((s,j)=>`<details><summary>${j===0?'Observer le premier élément':'Observer le deuxième élément'}</summary><p>${s}</p></details>`).join('')}</div>${[0,3,4].includes(i)?'<button type="button" data-view="circuit">Explorer les échanges dans la ville →</button>':''}`;
-  if(selected===2)panel.innerHTML=`<p class="c03ls-kicker">03 / APPROFONDIR</p><h3>Pour aller plus loin</h3><div class="c03ls-prose">${source[i].paragraphes.map(p=>`<p>${esc(p)}</p>`).join('')}</div><div class="c03ls-note"><b>Point de vigilance</b><p>${esc(source[i].point_vigilance)}</p></div>`;
-  if(selected===3){
-   const old=prior[i];
-   panel.innerHTML=`<p class="c03ls-kicker">04 / ESSAYER</p><form class="c03ls-main-quiz"><fieldset><legend>${question}</legend>${answers.map((a,j)=>`<label class="c03ls-answer"><input type="radio" name="answer" value="${j}" ${picked===j?'checked':''} required><span>${a}</span></label>`).join('')}</fieldset><button type="submit">Vérifier ma réponse</button></form><p role="status" class="c03ls-feedback" data-feedback="new" hidden></p>
-   <details class="c03ls-classic"><summary>Un autre défi ${remembered===null?'':'· déjà tenté'}</summary><form class="c03ls-classic-quiz"><fieldset><legend>${esc(old.question)}</legend>${old.options.map((a,j)=>`<label class="c03ls-answer"><input type="radio" name="classic" value="${j}" ${j===remembered?'checked':''} required><span>${esc(a)}</span></label>`).join('')}</fieldset><button type="submit">Vérifier cet autre défi</button></form><p role="status" class="c03ls-feedback" data-feedback="classic" hidden></p></details>`;
-   function show(target,ok,explanation){const feedback=panel.querySelector('[data-feedback="'+target+'"]');feedback.classList.toggle('is-correct',ok);feedback.hidden=false;feedback.textContent=(ok?'Correct. ':'À revoir. ')+explanation;}
-   if(picked!==null)show('new',picked===right,why);
-   if(remembered!==null)show('classic',remembered===old.correct,old.feedback);
-   panel.querySelector('.c03ls-main-quiz').addEventListener('submit',e=>{e.preventDefault();const choice=e.currentTarget.querySelector(':checked');if(!choice)return;picked=Number(choice.value);const correct=picked===right;show('new',correct,why);options.onPractise?.(i,{correct,choice:picked,objective:true,id:'c03-mini-'+(i+1)});});
-   panel.querySelector('.c03ls-classic-quiz').addEventListener('submit',e=>{e.preventDefault();const choice=e.currentTarget.querySelector(':checked');if(!choice)return;remembered=Number(choice.value);show('classic',remembered===old.correct,old.feedback);options.onClassic?.(i,remembered);});
+const names=['L’essentiel','En pratique','Deviens expert','À toi de jouer'];
+const key=['essentiel','pratique','expert','jeu'];
+const L1=[
+  'Un <b>agent économique</b> est une personne ou une organisation qui prend des décisions économiques. Les <b>ménages</b> consomment, peuvent offrir leur travail et épargner. Les <b>entreprises</b> produisent et vendent des biens ou des services marchands. Les <b>administrations publiques</b> produisent notamment des services non marchands et redistribuent des revenus. Les <b>banques</b> reçoivent des dépôts, facilitent les paiements et participent au financement de l’économie. Le <b>reste du monde</b> regroupe les agents non résidents qui réalisent des échanges avec les agents de l’économie nationale.',
+  'Léa appartient à la catégorie des <b>ménages</b>. Lorsqu’elle travaille comme vendeuse, elle fournit son travail au magasin : son salaire mensuel de 1 600 € constitue un <b>revenu</b> pour elle. Plus tard, lorsque ses freins ne fonctionnent plus, elle demande à l’atelier une réparation. Les 45 € qu’elle paie représentent une <b>dépense</b> pour Léa et une recette pour l’atelier. Sa catégorie d’agent ne change pas ; c’est le rôle qu’elle joue dans chaque échange qui change.',
+  'Un <b>bien</b> est ici un produit matériel ; un <b>service</b> est une prestation. Le bien, le service ou le travail qui circule correspond à un <b>flux réel</b>. Un paiement ou un transfert d’argent est un <b>flux monétaire</b>. Léa fournit son travail au magasin, tandis que le magasin lui verse un salaire : ces deux flux prennent des directions opposées. Il en va de même pour la réparation et son paiement. Les agents sont <b>interdépendants</b> : le fonctionnement du magasin dépend notamment de ses salariés et de ses clients, tandis que Léa dépend de son emploi pour ce revenu et de l’atelier pour la réparation.'
+];
+const experts=[
+ ['Interdépendance','Situation dans laquelle les agents économiques dépendent les uns des autres pour satisfaire leurs besoins et exercer leurs activités.','Léa a besoin de son employeur pour percevoir son salaire. Le magasin a besoin de salariés et de clients pour fonctionner.',['Agent économique','Fonction économique','Revenu','Dépense','Bien','Service','Flux réel','Flux monétaire'],['Les fonctions des agents économiques','Un agent, plusieurs rôles','La nature des échanges'],L1],
+ ['Coût d’opportunité','Valeur de la meilleure possibilité à laquelle on renonce en faisant un choix. Elle peut se mesurer en unités de produits abandonnés.','Une heure permet de faire 4 réglages ou 2 réparations. Une réparation utilise le temps de 2 réglages : ces 2 réglages sont le coût d’opportunité de cette réparation.',['Spécialisation','Ressources','Renoncement','Coût d’opportunité','Échange','Interdépendance'],['Choisir sa production','Mesurer ce à quoi on renonce','Comparer les renoncements','À l’échelle des pays']],
+ ['Marché','Relation entre des offreurs et des demandeurs autour d’un objet d’échange. Elle se noue dans un lieu réel, à distance ou de façon hybride.','Quand le gérant veut recruter, il demande du travail. Le candidat, lui, offre son travail, même si l’annonce est appelée « offre d’emploi ».',['Marché','Offreur','Demandeur','Prix','Transaction','Marché du travail'],['Un lieu ou une mise en relation','Marché des biens, des services et du travail','Nommer ce qui est échangé']],
+ ['Flux économique','Mouvement d’un agent vers un autre : un bien, un service, du travail ou de la monnaie.','Un fournisseur livre trois pièces : flux réel vers l’atelier. L’atelier règle 24 € : flux monétaire en sens inverse.',['Flux réel','Flux monétaire','Sens','Origine','Destinataire','Contrepartie'],['Les deux natures de flux','Suivre chaque mouvement','Nommer l’origine et le destinataire','Un flux sans contrepartie directe']],
+ ['Circuit économique','Représentation simplifiée des relations entre agents. Chaque flèche nomme ce qui circule et montre sa direction.','Des réparations supplémentaires peuvent conduire l’atelier à commander davantage de pièces. Une commande supplémentaire n’est pas certaine : l’atelier peut déjà disposer des pièces.',['Circuit','Agent économique','Flux','Interdépendance','Stock','Effet possible'],['Une représentation simplifiée','Les cinq groupes d’agents','L’interdépendance et ses conditions','Construire puis relire un circuit']],
+ ['Double coïncidence des besoins','Dans le troc, chacun doit désirer ce que l’autre propose au moment de l’échange direct.','L’atelier veut une sacoche ; son propriétaire veut des baskets, pas une révision. La monnaie permet à l’atelier de vendre une révision à une personne puis d’acheter la sacoche à une autre.',['Troc','Coïncidence des besoins','Monnaie','Intermédiaire des échanges','Paiement'],['Un échange direct sans monnaie','Vendre et acheter séparément','Ce que la monnaie ne supprime pas']],
+ ['Pouvoir d’achat','Quantité de biens et de services qu’une somme d’argent permet d’acheter. À somme égale, une hausse de prix réduit ce que l’on peut acheter de ce produit.','Avec 36 €, tu pouvais payer une prestation facturée 36 €. Si elle coûte ensuite 42 €, la somme conservée ne suffit plus : son pouvoir d’achat par rapport à cette prestation a baissé.',['Unité de compte','Intermédiaire des échanges','Réserve de valeur','Pouvoir d’achat','Monnaie fiduciaire','Monnaie scripturale','Instrument de paiement'],['Mesurer et comparer les prix','Régler une transaction','Conserver de quoi acheter plus tard','Identifier l’usage dominant']]
+];
+const arts={
+  lea1:'lea-1.webp',lea2:'lea-2.webp',lea3:'lea-3.webp',menage:'agent-1.webp',firme:'agent-2.webp',mairie:'agent-3.webp',banque:'agent-4.webp',port:'agent-5.webp'
+};
+const img=(file,alt='',cls='')=>'<img class="'+cls+'" src="./c03-art/'+file+'" alt="'+escapeHtml(alt)+'" decoding="async">';
+const illustration=(i)=>'lesson-'+(i+1)+'.webp';
+const situation=[
+ ['Léa, salariée et consommatrice','Léa est vendeuse dans un magasin de vêtements. Chaque mois, elle reçoit 1 600 € en échange de son travail. Elle se rend au magasin à vélo. Mercredi matin, ses freins ne fonctionnent plus. Un réparateur lui propose une intervention à 45 €.',
+ [['Au travail','Léa fournit son travail au magasin. Elle reçoit un salaire mensuel de <b>1 600 €</b>.',arts.lea1,'Léa travaille dans un magasin de vêtements.'],['Un imprévu !','Ses freins ne fonctionnent plus. Elle a besoin d’une réparation.',arts.lea2,'Léa constate une panne de freins sur son vélo.'],['Chez le réparateur','Elle paie <b>45 €</b> en échange de la réparation.',arts.lea3,'Léa paie le réparateur de vélos.']],
+ 'Léa appartient toujours à la catégorie des ménages. Son rôle change : elle est salariée au travail et consommatrice chez le réparateur.'],
+ ['Une heure à l’atelier','En une heure, l’atelier peut réaliser quatre réglages ou deux réparations de freins. On suppose les durées constantes. L’atelier décide de se spécialiser dans la réparation et achète les pièces qu’il ne fabrique pas.',
+ [['Un choix','Les ressources, notamment le temps, sont limitées.',illustration(1),'Une production organisée en atelier.'],['Un renoncement','1 réparation prend autant de temps que 2 réglages : le coût d’opportunité est de 2 réglages.',arts.firme,'Un atelier qui prépare une réparation.'],['Un échange','L’atelier achète des pièces à un fournisseur ; il peut se concentrer sur ce qu’il sait faire.',arts.port,'Marchandises en provenance de fournisseurs.']],
+ 'Une réparation implique ici de renoncer à deux réglages. La spécialisation encourage les échanges ; elle ne garantit pas un bénéfice.'],
+ ['Un atelier cherche un salarié','Le gérant publie une annonce : il cherche une personne pour réparer des vélos. Léa propose ses compétences. On s’intéresse ici au marché du travail.',
+ [['L’annonce','L’entreprise souhaite recruter et demande du travail.',arts.firme,'L’atelier de réparation cherche une personne qualifiée.'],['La candidature','Les individus, dont Léa, offrent leur travail.',arts.lea1,'Une personne en situation de travail.'],['La rencontre','Si l’atelier embauche, il paie un salaire en échange du travail fourni.',illustration(2),'Des acteurs économiques se rencontrent.']],
+ 'Sur le marché du travail, l’entreprise demande du travail, même si elle publie une « offre d’emploi ».'],
+ ['Des pièces pour l’atelier','Le fournisseur livre trois pièces au réparateur. L’atelier paie 8 € par pièce, soit 24 € au total, par virement.',
+ [['L’atelier commande','Le réparateur a besoin de trois pièces.',arts.firme,'L’atelier de réparation.'],['Le fournisseur livre','Les pièces circulent du fournisseur vers l’atelier : c’est un flux réel.',illustration(3),'Une livraison de marchandises.'],['L’atelier règle','Le montant de 24 € circule vers le fournisseur : c’est un flux monétaire.',arts.banque,'Une opération bancaire permet de régler une transaction.']],
+ 'Les deux flux de cette vente sont réciproques. Tous les transferts monétaires n’ont pas forcément de contrepartie réelle directe.'],
+ ['Plus de réparations dans la ville','Des ménages demandent davantage de réparations. L’atelier décide de les accepter s’il dispose d’assez de capacité. S’il manque de pièces, il passe une nouvelle commande à son fournisseur.',
+ [['Demande en hausse','Les ménages veulent faire réparer davantage de vélos.',arts.menage,'Des ménages réalisent leurs achats.'],['Décision de l’atelier','L’atelier vérifie le temps disponible et ses stocks.',arts.firme,'Un atelier dans lequel des réparations sont réalisées.'],['Effet possible','Si les pièces disponibles ne suffisent pas, le fournisseur peut recevoir une commande supplémentaire.',arts.port,'Un quai utilisé pour le transport de marchandises.']],
+ 'Dans un circuit, une décision peut se répercuter sur plusieurs agents. L’effet dépend ici de la capacité de l’atelier et du stock de pièces.'],
+ ['Une révision contre une sacoche ?','Le réparateur a besoin d’une sacoche et peut offrir une révision. Sam, qui possède la sacoche recherchée, veut des baskets mais n’a pas besoin de révision. Le réparateur trouve une autre cliente prête à acheter la révision.',
+ [['L’offre de troc','Le réparateur propose une révision en échange de la sacoche.',illustration(5),'Deux personnes proposent des biens à échanger.'],['Le blocage','Sam ne veut pas de révision. Leurs besoins ne coïncident pas.',arts.menage,'Des acheteurs choisissent des produits adaptés à leurs besoins.'],['Deux opérations','Le réparateur vend sa révision ; avec la monnaie obtenue, il peut ensuite acheter la sacoche.',arts.lea3,'Une cliente règle une prestation.']],
+ 'Le vendeur du bien dont on a besoin et l’acheteur de ce que l’on vend peuvent être deux personnes différentes.'],
+ ['Comparer, payer, conserver','Deux ateliers proposent la même réparation pour 36 € et 42 €. Tu compares les prix, choisis et règles 36 €. Tu mets ensuite 50 € de côté pour une réparation future.',
+ [['Comparer','Exprimés en euros, les prix sont comparables : l’écart est de 6 €.',illustration(6),'Prix, pièces de monnaie et terminal de paiement.'],['Régler','Le paiement de 36 € illustre le rôle d’intermédiaire des échanges.',arts.lea3,'Une carte est utilisée pour régler un service.'],['Conserver','Les 50 € sont gardés pour plus tard ; ce qu’ils permettront d’acheter dépendra des prix.',arts.banque,'Une banque peut recevoir et gérer des dépôts.']],
+ 'L’euro sert d’unité de compte, d’intermédiaire des échanges et de réserve de valeur. Une carte permet de payer ; elle n’est pas elle-même de la monnaie.']
+];
+/* Chaque diagramme décrit un échange avec deux pôles fixes. r = réel (bleu) ; m = monétaire (vert). */
+const exchange = (left,right,...links)=>({left,right,links});
+const links = [
+ [exchange(['Léa','Ménage',arts.lea2],['Magasin','Entreprise',arts.lea1],['r','d','Travail fourni'],['m','g','Salaire de 1 600 €']),
+  exchange(['Léa','Ménage',arts.lea2],['Atelier','Entreprise',arts.lea3],['r','g','Service de réparation'],['m','d','Paiement de 45 €'])],
+ [exchange(['Atelier','Entreprise',arts.firme],['Fournisseur','Entreprise',arts.port],['r','g','Pièces livrées'],['m','d','Règlement des pièces'])],
+ [exchange(['Léa','Ménage',arts.lea1],['Atelier','Entreprise',arts.firme],['r','d','Travail fourni'],['m','g','Salaire'])],
+ [exchange(['Atelier','Entreprise',arts.firme],['Fournisseur','Entreprise',illustration(3)],['r','g','Livraison de trois pièces'],['m','d','Virement de 24 €'])],
+ [exchange(['Ménages','Clients',arts.menage],['Atelier','Entreprise',arts.firme],['r','g','Réparations acceptées'],['m','d','Paiements des clients']),
+  exchange(['Atelier','Si le stock est insuffisant',arts.firme],['Fournisseur','Entreprise',arts.port],['r','g','Pièces supplémentaires'],['m','d','Règlement de la commande'])],
+ [exchange(['Cliente','Ménage',arts.menage],['Réparateur','Entreprise',arts.firme],['r','g','Révision achetée'],['m','d','Paiement de la révision']),
+  exchange(['Réparateur','Acheteur',arts.firme],['Sam','Vendeur',arts.menage],['r','g','Sacoche vendue'],['m','d','Paiement de la sacoche'])],
+ [exchange(['Client','Ménage',arts.menage],['Atelier','Entreprise',arts.firme],['r','g','Réparation'],['m','d','Paiement de 36 €'])]
+];
+const intros = [
+ 'Chaque jour, nous réalisons des échanges pour satisfaire nos besoins. Comme nous ne pouvons pas tout produire nous-mêmes, nous faisons appel à différents agents économiques qui jouent chacun un rôle dans l’économie.',
+ 'Les ménages, les entreprises et les pays ont des ressources limitées. Ils privilégient certaines productions et échangent pour obtenir ce qu’ils ne produisent pas.',
+ 'Un marché existe dès lors que des offreurs rencontrent des demandeurs autour d’un bien, d’un service ou du travail. Il peut être physique ou à distance.',
+ 'Pour lire un échange, repère d’abord ce qui circule. Distingue le mouvement d’un produit, d’un service ou de travail du mouvement d’argent.',
+ 'Le circuit économique est comme une carte des échanges : il sélectionne les agents et les flux utiles pour comprendre une situation.',
+ 'Échanger directement deux biens ou services exige que chaque personne veuille ce qu’offre l’autre. Payer en monnaie permet de séparer la vente et l’achat.',
+ 'La monnaie permet d’exprimer les prix, de régler une transaction et de conserver du pouvoir d’achat pour plus tard. Selon la situation, l’une de ces fonctions est mise en avant.'
+];
+const essentialPics=[
+ [arts.menage,arts.firme,arts.mairie,arts.banque,arts.port],
+ [illustration(1),arts.firme,arts.port],
+ [illustration(2),arts.firme,arts.menage],
+ [illustration(3),arts.banque,arts.firme],
+ ['city.webp',arts.mairie,arts.port],
+ [illustration(5),arts.menage,arts.lea3],
+ [illustration(6),arts.lea3,arts.banque]
+];
+const glyph={
+ book:'M12 5c-3-3-7-2-10-1v15c4-2 7-1 10 1 3-2 6-3 10-1V4c-3-1-7-2-10 1Zm0 0v15',
+ tool:'M14 4a5 5 0 0 0-5.8 6.5l-5 5a2.4 2.4 0 0 0 3.4 3.4l5.2-5.1A5 5 0 0 0 18 7l-4 3-2-2 2-4Z',
+ cap:'m2 10 10-5 10 5-10 5L2 10Zm4 2.5V17c4 3 8 3 12 0v-4.5M22 10v6',
+ game:'M8 7h8a4 4 0 0 1 3.7 2.6l1.5 4.3c.8 2.6-2 4.3-3.7 2.1l-1.6-1.8H8.1L6.5 16c-1.7 2.2-4.5.5-3.7-2.1l1.5-4.3A4 4 0 0 1 8 7ZM6 10v4m-2-2h4m7-1h1m1 2h1',
+ person:'M5 19v-1a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4v1M14 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Zm4-2a3.5 3.5 0 0 1 0 6m1 2a4 4 0 0 1 2 4v1',
+ factory:'M3 21V10l6 3V9l6 3V4h4l2 17H3m4-4h1m4 0h1m4 0h1',
+ hall:'m2 8 10-5 10 5H2m3 3v7m5-7v7m4-7v7m5-7v7M3 21h18',
+ bank:'M4 6c0-4 16-4 16 0s-16 4-16 0Zm0 0v5c0 4 16 4 16 0V6M4 11v5c0 4 16 4 16 0v-5',
+ globe:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18m-16-5h14m-14 10h14m-4-5c0 5-1 9-3 9s-3-4-3-9 1-9 3-9 3 4 3 9',
+ arrow:'M4 12h16m-6-6 6 6-6 6', double:'m4 4 8 8-8 8m8-16 8 8-8 8',
+ eye:'M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6Zm13 0a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z',
+ check:'m4 12 5 5L20 6',
+ flag:'M5 22V3m0 1c6-4 10 3 15 0v11c-5 3-9-4-15 0',
+ replay:'M3 11a9 9 0 1 1 2 7m-2-7V4m0 7h7',
+ bookmark:'M6 3h12v18l-6-4-6 4V3Z'
+};
+const ico=(k)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+glyph[k]+'"/></svg>';
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));}
+function card(a,pic,symbol){
+ return '<article class="c03ls-key">'+img(pic)+'<div><h3>'+ico(symbol)+escapeHtml(a[0])+'</h3><p>'+escapeHtml(a[1])+'</p></div></article>';
+}
+function flow(d,small=false){
+ const name=l=>l[0]==='r'?'flux réel':'flux monétaire';
+ const agent=a=>'<div class="c03ls-flow-agent">'+img(a[2])+'<b>'+escapeHtml(a[0])+'</b><small>'+escapeHtml(a[1])+'</small></div>';
+ return '<div class="c03ls-flow '+(small?'flow-small':'')+'">'+agent(d.left)+'<ul class="c03ls-flow-lines">'+d.links.map(([kind,dir,what],j)=>{
+ const origin=dir==='d'?d.left[0]:d.right[0],dest=dir==='d'?d.right[0]:d.left[0];
+ return '<li class="c03ls-line '+kind+' '+dir+'" style="--step:'+j+'"><span class="c03ls-flow-sr">'+escapeHtml(origin+' vers '+dest+' : ')+'</span><span class="c03ls-line-label">'+escapeHtml(what)+' <small>('+name([kind])+')</small></span><i aria-hidden="true"></i></li>';
+ }).join('')+'</ul>'+agent(d.right)+'</div>';
+}
+const note=(s)=>'<aside class="c03ls-callout">'+ico('check')+'<p>'+s+'</p></aside>';
+const replay=(label='Rejouer les flux')=>'<button type="button" class="c03ls-replay" data-replay>'+ico('replay')+label+'</button>';
+function essential(i,notions){
+ const heading=i===0?'Les agents économiques':['','Un choix et ses conséquences','Les éléments d’un marché','Ce qui circule','Lire un circuit','Échanger avec ou sans monnaie','Les trois usages de la monnaie'][i];
+ const symbols=i===0?['person','factory','hall','bank','globe']:['flag','tool','cap'];
+ const chosen=i===0?links[0][1]:links[i][0];
+ let example=i===0?'Léa fait réparer son vélo à l’atelier pour 45 €.':content[i][4][1];
+ return '<p class="c03ls-intro">'+escapeHtml(intros[i])+'</p><h2 class="c03ls-section-title">'+heading+'</h2><div class="c03ls-cards '+(i===0?'five':'three')+'">'+notions.map((a,j)=>card(a,essentialPics[i][j],symbols[j])).join('')+'</div><div class="c03ls-example"><div class="c03ls-example-copy"><h3>'+escapeHtml(i===0?'À l’atelier vélo':content[i][4][0])+'</h3><p>'+escapeHtml(example)+'</p></div>'+flow(chosen,true)+note(escapeHtml(i===0?'La cliente demande un service, l’atelier le fournit.':source[i].retenir))+'</div>';
+}
+function practice(i){
+ const [title,description,scenes,learn]=situation[i];
+ return '<h2 class="c03ls-practice-title">'+escapeHtml(title)+'</h2><p class="c03ls-story">'+escapeHtml(description)+'</p><ol class="c03ls-scenes">'+scenes.map(([sub,caption,pic,alt],j)=>'<li><span class="c03ls-scene-name"><b>'+(j+1)+'</b>'+escapeHtml(sub)+'</span>'+img(pic,alt)+'<p>'+caption+'</p>'+(j<scenes.length-1?'<span class="c03ls-scene-arrow">'+ico('arrow')+'</span>':'')+'</li>').join('')+'</ol><div class="c03ls-animated"><div class="c03ls-flow-legend"><span>Bleu : flux réel</span><span>Vert : flux monétaire</span></div><div class="c03ls-graphs '+(links[i].length>1?'has-two':'')+'" data-graphs>'+links[i].map(x=>flow(x)).join('')+'</div></div><div class="c03ls-practice-end"><div>'+replay()+'<button type="button" data-view="circuit">'+ico('eye')+'Observer les échanges</button></div>'+note(escapeHtml(learn))+'</div>';
+}
+function expert(i){
+ const [word,definition,ex,words,headings,custom]=experts[i];
+ const paragraphs=custom||source[i].paragraphes.map(escapeHtml);
+ return '<div class="c03ls-expert"><section class="c03ls-expert-box"><h2>'+ico('double')+'Pour aller plus loin</h2><div class="c03ls-expert-copy">'+paragraphs.map((p,j)=>'<div><h3>'+escapeHtml(headings[j])+'</h3><p>'+p+'</p></div>').join('')+'</div></section><aside class="c03ls-expert-box"><h2>'+ico('cap')+'Le mot de l’économiste</h2><div class="c03ls-expert-side"><p class="c03ls-blue-band">Focus sur un mot</p><h3 class="c03ls-word">'+escapeHtml(word)+'</h3><p>'+escapeHtml(definition)+'</p>'+(i===0?flow(links[0][0],true):img(illustration(i),'','c03ls-expert-art'))+'<p class="c03ls-focus-example">'+escapeHtml(ex)+'</p><div class="c03ls-vocab"><h4>'+ico('bookmark')+'Les mots à maîtriser</h4><ul>'+words.map(w=>'<li>'+escapeHtml(w)+'</li>').join('')+'</ul></div></div></aside></div>';
+}
+let serial=0;
+function mount(root, options={}){
+ const i=Math.max(0,Math.min(6,Number.isInteger(options.index)?options.index:0));
+ const [title,duration,goal,notions]=content[i];
+ let selected=Number.isInteger(options.tab)?Math.max(0,Math.min(3,options.tab)):Math.max(0,key.indexOf(options.tab));
+ let challengeState=options.challengeState;
+ const id='c03Lesson'+(++serial);
+ root.innerHTML='<article class="c03ls"><div class="c03ls-hero">'+img(i===0?'lea-hero.webp':illustration(i))+'<div><p class="c03ls-tag">Mini-leçon '+(i+1)+' / 7 <span>≈ '+duration+' min</span></p><h1>'+escapeHtml(title)+'</h1><p class="c03ls-goal">'+escapeHtml(goal)+'</p></div></div><div class="c03ls-tabs" role="tablist" aria-label="Explorer la mini-leçon">'+names.map((n,j)=>'<button type="button" role="tab" id="'+id+'-t'+j+'" aria-controls="'+id+'-p" data-tab="'+j+'">'+ico(['book','tool','cap','game'][j])+'<span>'+n+'</span></button>').join('')+'</div><div class="c03ls-panel" id="'+id+'-p" role="tabpanel"></div><footer class="c03ls-footer"><button type="button" data-view="path">'+ico('book')+'Voir le parcours</button>'+(i>0?'<button type="button" data-view="lesson" data-offset="-1">← Précédente</button>':'')+(i<6?'<button type="button" data-view="lesson" data-offset="1">Suivante →</button>':'')+'</footer></article>';
+ const panel=root.querySelector('.c03ls-panel'),buttons=Array.from(root.querySelectorAll('[data-tab]'));
+ function nav(btn){
+   const view=btn.dataset.view;
+   options.onNavigate?.(view,i+Number(btn.dataset.offset||0),view==='circuit'?{mode:'observe',operation:['velo','import','emploi','import','velo','velo','velo'][i]}:undefined);
+ }
+ function animate(btn){
+  const graph=panel.querySelector('[data-graphs]');
+  if(!graph)return;
+  graph.classList.remove('play-flows');void graph.offsetWidth;
+  graph.classList.add('play-flows');
+  if(btn)panel.querySelector('[data-motion-status]').textContent='Animation rejouée : la pointe indique la destination de chaque flux.';
+ }
+ function render(){
+  buttons.forEach((b,j)=>{b.setAttribute('aria-selected',String(j===selected));b.tabIndex=j===selected?0:-1;});
+  panel.setAttribute('aria-labelledby',id+'-t'+selected);
+  panel.className='c03ls-panel tab-'+key[selected];
+  if(selected===0)panel.innerHTML=essential(i,notions);
+  if(selected===1){
+    panel.innerHTML=practice(i)+'<p role="status" class="c03ls-flow-sr" data-motion-status></p>';
+    panel.querySelector('[data-replay]').addEventListener('click',e=>animate(e.currentTarget));
+    animate();
   }
-  panel.querySelectorAll('[data-view]').forEach(el=>el.addEventListener('click',()=>nav(el)));
-  if(focus)buttons[selected].focus();
+  if(selected===2)panel.innerHTML=expert(i);
+  if(selected===3){
+    panel.innerHTML='';
+    if(window.C03Challenges)window.C03Challenges.mount(panel,{index:i,initial:challengeState,onUpdate:state=>{challengeState=state;options.onChallenge?.(state);}});
+    else panel.textContent='Les défis ne sont pas disponibles dans cette version.';
+  }
+  panel.querySelectorAll('[data-view]').forEach(btn=>btn.addEventListener('click',()=>nav(btn)));
  }
  buttons.forEach((b,j)=>{
   b.addEventListener('click',()=>{selected=j;render();options.onTab?.(key[j]);});
-  b.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();selected=e.key==='Home'?0:e.key==='End'?3:(j+(e.key==='ArrowRight'?1:3))%4;render(true);options.onTab?.(key[selected]);});
+  b.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();selected=e.key==='Home'?0:e.key==='End'?3:(j+(e.key==='ArrowRight'?1:3))%4;render();buttons[selected].focus();options.onTab?.(key[selected]);});
  });
- root.querySelectorAll('.c03ls-footer [data-view]').forEach(el=>el.addEventListener('click',()=>nav(el)));
- render();
- options.onVisit?.(i);
+ root.querySelectorAll('.c03ls-footer [data-view]').forEach(btn=>btn.addEventListener('click',()=>nav(btn)));
+ render();options.onVisit?.(i);
 }
-window.C03Lessons = {mount,content,tabs:key};
+window.C03Lessons = {mount,content,tabs:key,links,situation,experts};
 })();
