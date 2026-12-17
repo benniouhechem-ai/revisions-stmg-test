@@ -41,3 +41,38 @@
  body.evas-printing>.evas-print-layer img{display:block;width:100%;height:auto;max-height:271mm;object-fit:contain;break-inside:avoid;break-after:page;margin:0 auto}
  body.evas-printing>.evas-print-layer img:last-child{break-after:auto}
 }
+
+/* Un indice sur les critères, pas une seconde note. */
+.evas-threshold-note{padding:10px 12px;border-left:3px solid #35588b;background:#edf3fa!important;border-radius:4px;color:#23436a}
+.evas-mastery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.evas-mastery{--tone:#415875;--light:#eff4fa;min-width:0;background:#fff;border:1px solid #cfdaea;border-top:4px solid var(--tone);border-radius:11px;padding:13px 15px}
+.evas-mastery[data-level=yes]{--tone:#08714d;--light:#e4f6ed}.evas-mastery[data-level=doing]{--tone:#945c00;--light:#fff1d9}.evas-mastery[data-level=review]{--tone:#a91845;--light:#fdebF1}
+.evas-mastery h4{margin:0;color:var(--tone);font-size:1.04rem}.evas-mastery p{margin:4px 0!important;font-size:.86rem}
+.evas-mastery ul{list-style:none;padding:0;margin:9px 0 0}.evas-mastery li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;border-radius:7px;background:var(--light);margin:6px 0}
+.evas-mastery li strong,.evas-mastery li span{display:block;color:#193454}.evas-mastery li span{font-size:.77rem;margin-top:3px}.evas-mastery .evas-btn{font-size:.75rem;line-height:1.2}
+.evas-mastery-empty{color:#516880;font-style:italic}
+@media(max-width:680px){.evas-mastery-grid{grid-template-columns:1fr}}
+@media(max-width:360px){.evas-mastery li{align-items:flex-start;flex-direction:column}}
+
+/* Concordance graphique du document consultable et du PDF Grand-Rive. */
+.evas-sheet article{--doc:#1b5b79;--doc-light:#e7f2f7}
+.evas-sheet [data-dossier="B"]{--doc:#136863;--doc-light:#e6f4f0}
+.evas-sheet [data-dossier="C"]{--doc:#644993;--doc-light:#f0eafa}
+.evas-sheet [data-dossier="D"]{--doc:#98431f;--doc-light:#fcf0e9}
+.evas-sheet article>h4,.evas-sheet figure,.evas-sheet blockquote{margin:.65rem 0;padding:.85rem 1rem;border-radius:.65rem;background:var(--doc-light);color:#182a47}
+.evas-sheet .evas-sheet-doc{padding:.35rem 0 .65rem}
+.evas-sheet .evas-sheet-doc>small{font-weight:750;color:var(--doc)}
+.evas-sheet .evas-sheet-quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.5rem}
+.evas-sheet .evas-sheet-quotes p{margin:.15rem 0}
+.evas-sheet figcaption,.evas-sheet caption{font-weight:750;padding:.15rem .25rem .4rem;text-align:left;color:var(--doc)}
+.evas-sheet-chart ul{list-style:none;padding:.2rem 0;margin:0}
+.evas-sheet-chart li{display:grid;grid-template-columns:minmax(5.5rem,9rem) 1fr 1.15rem;gap:.45rem;align-items:center;margin:.45rem 0}
+.evas-sheet-chart li div{height:1.05rem;background:white;border-radius:.25rem;overflow:hidden}
+.evas-sheet-chart i{display:block;height:100%;background:#136863}
+.evas-sheet-chart li:nth-child(2) i{background:#98431f}
+.evas-sheet-diagram div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;padding:1.3rem .1rem}
+.evas-sheet-diagram div span{text-align:center;background:white;border:1px solid #735b9c;padding:.45rem .15rem;border-radius:.35rem;font-size:clamp(.65rem,2.4vw,.95rem);font-weight:700;overflow-wrap:anywhere;align-content:center}
+.evas-sheet-diagram p{font-size:.92em;margin:0}
+.evas-sheet-solution [data-type="real"]{color:#205d9e}
+.evas-sheet-solution [data-type="money"]{color:#116644}
+.evas-sheet .evas-sheet-q h5{margin:.55rem 0;color:var(--doc);font-size:.9em}

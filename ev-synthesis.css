@@ -211,3 +211,16 @@
 
 .evs-function .evs-money-visual{background:var(--soft)}
 .evs-wrap .evs-function svg.evs-money-visual{display:block;width:100%;height:125px}
+
+/* V4.2.6 : trois scènes cohérentes, chiffres lisibles hors raster. */
+.evs-money-scene{position:relative;overflow:hidden;border-radius:8px;margin-top:6px;aspect-ratio:2.27;background:var(--soft)}
+.evs-wrap .evs-money-scene .evs-card-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0;border-radius:0}
+.evs-money-pay img{object-position:center center}
+.evs-money-save img{object-position:center 55%}
+.evs-price{position:absolute;display:inline-block;transform:translate(-50%,-50%);white-space:nowrap;line-height:1.04;font-size:clamp(.65rem,1.05vw,.88rem);font-weight:850;background:#fff9dd;color:#193351;border:1px solid #fff4d0;border-radius:2px;padding:1px 3px;box-shadow:0 1px 3px #222a}
+.evs-price-low{left:43.1%;top:79.4%}.evs-price-high{left:74.9%;top:79.4%}
+.evs-saved{left:49%;top:79%;font-size:clamp(.72rem,1.2vw,1.01rem);color:#542641}
+@media print{
+ .evs-wrap .evs-function .evs-money-scene .evs-card-image{height:100%!important;max-height:none!important}
+ .evs-price{font-size:7.7pt}
+}

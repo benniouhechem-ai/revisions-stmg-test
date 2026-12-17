@@ -1,4 +1,4 @@
-/* V4.2.5 | Chapitre pilote, encapsulé dans le moteur existant. */
+/* V4.2.6 | Chapitre pilote, encapsulé dans le moteur existant. */
 (() => {
   'use strict';
   const baseOpen=openC03, baseBind=bindC03;
@@ -62,7 +62,7 @@
         ${buttons}${ctl('Passeport','passport','chart','c42-rail-btn',active==='passport'?'aria-current="page"':'')}</div>
         <div class="c42-campus">${paint('city')}<span>Lycée Montaigne<br><b>Mulhouse</b></span></div>
       </aside>
-      <main class="c42-stage" tabindex="-1"><details class="ev424-mobile"><summary>Choisir une rubrique</summary><div>${buttons}${ctl('Passeport','passport','chart','c42-rail-btn',active==='passport'?'aria-current="page"':'')}</div></details>${content}<footer class="c42-footer">ÉduVision · Économie <span>Chapitre pilote · V4.2.5</span> <span>Lycée Montaigne · Mulhouse</span></footer></main>
+      <main class="c42-stage" tabindex="-1"><details class="ev424-mobile"><summary>Choisir une rubrique</summary><div>${buttons}${ctl('Passeport','passport','chart','c42-rail-btn',active==='passport'?'aria-current="page"':'')}</div></details>${content}<footer class="c42-footer">ÉduVision · Économie <span>Chapitre pilote · V4.2.6</span> <span>Lycée Montaigne · Mulhouse</span></footer></main>
     </div>`;
   }
   function home(){
@@ -100,7 +100,6 @@
     const score=v=>String(v).replace('.',',');
     const qa=q?.complete&&Number.isFinite(q.total), tp=t?.latest;
     const correction=Boolean(q?.doneAt||q?.submittedAt||['correction','auto','bilan'].includes(q?.phase));
-    const status=key=>['Maîtrise déclarée','En cours d’acquisition','À revoir'][key] || 'Non renseigné';
     const badge=(txt,kind='none')=>`<span class="evp-badge" data-level="${kind}">${e3(txt)}</span>`;
     const cards=[
       [1,count(),7,`${count()} / 7 mini-leçons consultées`,'',count()===7?'Parcours consulté':count()?'En cours':'À découvrir'],
@@ -114,31 +113,60 @@
     const done=[count()/7,viewed/3,(m?.seen||0)/(m?.total||15),tp?1:(t?.answered||0)/10,r?.completed?1:0,qa?1:0];
     const overall=Math.round(100*done.reduce((a,b)=>a+b,0)/6);
     const link=(text,n,target)=>ctl(e3(text),'module',null,'evp-go',`data-mod="${n}"${target?' data-target="'+e3(target)+'"':''}`);
-    const opts=[];
-    const add=(id,title,sub,button)=>{if(!opts.some(o=>o.id===id))opts.push({id,title,sub,button})};
-    const notion=(id,reason)=>{const a=rub.items[id];if(a)add(id,'Revoir : '+a.titre,reason,`<button type="button" class="evp-go" data-c3-target="${e3(a.remediation)}">Réviser →</button>`);};
-    for(const [id,value] of Object.entries(self))if(value==='2')notion(id,'Notion ou capacité que tu as déclarée à revoir.');
-    if(m?.review)add('cards',`Revoir ${m.review===1?'ma carte':('mes '+m.review+' cartes')}`,'Reprends seulement les cartes que tu as marquées à revoir.',link('S’entraîner →',3,'review'));
-    for(const v of t?.priorities||[])if(v.missed>0)add('quiz-'+v.id,'Retravailler : '+v.label,`${v.missed} erreur${v.missed>1?'s':''} au dernier quiz sur cette notion.`,link('Revoir mes erreurs →',4,'review'));
-    if(tp&&tp.correct<tp.total&&!(t.priorities||[]).length)add('quiz-review','Reprendre le dernier quiz',`${tp.total-tp.correct} réponse(s) à reprendre.`,link('Revoir mes erreurs →',4,'review'));
-    for(const v of qa?q?.items||[]:[])if(v.value<v.max) add('exam'+v.id,'Reprendre la question '+(v.number||q.items.indexOf(v)+1),'Des points restent à consolider selon ta grille.',link('Ouvrir mon devoir →',8,'question:'+v.id));
-    if(r?.seen&&!r.completed)add('reason','Reprendre mon atelier AEI','L’atelier a été ouvert, mais la production n’a pas encore été comparée au corrigé.',link('Reprendre →',6));
-    for(const [id,value] of Object.entries(self))if(value==='1')notion(id,'Notion ou capacité que tu as déclarée à consolider.');
+    const indicators=window.EVIndicators;
+    const dossier=indicators.passport({data:c03,state:c3state,attempt:tp,items:q?.items||[],assessment:q,declared:self});
+    const byId=new Map(dossier.map(x=>[x.id,x]));
+    const strength={review:2,doing:1,yes:0,none:0};
+    const ratio=x=>x?.max?x.value/x.max:1;
+    const format=x=>score(x.value)+' / '+score(x.max);
+    const suggest=new Map();
+    const direct=(label,id)=>`<button type="button" class="evp-go" data-c3-target="${e3(id)}">${e3(label)}</button>`;
+    function offer(target,entry){
+      const bag=suggest.get(target)||{...entry,sources:new Set(),secondary:entry.secondary};
+      if(entry.rank>bag.rank||(entry.rank===bag.rank&&entry.ratio<bag.ratio))Object.assign(bag,{rank:entry.rank,ratio:entry.ratio,title:entry.title});
+      bag.sources.add(entry.source);if(!bag.secondary&&entry.secondary)bag.secondary=entry.secondary;
+      suggest.set(target,bag);
+    }
+    for(const v of dossier){
+      const dest=v.item.remediation;
+      if(!dest)continue;
+      if(strength[v.observed?.level])offer(dest,{title:v.item.titre,rank:strength[v.observed.level],ratio:ratio(v.observed),source:v.observed.source+' : '+format(v.observed),button:direct('Réviser la mini-leçon →',dest)});
+      if(strength[v.assessed?.level]){
+        const weakest=v.referenced.slice().sort((a,b)=>ratio(a)-ratio(b))[0];
+        offer(dest,{title:v.item.titre,rank:strength[v.assessed.level],ratio:ratio(v.assessed),source:'Devoir autoévalué : '+format(v.assessed),button:direct('Réviser la mini-leçon →',dest),
+         secondary:weakest?link('Relire la question '+weakest.number+' →',8,'question:'+weakest.id):''});
+      }
+      if(strength[v.declared])offer(dest,{title:v.item.titre,rank:strength[v.declared],ratio:1,source:'Déclaration : '+indicators.labels.declared[v.declared].toLowerCase().replace(' (déclaré)',''),button:direct('Réviser la mini-leçon →',dest)});
+    }
+    if(m?.review)offer('cards',{title:`Revoir ${m.review===1?'ma carte':('mes '+m.review+' cartes')}`,rank:1,ratio:1,source:'Cartes que tu as marquées à revoir',button:link('S’entraîner →',3,'review')});
+    if(r?.seen&&!r.completed)offer('aei',{title:'Reprendre mon atelier AEI',rank:0,ratio:1,source:'Atelier commencé, pas encore comparé au corrigé',button:link('Reprendre →',6)});
+    const opts=[...suggest.values()].sort((a,b)=>b.rank-a.rank||a.ratio-b.ratio||a.title.localeCompare(b.title,'fr'));
     const next=lessons.find(a=>!c3state[a.id]?.seen);
-    const recommendation=({title,sub,button})=>`<article><div><strong>${e3(title)}</strong><small>${e3(sub)}</small></div>${button}</article>`;
-    const review=opts.length?opts.slice(0,4).map(recommendation).join('')+(opts.length>4?`<details><summary>Autres pistes (${opts.length-4})</summary>${opts.slice(4).map(recommendation).join('')}</details>`:''):
-      `<article><div><strong>Pas encore de difficulté repérée</strong><small>Les priorités apparaîtront à partir de tes réponses et de tes déclarations.</small></div>${next?'<button type="button" class="evp-go" data-c3-target="'+e3(next.id)+'">Ouvrir une leçon →</button>':link('Ouvrir Tester →',4)}</article>`;
-    const evidence=item=>{
-      const ids=new Set(item.preuves_items?.filter(v=>v.mode==='auto').map(v=>v.id)||[]);
-      const lines=(t?.latest?.ids||[]).filter(id=>ids.has(id)&&typeof t.latest.answers[id]?.ok==='boolean');
-      if(!lines.length)return 'Aucun résultat objectif du dernier quiz pour ce critère.';
-      return `Dernier quiz : ${lines.filter(id=>t.latest.answers[id].ok).length} / ${lines.length} réponses exactes liées à ce critère. Ce résultat ne change pas ton statut déclaré.`;
+    const recommendation=({title,sources,rank,button,secondary})=>`<article data-priority="${rank}"><div><strong>${e3(title)}</strong><small>${e3([...sources].join(' · '))}</small></div><div class="evp-recommend-actions">${button}${secondary||''}</div></article>`;
+    const quizAction=tp&&tp.correct<tp.total?`<p class="evp-quiz-reprise">${link('Revoir mes erreurs du dernier quiz →',4,'review')}</p>`:'';
+    const review=(opts.length?opts.slice(0,4).map(recommendation).join('')+(opts.length>4?`<details><summary>Autres pistes (${opts.length-4})</summary>${opts.slice(4).map(recommendation).join('')}</details>`:''):
+      `<article><div><strong>${quizAction?'Reprendre mes réponses':'Pas encore de difficulté repérée'}</strong><small>Les priorités s’appuient sur les résultats disponibles et tes déclarations.</small></div>${next?direct('Ouvrir une leçon →',next.id):link('Ouvrir Tester →',4)}</article>`)+quizAction;
+    const evidence=id=>{
+      const row=byId.get(id);
+      if(!row)return '';
+      const qName=row.observed?.source==='Dernier quiz'?'Quiz':row.observed?.source==='Activités autocorrigées'?'Activités':row.observed?.source||'';
+      const scored=row.assessed?badge('Devoir : '+format(row.assessed),row.assessed.level):'';
+      const objective=row.observed?badge(qName+' : '+format(row.observed),row.observed.level):'';
+      const declared=row.declared!=='none'?badge(indicators.labels.declared[row.declared],row.declared):'';
+      return objective+scored+declared||badge('Non renseigné');
+    };
+    const sourceDetails=id=>{
+      const row=byId.get(id);
+      if(!row)return '';
+      const lines=row.bySource.map(v=>`<div><b>${e3(v.source)} (corrigé automatiquement)</b> : ${format(v)} · ${e3(indicators.labels.observed[v.level])}.</div>`);
+      if(row.assessed)lines.push(`<div><b>Devoir (points autoattribués)</b> : ${format(row.assessed)} · ${e3(indicators.labels.scored[row.assessed.level])}.</div>`);
+      return lines.length?`<div class="evp-evidence">${lines.join('')}</div>`:'<p>Pas encore de réponse ou de critère noté pour ce point.</p>';
     };
     const groups=['connaissance','capacite'].map(kind=>{
       const title=kind==='connaissance'?'Mes connaissances':'Mes capacités';
       return `<section class="evp-card evp-details"><h2>${paint(kind==='connaissance'?'book':'target')}${title}</h2>${Object.entries(rub.items).filter(([,a])=>a.categorie===kind).map(([id,a])=>`
-        <details><summary><span>${e3(a.titre)}</span><span data-evp-status="${e3(id)}">${badge(status(self[id]),['yes','doing','review'][self[id]])}</span></summary>
-        <p>${e3(a.eleve)}</p><p><strong>Critère :</strong> ${e3(a.critere)}</p><p>${e3(evidence(a))}</p>
+        <details><summary><span>${e3(a.titre)}</span><span class="evp-evidence-badges" data-evp-status="${e3(id)}">${evidence(id)}</span></summary>
+        <p>${e3(a.eleve)}</p><p><strong>Critère :</strong> ${e3(a.critere)}</p>${sourceDetails(id)}
         <label>Mon autoévaluation<select data-c42-self="${e3(id)}"><option value="">Non renseigné</option>${rub.choix_auto_evaluation.map((v,i)=>`<option value="${i}" ${self[id]===String(i)?'selected':''}>${e3(v)}</option>`).join('')}</select></label>
         <button class="evp-go" type="button" data-c3-target="${e3(a.remediation)}">Réviser cette notion →</button></details>`).join('')}</section>`
     }).join('');
@@ -155,8 +183,12 @@
         <span class="evp-cardname">${paint(navIcons[n-1])}<b>${moduleLabels[n-1]}</b></span><span>${e3(txt)}</span>${sub?`<small>${e3(sub)}</small>`:''}
         <progress value="${Math.min(v,max)}" max="${max}" aria-label="Avancement ${moduleLabels[n-1]}"></progress>${badge(stateLabel,v===max?'yes':v?'doing':'none')}</button>`).join('')}</div>
         <details class="evp-history"><summary>Historique des résultats</summary><ul>${attempts+newEval+old+oldEval||'<li>Aucun résultat enregistré sur cet appareil.</li>'}</ul></details></section>
+      <section class="evp-source-key" aria-label="Lecture des indices">
+      <strong>Lire mes indices</strong><span>Quiz et activités : résultats autocorrigés · Devoir : points autoattribués · Déclaré : ton choix.</span>
+      <span>${badge('80 % et +','yes')} ${badge('50 à moins de 80 %','doing')} ${badge('Moins de 50 %','review')} ${badge('Pas d’indice','none')}</span>
+      <small>Chaque résultat porte sur les questions ou critères renseignés. Les sources ne sont ni additionnées, ni converties en note de maîtrise.</small></section>
       <div class="evp-grid">${groups}</div>
-      <div class="evp-grid"><section class="evp-card evp-review"><h2>${paint('chart')}Mes priorités de révision</h2><p>Fondées sur tes réponses et tes déclarations.</p>${review}</section>
+      <div class="evp-grid"><section class="evp-card evp-review"><h2>${paint('chart')}Mes priorités de révision</h2><p>La priorité va aux résultats sous 50 %. Les indices d’une même mini-leçon sont regroupés.</p>${review}</section>
       <section class="evp-card evp-bilan"><h2>${paint('flag')}Mon bilan</h2><div class="evp-bilan-grid"><ul>
       <li>${done.filter(v=>v>=1).length} rubrique${done.filter(v=>v>=1).length===1?'':'s'} sur 6 au bout du parcours.</li>
       <li>${opts.length?`${opts.length} piste${opts.length>1?'s':''} de consolidation repérée${opts.length>1?'s':''}.`:'Aucune difficulté déduite sans résultat.'}</li>

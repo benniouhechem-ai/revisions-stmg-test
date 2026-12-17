@@ -66,9 +66,9 @@
       id:'monnaie', title:'La monnaie', number:'03', type:'triptych', icon:'coins', label:'Infographie',
       heading:'À quoi sert la monnaie ?', intro:'Trois fonctions à reconnaître dans les situations de tous les jours.',
       cards:[
-        {key:'tag',color:'cobalt',title:'Unité de compte',visual:'compare',cue:'35 € < 50 €',sub:'Mesurer et comparer',text:'On exprime les prix dans une même unité.',example:'Un casque à 35 € coûte moins cher qu’un casque à 50 €.'},
-        {key:'wallet',color:'teal',title:'Intermédiaire des échanges',image:'c03-art/lea-3.webp',cue:'Réparation ↔ paiement',sub:'Faciliter les achats',text:'On paie sans devoir proposer en retour un bien que le vendeur souhaite recevoir.',example:'Je règle une réparation en euros, sans avoir à offrir un autre service au réparateur.'},
-        {key:'coins',color:'prune',title:'Réserve de valeur',visual:'save',cue:'40 € aujourd’hui → plus tard',sub:'Acheter plus tard',text:'On peut conserver de la monnaie pour une dépense future.',example:'Mettre 40 € de côté permet de les utiliser plus tard. Si les prix montent, ces 40 € achèteront moins.'}
+        {key:'tag',color:'cobalt',title:'Unité de compte',visual:'compare',image:'c03-art/lea-casques-426.webp',alt:'Dans l’atelier, Léa compare le casque de vélo turquoise à 35 € et le casque bleu et orange à 50 €.',cue:'35 € < 50 €',sub:'Mesurer et comparer',text:'On exprime les prix dans une même unité.',example:'Un casque à 35 € coûte moins cher qu’un casque à 50 €.'},
+        {key:'wallet',color:'teal',title:'Intermédiaire des échanges',image:'c03-art/lea-3.webp',alt:'Léa remet sa carte bancaire au réparateur pour régler la réparation de son vélo.',cue:'Réparation ↔ paiement',sub:'Faciliter les achats',text:'On paie sans devoir proposer en retour un bien que le vendeur souhaite recevoir.',example:'Je règle une réparation en euros, sans avoir à offrir un autre service au réparateur.'},
+        {key:'coins',color:'prune',title:'Réserve de valeur',visual:'save',image:'c03-art/lea-epargne-426.webp',alt:'Chez elle, Léa glisse des billets dans une enveloppe : elle met 40 € de côté pour un achat futur.',cue:'40 € aujourd’hui → plus tard',sub:'Acheter plus tard',text:'On peut conserver de la monnaie pour une dépense future.',example:'Mettre 40 € de côté permet de les utiliser plus tard. Si les prix montent, ces 40 € achèteront moins.'}
       ],
       notes:[
         {title:'Troc : deux besoins doivent coïncider',text:'Si j’ai des pommes et que je veux du pain, il faut que le boulanger ait justement besoin de mes pommes.'},
@@ -145,24 +145,16 @@
     return `<div class="evs-legend"><span data-type="real"><i></i> Flux réel : travail, biens, services</span><span data-type="money"><i></i> Flux monétaire : déplacements d’argent</span></div>
       ${map}${layout?`<details class="evs-flow-detail"><summary>Lire le détail des 12 échanges</summary>${groups}</details><div class="evs-flow-compact"><ul class="evs-agent-key" aria-label="Les cinq agents économiques">${item.agents.map(a=>`<li><img src="${texts(a.image)}" alt=""><b>${texts(a.label)}</b></li>`).join('')}</ul>${groups}</div>`:groups}`;
   }
-  const moneyVisuals = {
-    compare:`<svg class="evs-card-image evs-money-visual" viewBox="0 0 300 125" aria-hidden="true" focusable="false">
-      <rect width="300" height="125" fill="#eaf3fb"/>
-      <g fill="#fff" stroke="#bfd3eb"><rect x="14" y="12" width="117" height="101" rx="14"/><rect x="169" y="12" width="117" height="101" rx="14"/></g>
-      <g fill="#255b94"><path d="M37 67a38 38 0 0 1 77 0H83l-12-9H54l-9 9Z"/><path d="M192 67a38 38 0 0 1 77 0h-31l-12-9h-17l-9 9Z"/></g>
-      <g stroke="#255b94" stroke-width="2.5" fill="none"><path d="M60 63l12 15 13-15v12"/><path d="M215 63l12 15 13-15v12"/></g>
-      <g fill="#133b64" font-size="17" font-weight="830" text-anchor="middle"><text x="73" y="101">35 €</text><text x="150" y="66">&lt;</text><text x="228" y="101">50 €</text></g>
-    </svg>`,
-    save:`<svg class="evs-card-image evs-money-visual" viewBox="0 0 300 125" aria-hidden="true" focusable="false">
-      <rect width="300" height="125" fill="#f7edf4"/>
-      <g fill="#fff" stroke="#dec4d4"><rect x="14" y="12" width="111" height="101" rx="14"/><rect x="175" y="12" width="111" height="101" rx="14"/></g>
-      <g fill="none" stroke="#793453" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M45 51h47v44H45zM48 51v-7h41v7M56 59h23"/><circle cx="69" cy="33" r="13"/><path d="M132 61h35m-8-7 8 7-8 7M197 63h67v31h-67zM230 63v31m-34-37h70v7h-70Zm34 0c-28-3-24-26-8-15 4 3 6 8 8 15Zm0 0c30-3 25-26 9-15-4 3-6 8-9 15Z"/></g>
-      <text x="69" y="38" text-anchor="middle" fill="#793453" font-weight="900" font-size="14">€</text>
-    </svg>`
-  };
+  function moneyScene(card){
+    if (!card.image) return '';
+    const picture = `<img class="evs-card-image" src="${texts(card.image)}" alt="${texts(card.alt || '')}">`;
+    if (card.visual === 'compare') return `<div class="evs-money-scene evs-money-compare">${picture}<span class="evs-price evs-price-low" aria-hidden="true">35 €</span><span class="evs-price evs-price-high" aria-hidden="true">50 €</span></div>`;
+    if (card.visual === 'save') return `<div class="evs-money-scene evs-money-save">${picture}<span class="evs-price evs-saved" aria-hidden="true">40 €</span></div>`;
+    return `<div class="evs-money-scene evs-money-pay">${picture}</div>`;
+  }
   function triptych(item){
     return `<div class="evs-triptych">${item.cards.map((card,i)=>`<article class="evs-function ${texts(card.color)}">
-      <p class="evs-function-num">FONCTION 0${i+1}</p>${title(card)}${card.visual&&moneyVisuals[card.visual]?moneyVisuals[card.visual]:card.image?`<img class="evs-card-image" src="${texts(card.image)}" alt="">`:''}${card.cue?`<p class="evs-function-cue">${texts(card.cue)}</p>`:''}<h4>${texts(card.sub)}</h4><p>${texts(card.text)}</p>
+      <p class="evs-function-num">FONCTION 0${i+1}</p>${title(card)}${moneyScene(card)}${card.cue?`<p class="evs-function-cue">${texts(card.cue)}</p>`:''}<h4>${texts(card.sub)}</h4><p>${texts(card.text)}</p>
       <p class="evs-example"><strong>Exemple</strong><br>${texts(card.example)}</p>
       </article>`).join('')}</div>
       <div class="evs-currency-notes">${item.notes.map(note=>`<article><h3>${texts(note.title)}</h3><p>${texts(note.text)}</p></article>`).join('')}</div>`;

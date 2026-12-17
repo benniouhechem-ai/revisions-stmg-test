@@ -53,3 +53,15 @@
 @media(max-width:440px){.evp-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.evp-review article{align-items:flex-start;flex-direction:column}.evp-bilan-grid{grid-template-columns:minmax(0,1fr) 86px}.evp-badge{font-size:.68rem}.evp-details summary{align-items:flex-start}}
 .c42-shell .evp-passicon svg{width:100%;height:auto;display:block}
 .c42-shell .evp-gauge svg{width:100%;height:auto;display:block}
+
+/* V4.2.6 : indices explicites, distincts selon les sources. */
+.evp-source-key{display:flex;flex-wrap:wrap;gap:5px 12px;align-items:center;padding:11px 15px;border:1px solid #c5d6ec;border-left:4px solid #2668a6;border-radius:10px;background:#edf5fd;font-size:.83em;color:#223f65}
+.evp-source-key strong{color:#0a2e59}.evp-source-key small{display:block;flex-basis:100%;font-size:.93em;color:#2e4d72}
+.evp-source-key .evp-badge{white-space:nowrap}
+.evp-details>:nth-of-type(even){background:#f5f9fe}.evp-details details{padding-inline:6px;border-radius:5px}
+.evp-evidence-badges{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:3px;max-width:51%}
+.evp-evidence-badges .evp-badge{padding:3px 6px;font-size:.69rem}
+.evp-evidence{display:grid;gap:4px;padding:7px 8px;margin:6px 0;background:#eaf1fa;border-left:3px solid #426e9f;border-radius:4px;color:#294968;font-size:.84em}
+.evp-review article[data-priority="1"]{background:#fff3dc;color:#633f00}.evp-review article[data-priority="0"]{background:#edf4fc;color:#20456f}
+.evp-recommend-actions{display:flex;flex-shrink:0;align-items:flex-end;flex-direction:column;gap:5px}.evp-review .evp-quiz-reprise{margin:8px 0 0}
+@media(max-width:515px){.evp-evidence-badges{max-width:53%}.evp-recommend-actions{align-items:flex-start}}
