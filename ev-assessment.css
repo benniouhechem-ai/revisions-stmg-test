@@ -76,3 +76,12 @@
 .evas-sheet-solution [data-type="real"]{color:#205d9e}
 .evas-sheet-solution [data-type="money"]{color:#116644}
 .evas-sheet .evas-sheet-q h5{margin:.55rem 0;color:var(--doc);font-size:.9em}
+
+/* V4.2.7: reading and navigating the enriched assessment only. */
+.evas-sheet-context{margin:1rem 0;padding:1rem;border-radius:.9rem;background:#edf5fb;color:#213b56;border:1px solid #d6e4ef}
+.evas-sheet-context h4{margin:0 0 .4rem;color:#142e57}
+.evas-sheet-context p{margin:.65rem 0;max-width:85ch;line-height:1.55}
+.evas-doc-nav{margin:1rem 0;display:flex;flex-wrap:wrap;gap:.45rem}
+.evas-sheet [data-dossier]>h4{scroll-margin-top:1.2rem}
+.evas-sheet-doc>p{max-width:85ch;line-height:1.55}
+.evas-sheet-doc>.evas-tablewrap+.evas-tablewrap{margin-top:1rem}

@@ -1,4 +1,4 @@
-/* V4.2.6 | Chapitre pilote, encapsulé dans le moteur existant. */
+/* V4.2.7 | Chapitre pilote, encapsulé dans le moteur existant. */
 (() => {
   'use strict';
   const baseOpen=openC03, baseBind=bindC03;
@@ -62,7 +62,7 @@
         ${buttons}${ctl('Passeport','passport','chart','c42-rail-btn',active==='passport'?'aria-current="page"':'')}</div>
         <div class="c42-campus">${paint('city')}<span>Lycée Montaigne<br><b>Mulhouse</b></span></div>
       </aside>
-      <main class="c42-stage" tabindex="-1"><details class="ev424-mobile"><summary>Choisir une rubrique</summary><div>${buttons}${ctl('Passeport','passport','chart','c42-rail-btn',active==='passport'?'aria-current="page"':'')}</div></details>${content}<footer class="c42-footer">ÉduVision · Économie <span>Chapitre pilote · V4.2.6</span> <span>Lycée Montaigne · Mulhouse</span></footer></main>
+      <main class="c42-stage" tabindex="-1"><details class="ev424-mobile"><summary>Choisir une rubrique</summary><div>${buttons}${ctl('Passeport','passport','chart','c42-rail-btn',active==='passport'?'aria-current="page"':'')}</div></details>${content}<footer class="c42-footer">ÉduVision · Économie <span>Chapitre pilote · V4.2.7</span> <span>Lycée Montaigne · Mulhouse</span></footer></main>
     </div>`;
   }
   function home(){
