@@ -83,3 +83,9 @@ body.e5-app #bottomNav,body.e5-app .bottom-nav{display:none!important}
 .e5-shell .e5-herobox h1{overflow-wrap:normal;hyphens:auto;font-size:clamp(1.95rem,3.8vw,3.15rem)}
 .e5-shell .e5-herobox{min-height:320px}
 .e5-shell .e5-herobox>div{padding:clamp(1.15rem,3.2vw,2.4rem)}
+/* Le dossier AEI du chapitre 1 utilise quatre colonnes : conserver la lecture à 320 px. */
+@media(max-width:440px){
+ .e5-shell .evr-table th,.e5-shell .evr-table td{overflow-wrap:anywhere;word-break:normal}
+ .e5-shell .evr-method ol{max-width:100%;flex-wrap:wrap}
+ .e5-shell .evr-voice .evr-vstate{min-width:0;overflow-wrap:anywhere}
+}
