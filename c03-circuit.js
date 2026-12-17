@@ -51,6 +51,7 @@
   const modes={explore:['Explorer','locate','Découvre le rôle des cinq agents économiques.'],observe:['Observer','play','Suis les flux, dans l’ordre où ils apparaissent.'],build:['Construire','link','Dessine les échanges sur la carte.'],impact:['Une décision, plusieurs conséquences','chart','Observe comment une décision se répercute sur d’autres agents.']};
   const typeNames={r:'Flux réel',m:'Flux monétaire'};
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const flowTiming=Object.freeze({departure:140,travel:1700,arrival:180,pause:280});
   let instance=0;
   function mount(root, options={}) {
     root._ec3CircuitDestroy?.();
@@ -139,13 +140,14 @@
         });
         svg.innerHTML='<defs>'+defs+'</defs>'+geometry.map(({f,d,marker},i)=>'<g class="ec3-route" data-flow-index="'+i+'" data-from="'+f.from+'" data-to="'+f.to+'" data-type="'+f.type+'"><path class="ec3-flow-shadow" d="'+d+'"/><path class="ec3-flow ec3-flow-'+f.type+'" d="'+d+'" marker-end="url(#'+id+'-arr-'+f.type+')"/><g transform="translate('+marker.x+' '+marker.y+')" class="ec3-index ec3-index-'+f.type+'"><circle r="10.5"/><text text-anchor="middle" dominant-baseline="central">'+(i+1)+'</text></g></g>').join('')+'<g class="ec3-traveler" data-flow-token hidden></g>';
       }
-      const cssState=(i,arriving)=>{
+      const cssState=(i,phaseKey)=>{
         const gf=g[i];
         if(!gf)return;
+        const arriving=phaseKey==='arrival';
         Object.values(pins).forEach(p=>p.classList.remove('ec3-sending','ec3-receiving'));
         pins[arriving?gf.to:gf.from]?.classList.add(arriving?'ec3-receiving':'ec3-sending');
         if(phase){
-          const verb=arriving?'À l’arrivée':'En circulation';
+          const verb=arriving?'À l’arrivée':phaseKey==='departure'?'Au départ':'En circulation';
           const message=arriving?(gf.why||'Le flux est arrivé chez le destinataire.'):(agents[gf.from].name+' → '+agents[gf.to].name);
           phase.hidden=false;phase.className='ec3-map-phase is-'+gf.type;
           phase.innerHTML='<strong>'+verb+' · '+esc(gf.label)+' — '+typeNames[gf.type]+'</strong><small>'+esc(message)+'</small>';
@@ -163,7 +165,9 @@
         if(!map.isConnected||reduce()){clearMotion();return;}
         if(startTime==null)startTime=now;
         const elapsed=now-startTime;
-        const span=1510, n=Math.floor(elapsed/span);
+        const arrivalAt=flowTiming.departure+flowTiming.travel;
+        const fadeEnd=arrivalAt+flowTiming.arrival;
+        const span=fadeEnd+flowTiming.pause, n=Math.floor(elapsed/span);
         const t=elapsed%span;
         if(n>=animated.length){clearMotion();return;}
         const i=animated[n], geom=geometry[i];
@@ -175,18 +179,20 @@
           const amount=fixedAmount(geom.f);
           token.dataset.kind=kind;token.dataset.flow=i;
           token.setAttribute('class','ec3-traveler is-'+geom.f.type);
-          token.innerHTML='<circle r="16.5"/><g transform="translate(-11,-11) scale(.92)">'+travelGlyph[kind]+'</g>'+(amount?'<rect x="-29" y="18" width="58" height="17" rx="7"/><text x="0" y="30" text-anchor="middle">'+esc(amount)+'</text>':'');
+          token.innerHTML='<circle r="19"/><g transform="translate(-12,-12)">'+travelGlyph[kind]+'</g>'+(amount?'<rect x="-29" y="21" width="58" height="17" rx="7"/><text x="0" y="33" text-anchor="middle">'+esc(amount)+'</text>':'');
         }
-        token.removeAttribute('hidden');token.style.visibility='visible';
-        const pct=Math.max(0,Math.min(1,(t-175)/990));
+        token.toggleAttribute('hidden',t>=fadeEnd);
+        token.style.visibility=t>=fadeEnd?'hidden':'visible';
+        const pct=Math.max(0,Math.min(1,(t-flowTiming.departure)/flowTiming.travel));
         let p=point(geom.a,geom.c,geom.b,pct);
         if(pct<.24)p=lerp(geom.ins,p,pct/.24);
         else if(pct>.76)p=lerp(p,geom.out,(pct-.76)/.24);
         token.setAttribute('transform','translate('+p.x+' '+p.y+')');
         token.dataset.progress=pct.toFixed(3);
-        token.style.opacity=t<1220?'1':String(Math.max(0,1-(t-1220)/235));
-        const nextStatus=i+':'+(pct>=1);
-        if(nextStatus!==statusCode){statusCode=nextStatus;cssState(i,pct>=1);}
+        token.style.opacity=String(Math.max(0,Math.min(1,1-(t-arrivalAt)/flowTiming.arrival)));
+        const phaseKey=pct>=1?'arrival':pct<=0?'departure':'travel';
+        const nextStatus=i+':'+phaseKey;
+        if(nextStatus!==statusCode){statusCode=nextStatus;cssState(i,phaseKey);}
         svg.querySelectorAll('.ec3-route').forEach((el,k)=>{el.style.opacity=animated.indexOf(k)<=n?'1':'0';});
         frame=requestAnimationFrame(tick);
       }

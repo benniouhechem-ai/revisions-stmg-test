@@ -35,8 +35,8 @@
     const dossier=()=>`<aside class="evr-doc" aria-label="Dossier documentaire">
       <section><h3>Contexte</h3>${lesson.context.map(s=>`<p>${esc(s)}</p>`).join('')}</section>
       <section class="evr-table"><h3>Document · ${esc(lesson.document.title)}</h3><div><table aria-label="${esc(lesson.document.title)}"><thead><tr>${lesson.document.headers.map(s=>`<th scope="col">${esc(s)}</th>`).join('')}</tr></thead><tbody>${lesson.document.rows.map(row=>`<tr><th scope="row">${esc(row[0])}</th>${row.slice(1).map(s=>`<td>${esc(s)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="evr-note">${esc(lesson.document.note)}</p></section>
-      <section class="evr-problem"><h3>Problématique</h3><p>${esc(lesson.problem)}</p></section>
     </aside>`;
+    const problem=()=>`<section class="evr-problem" aria-labelledby="evr-problem-label"><h3 id="evr-problem-label">Problématique</h3><p>${esc(lesson.problem)}</p></section>`;
     const preview=()=>`<section class="evr-method" aria-label="Méthode AEI"><h3>Méthode AEI</h3><ol>${range.map(i=>`<li>${badge(i)}<strong>${labels[i]}</strong></li>`).join('')}</ol></section>`;
     const form=()=>`<div class="evr-grid">${dossier()}<form class="evr-form">${preview()}
       ${range.map(i=>`<div class="evr-field evr-tone-${i}"><label for="evr-field-${i}">${badge(i)}<span><strong>${labels[i]}</strong><br><span id="evr-instr-${i}">${prompts[i]}</span></span></label><textarea rows="${[3,8,5][i]}" id="evr-field-${i}" aria-describedby="evr-instr-${i}" data-evr-text="${i}">${esc(rec.text[i])}</textarea></div>`).join('')}
@@ -49,7 +49,7 @@
     <article class="evr-criteria"><h3>Éléments attendus et autoévaluation</h3>${range.map(i=>`<label class="evr-criterion"><span><strong>${labels[i]}.</strong> ${esc(lesson.criteria[i])}</span><select data-evr-level="${i}"><option value="">Choisis un niveau</option>${['Satisfaisant','Partiellement réussi','À travailler'].map((s,j)=>`<option value="${j}" ${rec.levels[i]===String(j)?'selected':''}>${s}</option>`).join('')}</select></label>`).join('')}<p role="status" class="evr-level-status"></p></article>
     <div class="evr-actions"><button type="button" class="evr-primary" data-evr="edit">← Revenir à ma rédaction</button></div></section>`;
     function render(focus=false){
-      root.innerHTML=`<section class="evr">${nav()}${rec.screen==='draft'?form():correction()}</section>`;
+      root.innerHTML=`<section class="evr">${nav()}${rec.screen==='draft'?problem()+form():correction()}</section>`;
       const legacy=root.querySelector('.evr-top-actions');
       if(typeof legacyOpen==='function'||open){
         legacy.innerHTML='<button type="button" class="evr-soft" data-evr="other">Autres entraînements</button>';

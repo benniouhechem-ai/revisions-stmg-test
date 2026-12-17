@@ -284,3 +284,6 @@ button.ec3-pin{cursor:pointer}
 @media (max-width:730px) and (orientation:portrait){
  .ec3-circuit .ec3-orientation-note{display:block;color:var(--ec3-dim);font-size:.77rem;margin:.25rem .25rem .46rem}
 }
+/* Le départ et l’arrivée ont des repères distincts, même sans les couleurs. */
+.ec3-map .ec3-pin.ec3-receiving { outline:2px solid #fff; outline-offset:3px; }
+.ec3-map-phase[hidden] { display:none; }

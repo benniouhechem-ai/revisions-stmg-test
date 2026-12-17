@@ -105,7 +105,6 @@
  .evs-takeaway > span{width:30px;height:30px}.evs-wrap .evs-takeaway .evs-icon{width:16px;height:16px}
 }
 @media print {
- @page {size:A4 landscape;margin:8mm}
  body:has(.evs-wrap) {background:#fff!important;padding:0!important;margin:0!important}
  body:has(.evs-wrap) :is(.c42-header,.c42-rail,.c42-footer,.ev424-mobile,.c42-breadcrumb,#bottomNav,.bottomNav,.evs-print,.evs-tabs,.evs-wide-note){display:none!important}
  .c42-shell:has(.evs-wrap),.c42-stage:has(.evs-wrap),.c42-sub:has(.evs-wrap){display:block!important;position:static!important;padding:0!important;margin:0!important;min-height:0!important;width:100%!important}
@@ -120,3 +119,95 @@
  .evs-takeaway{margin:6px 0 0!important;padding:5px 8px}.evs-takeaway strong{font-size:11px}.evs-takeaway p{font-size:9px}
  .evs-takeaway > span{width:25px;height:25px}.evs-takeaway,.evs-flowgroup,.evs-branch,.evs-function{break-inside:avoid}
 }
+
+/* V4.2.5 — les trois fiches s’ouvrent comme des doubles pages de manuel. */
+.evs-wrap{--evs-rule:#d4dfeb;--evs-muted:#3e5471}
+.evs-header{background:linear-gradient(112deg,#0d2f55,#123e66 64%,#174e77);border-bottom:4px solid #d88f3f}
+.evs-print{color:#10335a}.evs-badge{border-color:#b3cae780}
+.evs-tabs{background:#e8eff7}.evs-tabs button[aria-selected="true"]{color:#123d68;border-color:#759cbe}
+.evs-panel{background:#fbfdff}
+.evs-panel-head{padding-bottom:11px;border-bottom:1px solid #dbe6f2}
+.evs-kicker{color:#8f4a16!important}
+.evs-card-image{display:block;width:100%;height:90px;object-fit:cover}
+.evs-branch:nth-of-type(1) .evs-card-image{object-position:center 42%}
+.evs-branch:nth-of-type(3) .evs-card-image{object-position:center 52%}
+.evs-branch .evs-relationship::before{content:"→ ";font-weight:900}
+.evs-wrap .evs-network{max-width:1120px;margin-top:12px;background:radial-gradient(ellipse at 50% 40%,#fff,#f8fbff 60%,#eef4fc)}
+.evs-route-label{font-size:13px;font-weight:840;paint-order:stroke;stroke:#f9fbfe;stroke-width:3px;stroke-linejoin:round}
+.evs-flow-detail{margin:10px 0 0}
+.evs-flow-detail summary{font-size:.84rem;font-weight:780;color:#174e77;cursor:pointer;width:max-content;max-width:100%;padding:5px 0}
+.evs-flow-compact{display:none}
+.evs-function .evs-card-image{height:125px;margin-top:6px;border-radius:8px}
+.evs-function p.evs-function-cue{font-size:clamp(12px,1.3vw,17px);font-weight:850;color:var(--node);background:var(--soft);border-radius:8px;line-height:1.2;padding:8px;text-align:center;margin:7px 0 0}
+.evs-takeaway{color:#15425d;border-color:#bed7e5;background:#eaf5fa}
+.evs-takeaway > span{background:#174d73}
+@container (max-width:720px){
+ .evs-wrap .evs-network,.evs-flow-detail{display:none}
+ .evs-flow-compact{display:block}
+}
+@media print{
+ .evs-wrap .evs-network{display:block!important;max-width:960px!important;width:100%;margin:4px auto;border:1px solid #dfe5f0}
+ .evs-flow-compact,.evs-flow-detail{display:none!important}
+ .evs-wrap .evs-card-image{height:62px}
+ .evs-mind-center{min-height:180px}
+ .evs-mind,.evs-triptych{break-inside:avoid}
+ .evs-panel-head{padding-bottom:5px}
+ .evs-branch ul{font-size:12px}
+ .evs-function p.evs-function-cue{font-size:13px;padding:4px}
+}
+.evs-mind-center{min-height:278px;padding:0;align-items:end;place-items:end center;border-width:3px}
+.evs-mind-center::after{background:linear-gradient(180deg,transparent 50%,#132747ee 86%,#102040 100%)}
+.evs-mind-center img{object-position:49% 35%}
+.evs-mind-center p{max-width:100%;padding:12px 8px}
+.evs-branch strong{color:var(--node)}
+.evs-branch .evs-relationship::before{content:none}
+@container(max-width:680px){
+ .evs-mind-center{min-height:150px}
+}
+@media print{
+ @page evsFiche {size:A4 portrait;margin:8mm}
+ @page evsCircuit {size:A4 landscape;margin:8mm}
+ .evs-wrap{page:evsFiche}
+ .evs-wrap[data-evs-topic="circuit"]{page:evsCircuit}
+ .evs-mind-center{min-height:182px}
+}
+@media print{
+ .evs-wrap{container-type:normal!important}
+ .evs-wrap .evs-network{width:100%!important;height:110mm!important;max-width:none!important}
+ .evs-wrap .evs-card-image{height:16mm!important;min-height:0!important;max-height:16mm!important;flex:none!important;aspect-ratio:auto!important}
+ .evs-wrap .evs-mind-wires{height:100%!important;width:100%!important}
+ .evs-wrap .evs-mind-center{height:65mm!important;min-height:0!important}
+ .evs-wrap .evs-mind-center img{height:65mm!important;max-height:65mm!important}
+}
+@media print{
+ .evs-wrap,.evs-panel{break-inside:avoid!important;overflow:hidden!important}
+ .evs-wrap .evs-network{height:125mm!important}
+ .evs-wrap .evs-mind{display:block;position:relative;height:155mm}
+ .evs-wrap .evs-branch{position:absolute;width:32%;min-width:0;height:74mm;max-height:74mm}
+ .evs-wrap .evs-branch:nth-of-type(1){left:0;top:0}
+ .evs-wrap .evs-branch:nth-of-type(2){right:0;top:0}
+ .evs-wrap .evs-branch:nth-of-type(3){left:0;bottom:0}
+ .evs-wrap .evs-branch:nth-of-type(4){right:0;bottom:0}
+ .evs-wrap .evs-mind-center{position:absolute;width:30%;top:29%;left:35%}
+ .evs-wrap .evs-triptych{display:flex;align-items:stretch}
+ .evs-wrap .evs-function{width:calc((100% - 28px)/3);min-width:0;flex:none}
+}
+.evs-route-label[data-evs-lane="D"]{font-size:11.5px}
+.evs-agent-key{display:flex;justify-content:center;flex-wrap:wrap;list-style:none;padding:0;gap:6px;margin:12px 0}
+.evs-agent-key li{flex:1 1 98px;max-width:175px;border:1px solid #d5e0ec;border-radius:8px;overflow:hidden;text-align:center;background:#fff}
+.evs-agent-key img{display:block;width:100%;height:44px;object-fit:cover}
+.evs-agent-key b{display:block;font-size:.73rem;line-height:1.04;padding:4px}
+@container(max-width:720px){.evs-network-box{display:none}}
+@media print{
+ .evs-network-box{display:block!important;position:relative;height:130mm!important;break-inside:avoid}
+ .evs-wrap .evs-network{position:absolute;inset:0;height:100%!important;width:100%!important;margin:0!important}
+ .evs-wrap .evs-triptych{height:124mm;display:block;position:relative}
+ .evs-wrap .evs-function{position:absolute;top:0;width:32%;height:auto;min-height:0;display:block}
+ .evs-wrap .evs-function:nth-of-type(1){left:0}
+ .evs-wrap .evs-function:nth-of-type(2){left:34%}
+ .evs-wrap .evs-function:nth-of-type(3){right:0}
+ .evs-wrap .evs-function .evs-card-image{height:32mm!important;max-height:32mm!important}
+}
+
+.evs-function .evs-money-visual{background:var(--soft)}
+.evs-wrap .evs-function svg.evs-money-visual{display:block;width:100%;height:125px}

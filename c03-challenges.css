@@ -2,8 +2,8 @@
 .c3q .c3q-reward{background:linear-gradient(148deg,#fcfdff,#edf5fd);padding:clamp(.65rem,2vw,1.3rem)}
 .c3q-reward-head{display:flex;align-items:center;gap:clamp(.4rem,3vw,1.4rem)}
 .c3q .c3q-reward-head .c3q-reward-art{width:clamp(72px,15vw,126px);height:auto;flex:none}
-.c3q-reward.rank-4 .c3q-reward-art{animation:evGold424 .65s cubic-bezier(.15,.55,.3,1) both}
-@keyframes evGold424{from{transform:translateY(12px) scale(.8);opacity:.2}to{transform:none;opacity:1}}
+.c3q-celebrate .c3q-reward-art{animation:evGold425 .65s cubic-bezier(.15,.55,.3,1) both}
+@keyframes evGold425{from{transform:translateY(12px) scale(.8);opacity:.2}to{transform:none;opacity:1}}
 .c3q-result-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;list-style:none;padding:0}
 .c3q-result-steps li{background:#f8eddb;color:#633900;border-radius:9px;padding:.55rem;border:1px solid #e6cc9a;min-width:0}
 .c3q-result-steps li.ok{background:#e5f4ec;color:#15563c;border-color:#b4d2c2}
@@ -12,4 +12,11 @@
 .c3q-reward-actions{display:flex;flex-wrap:wrap;gap:.45rem}
 .c3q-reward-actions button{min-height:44px}
 @media(max-width:600px){.c3q-result-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){.c3q-reward.rank-4 .c3q-reward-art{animation:none}}
+@media(prefers-reduced-motion:reduce){.c3q-celebrate .c3q-reward-art{animation:none}}
+
+.c3q-award{position:relative;display:grid;place-items:center;flex:none;isolation:isolate}
+.c3q-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.c3q-confetti i{position:absolute;left:calc(50% - 3px);top:calc(50% - 2px);width:6px;height:4px;background:var(--color);border-radius:1px;opacity:0;animation:evConfetti425 900ms cubic-bezier(.15,.55,.3,1) var(--delay) both}
+.c3q-confetti i:nth-child(3n){width:4px;height:4px;border-radius:50%}
+@keyframes evConfetti425{0%{opacity:0;transform:translate(0,0) rotate(0)}18%{opacity:1}72%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--dr))}}
+@media(prefers-reduced-motion:reduce){.c3q-confetti{display:none}.c3q-confetti i{animation:none}}

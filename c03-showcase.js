@@ -1,4 +1,4 @@
-/* V4.2.4 | Chapitre pilote, encapsulé dans le moteur existant. */
+/* V4.2.5 | Chapitre pilote, encapsulé dans le moteur existant. */
 (() => {
   'use strict';
   const baseOpen=openC03, baseBind=bindC03;
@@ -59,10 +59,10 @@
       <aside class="c42-rail" aria-label="Modules du chapitre">
         <div class="c42-rail-poster"><img src="c03-art/hero.webp" alt=""><span>ÉCONOMIE<br><b>Première STMG</b></span></div>
         <div class="c42-rail-items">${ctl('Accueil du chapitre','home','home','c42-rail-btn',active==='home'?'aria-current="page"':'')}
-        ${buttons}</div>
+        ${buttons}${ctl('Passeport','passport','chart','c42-rail-btn',active==='passport'?'aria-current="page"':'')}</div>
         <div class="c42-campus">${paint('city')}<span>Lycée Montaigne<br><b>Mulhouse</b></span></div>
       </aside>
-      <main class="c42-stage" tabindex="-1"><details class="ev424-mobile"><summary>Choisir une rubrique</summary><div>${buttons}</div></details>${content}<footer class="c42-footer">ÉduVision · Économie <span>Chapitre pilote · V4.2.4</span> <span>Lycée Montaigne · Mulhouse</span></footer></main>
+      <main class="c42-stage" tabindex="-1"><details class="ev424-mobile"><summary>Choisir une rubrique</summary><div>${buttons}${ctl('Passeport','passport','chart','c42-rail-btn',active==='passport'?'aria-current="page"':'')}</div></details>${content}<footer class="c42-footer">ÉduVision · Économie <span>Chapitre pilote · V4.2.5</span> <span>Lycée Montaigne · Mulhouse</span></footer></main>
     </div>`;
   }
   function home(){
@@ -94,36 +94,79 @@
   }
   function passport(){
     const rub=C3P[2], self=saved().self||{};
-    const ready=Object.entries(rub.items);
     const p=window.EVPractice?.summary?.(c3state,c03), q=window.EVAssessment?.summary?.(c3state,c03);
-    const reason=c3state.ev424?.reason;
-    const r=window.EVReason?.summary?.(c3state,c03);
-    const synth=c3state.ev424?.synthesis;
-    const record = (n,text)=>`<button type="button" data-c42="module" data-mod="${n}"><strong>${moduleLabels[n-1]}</strong><small>${text}</small></button>`;
-    const objective=(item)=>{
-      const ids=item.preuves_items.filter(p=>p.mode==='auto');
-      const attempts=ids.filter(p=>{
-        const block=C3.find(a=>a.type==='bilan'&&a.questions?.some(q=>q.id===p.id));
-        return typeof c3state[p.id]?.ok==='boolean'&&(!block||c3state[block.id]?.submitted);
-      });
-      return attempts.length?`Réponses objectives : ${attempts.filter(p=>c3state[p.id].ok).length} correctes sur ${attempts.length} traitées.`:'Aucun résultat objectif affichable pour le moment.';
+    const r=window.EVReason?.summary?.(c3state,c03), t=p?.tester?.mixed, m=p?.memoriser;
+    const viewed=window.EVSynthesis?.summary?.(c3state)?.consultedCount ?? window.EVSynthesis?.progress?.(c3state) ?? 0;
+    const score=v=>String(v).replace('.',',');
+    const qa=q?.complete&&Number.isFinite(q.total), tp=t?.latest;
+    const correction=Boolean(q?.doneAt||q?.submittedAt||['correction','auto','bilan'].includes(q?.phase));
+    const status=key=>['Maîtrise déclarée','En cours d’acquisition','À revoir'][key] || 'Non renseigné';
+    const badge=(txt,kind='none')=>`<span class="evp-badge" data-level="${kind}">${e3(txt)}</span>`;
+    const cards=[
+      [1,count(),7,`${count()} / 7 mini-leçons consultées`,'',count()===7?'Parcours consulté':count()?'En cours':'À découvrir'],
+      [2,viewed,3,`${viewed} / 3 synthèses consultées`,'',viewed===3?'Synthèses consultées':viewed?'En cours':'À découvrir'],
+      [3,m?.seen||0,m?.total||15,`${m?.seen||0} / ${m?.total||15} cartes consultées`,`${m?.mastered||0} déclarées maîtrisées · ${m?.review||0} à revoir`,'Auto-suivi'],
+      [4,t?.answered||0,10,tp?score(tp.correct)+' / 10 au dernier quiz':'Pas encore de score /10',t?.answered?`${t.answered} / 10 réponses dans la tentative affichée`:'Quiz court • corrigé automatiquement',tp?'Quiz terminé':t?.answered?'En cours':'À démarrer'],
+      [6,r?.completed?1:0,1,r?.completed?'Production comparée au corrigé':r?.seen?'Atelier commencé':'Atelier à démarrer',r?.selfAssessed?'Autoévaluation renseignée':'Sans note automatique',r?.completed?'Production terminée':r?.seen?'En cours':'À faire'],
+      [8,qa?1:0,1,qa?score(q.total)+' / 20 autoévalués':correction?'Correction ou grille en cours':'Devoir à réaliser',qa?'Déclaration de l’élève':q?.filled?`${q.filled} / ${q.count} éléments renseignés`:'Devoir de fin de chapitre',qa?'Autoévaluation terminée':correction?'En cours':'À réaliser']
+    ];
+    // Each of the six modules contributes equally to progress. A score is never a completion weight.
+    const done=[count()/7,viewed/3,(m?.seen||0)/(m?.total||15),tp?1:(t?.answered||0)/10,r?.completed?1:0,qa?1:0];
+    const overall=Math.round(100*done.reduce((a,b)=>a+b,0)/6);
+    const link=(text,n,target)=>ctl(e3(text),'module',null,'evp-go',`data-mod="${n}"${target?' data-target="'+e3(target)+'"':''}`);
+    const opts=[];
+    const add=(id,title,sub,button)=>{if(!opts.some(o=>o.id===id))opts.push({id,title,sub,button})};
+    const notion=(id,reason)=>{const a=rub.items[id];if(a)add(id,'Revoir : '+a.titre,reason,`<button type="button" class="evp-go" data-c3-target="${e3(a.remediation)}">Réviser →</button>`);};
+    for(const [id,value] of Object.entries(self))if(value==='2')notion(id,'Notion ou capacité que tu as déclarée à revoir.');
+    if(m?.review)add('cards',`Revoir ${m.review===1?'ma carte':('mes '+m.review+' cartes')}`,'Reprends seulement les cartes que tu as marquées à revoir.',link('S’entraîner →',3,'review'));
+    for(const v of t?.priorities||[])if(v.missed>0)add('quiz-'+v.id,'Retravailler : '+v.label,`${v.missed} erreur${v.missed>1?'s':''} au dernier quiz sur cette notion.`,link('Revoir mes erreurs →',4,'review'));
+    if(tp&&tp.correct<tp.total&&!(t.priorities||[]).length)add('quiz-review','Reprendre le dernier quiz',`${tp.total-tp.correct} réponse(s) à reprendre.`,link('Revoir mes erreurs →',4,'review'));
+    for(const v of qa?q?.items||[]:[])if(v.value<v.max) add('exam'+v.id,'Reprendre la question '+(v.number||q.items.indexOf(v)+1),'Des points restent à consolider selon ta grille.',link('Ouvrir mon devoir →',8,'question:'+v.id));
+    if(r?.seen&&!r.completed)add('reason','Reprendre mon atelier AEI','L’atelier a été ouvert, mais la production n’a pas encore été comparée au corrigé.',link('Reprendre →',6));
+    for(const [id,value] of Object.entries(self))if(value==='1')notion(id,'Notion ou capacité que tu as déclarée à consolider.');
+    const next=lessons.find(a=>!c3state[a.id]?.seen);
+    const recommendation=({title,sub,button})=>`<article><div><strong>${e3(title)}</strong><small>${e3(sub)}</small></div>${button}</article>`;
+    const review=opts.length?opts.slice(0,4).map(recommendation).join('')+(opts.length>4?`<details><summary>Autres pistes (${opts.length-4})</summary>${opts.slice(4).map(recommendation).join('')}</details>`:''):
+      `<article><div><strong>Pas encore de difficulté repérée</strong><small>Les priorités apparaîtront à partir de tes réponses et de tes déclarations.</small></div>${next?'<button type="button" class="evp-go" data-c3-target="'+e3(next.id)+'">Ouvrir une leçon →</button>':link('Ouvrir Tester →',4)}</article>`;
+    const evidence=item=>{
+      const ids=new Set(item.preuves_items?.filter(v=>v.mode==='auto').map(v=>v.id)||[]);
+      const lines=(t?.latest?.ids||[]).filter(id=>ids.has(id)&&typeof t.latest.answers[id]?.ok==='boolean');
+      if(!lines.length)return 'Aucun résultat objectif du dernier quiz pour ce critère.';
+      return `Dernier quiz : ${lines.filter(id=>t.latest.answers[id].ok).length} / ${lines.length} réponses exactes liées à ce critère. Ce résultat ne change pas ton statut déclaré.`;
     };
-    return `<section class="c42-pass"><header class="c42-path-header"><div><p class="c42-tag">CHAPITRE 03 · SUIVI SUR CET APPAREIL</p><h1>Mon passeport économique</h1><p>Une leçon consultée, un résultat à un exercice et une capacité vérifiée sont trois informations différentes.</p></div>${ctl('Passeport général','site-all-progress','chart','c42-secondary')}</header>
-      <section class="ev424-progress"><h2>Mon suivi par rubrique</h2><div>
-      ${record(1,count()+' sur 7 mini-leçons consultées')}
-      ${record(2,window.EVSynthesis?.progress?.(c3state) ? 'Synthèses consultées : '+window.EVSynthesis.progress(c3state)+'/3' : 'Synthèses à ouvrir')}
-      ${record(3,p ? p.memoriser.seen+'/'+p.memoriser.total+' cartes vues · '+p.memoriser.mastered+' déclarées maîtrisées' : 'Autoévaluation de mémorisation')}
-      ${record(4,p ? (p.tester.qcm.correct+p.tester.vrai_faux.correct)+' réponses exactes sur '+(p.tester.qcm.answered+p.tester.vrai_faux.answered)+' traitées au premier essai' : 'Résultats corrigés automatiquement')}
-      ${record(6,r?.selfAssessed || r?.completed || reason?.submitted ? 'Production comparée au modèle (sans note automatique)' : r?.seen ? 'Atelier visité ou brouillon commencé' : 'Rédaction, puis autoévaluation')}
-      ${record(8,q?.complete ? 'Indicatif : '+String(q.total).replace('.',',')+'/20 · '+q.objective+'/'+q.objectiveMax+' auto + '+q.self+'/'+q.selfMax+' autoattribués' : q?.submittedAt ? 'Copie remise · critères à autoévaluer' : q?.phase==='draft' ? 'Contrôle en cours' : 'Contrôle à démarrer')}
-      </div></section>
-      <div class="c42-home-strip"><div><h2>${e3(C3P[0].titre)}</h2><p>Prérequis à vérifier, non présumés acquis.</p>${Object.values(C3P[0].items).map(x=>c3p(x.eleve)).join('')}<button class="c42-secondary" type="button" data-c3-target="${C3P[0].diagnostic}">Faire le diagnostic</button></div><div><h2>${e3(C3P[1].titre)}</h2>${c3list(C3P[1].items.map(id=>rub.items[id].titre))}</div></div>
-      <section class="c42-pass-sneak"><h2>${e3(rub.titre)}</h2><p>Mes choix ci-dessous sont une autoévaluation. Les productions écrites peuvent être relues par un enseignant ; aucune validation humaine n’est enregistrée ici.</p>
-      ${['connaissance','capacite'].map(kind=>{
-        const rows=ready.filter(([,a])=>a.categorie.replace('é','e')===kind);
-        return `<h3>${kind==='connaissance'?'Connaissances':'Capacités'}</h3>${rows.map(([id,item])=>`<details class="c42-pass-item"><summary>${e3(item.titre)}</summary><p>${e3(item.eleve)}</p><p><strong>Critère :</strong> ${e3(item.critere)}</p><p>${e3(objective(item))}</p><label>Mon autoévaluation<select data-c42-self="${id}"><option value="">Pas encore déclarée</option>${rub.choix_auto_evaluation.map((v,i)=>`<option value="${i}" ${self[id]===String(i)?'selected':''}>${e3(v)}</option>`).join('')}</select></label><button class="c42-secondary" type="button" data-c3-target="${e3(item.remediation)}">Revoir la notion</button></details>`).join('')}`;
-      }).join('')}</section>
-      <section class="c42-pass-sneak"><h2>${e3(C3P[3].titre)}</h2>${c3p(C3P[3].items[0].eleve)}${c3p(C3P[3].items[0].vers_palier_suivant)}</section>
+    const groups=['connaissance','capacite'].map(kind=>{
+      const title=kind==='connaissance'?'Mes connaissances':'Mes capacités';
+      return `<section class="evp-card evp-details"><h2>${paint(kind==='connaissance'?'book':'target')}${title}</h2>${Object.entries(rub.items).filter(([,a])=>a.categorie===kind).map(([id,a])=>`
+        <details><summary><span>${e3(a.titre)}</span><span data-evp-status="${e3(id)}">${badge(status(self[id]),['yes','doing','review'][self[id]])}</span></summary>
+        <p>${e3(a.eleve)}</p><p><strong>Critère :</strong> ${e3(a.critere)}</p><p>${e3(evidence(a))}</p>
+        <label>Mon autoévaluation<select data-c42-self="${e3(id)}"><option value="">Non renseigné</option>${rub.choix_auto_evaluation.map((v,i)=>`<option value="${i}" ${self[id]===String(i)?'selected':''}>${e3(v)}</option>`).join('')}</select></label>
+        <button class="evp-go" type="button" data-c3-target="${e3(a.remediation)}">Réviser cette notion →</button></details>`).join('')}</section>`
+    }).join('');
+    const old=(['qcm','vrai_faux']).map((k,i)=>{const x=p?.tester?.[k];return x?.answered?`<li>${i===0?'Ancien QCM':'Ancien vrai/faux'} (V4.2.4) : ${x.complete?x.correct+' / '+x.total:x.correct+' juste'+(x.correct>1?'s':'')+' sur '+x.answered+' réponses traitées (série de '+x.total+')'}</li>`:''}).join('');
+    const oldEval=(q?.legacy||[]).map(x=>`<li>Ancien devoir hybride (${e3(x.version||'V4.2.4')}) : ${Number.isFinite(x.total)?score(x.total)+' / '+(x.max||20):'grille ancienne incomplète'}. Non repris comme note autoévaluée.</li>`).join('');
+    const newEval=(q?.history||[]).map((x,i)=>`<li>Devoir autoévalué archivé ${i+1} : ${score(x.total)} / ${x.max||20}</li>`).join('');
+    const attempts=(t?.history||[]).map((x,i)=>`<li>Essai ${i+1} : ${score(x.correct)} / ${x.total||10}</li>`).join('');
+    const nextSteps=overall===100?'Ton parcours est terminé. Appuie-toi sur les priorités pour consolider tes acquis.':next?'Continue par « '+next.titre+' » ou choisis l’une de tes priorités.':'Choisis une rubrique encore en cours ou une priorité de révision.';
+    return `<section class="evp" aria-label="Passeport du chapitre"><header class="evp-hero">
+      <div class="evp-passicon" aria-hidden="true"><svg viewBox="0 0 70 84" fill="none" stroke="currentColor" stroke-width="2.7"><rect x="3" y="3" width="64" height="78" rx="5"/><circle cx="35" cy="33" r="15"/><ellipse cx="35" cy="33" rx="7" ry="15"/><path d="M20 33h30M20 60h30"/></svg></div>
+      <div><p>CHAPITRE 03 · SUIVI SUR CET APPAREIL</p><h1>Mon passeport économique</h1><h2>Les échanges économiques · Première STMG</h2><p>Apprends, entraîne-toi, évalue-toi et mesure tes progrès.</p></div>
+      <div class="evp-grade"><b>★ Ma note autoévaluée</b><strong>${qa?score(q.total):'—'} /20</strong><span>Non vérifiée par un enseignant</span></div></header>
+      <section class="evp-card"><h2>Mon parcours dans le chapitre</h2><div class="evp-cards">${cards.map(([n,v,max,txt,sub,stateLabel],i)=>`<button type="button" class="evp-module" data-c42="module" data-mod="${n}" data-tone="${i}">
+        <span class="evp-cardname">${paint(navIcons[n-1])}<b>${moduleLabels[n-1]}</b></span><span>${e3(txt)}</span>${sub?`<small>${e3(sub)}</small>`:''}
+        <progress value="${Math.min(v,max)}" max="${max}" aria-label="Avancement ${moduleLabels[n-1]}"></progress>${badge(stateLabel,v===max?'yes':v?'doing':'none')}</button>`).join('')}</div>
+        <details class="evp-history"><summary>Historique des résultats</summary><ul>${attempts+newEval+old+oldEval||'<li>Aucun résultat enregistré sur cet appareil.</li>'}</ul></details></section>
+      <div class="evp-grid">${groups}</div>
+      <div class="evp-grid"><section class="evp-card evp-review"><h2>${paint('chart')}Mes priorités de révision</h2><p>Fondées sur tes réponses et tes déclarations.</p>${review}</section>
+      <section class="evp-card evp-bilan"><h2>${paint('flag')}Mon bilan</h2><div class="evp-bilan-grid"><ul>
+      <li>${done.filter(v=>v>=1).length} rubrique${done.filter(v=>v>=1).length===1?'':'s'} sur 6 au bout du parcours.</li>
+      <li>${opts.length?`${opts.length} piste${opts.length>1?'s':''} de consolidation repérée${opts.length>1?'s':''}.`:'Aucune difficulté déduite sans résultat.'}</li>
+      <li>${e3(nextSteps)}</li></ul>
+      <div class="evp-gauge"><svg viewBox="0 0 136 78" role="img" aria-label="${overall} % d’avancement"><path d="M12 69a56 56 0 0 1 112 0" pathLength="100" stroke="#cad6e5"/><path d="M12 69a56 56 0 0 1 112 0" pathLength="100" stroke="#18834f" stroke-dasharray="${overall} 100" ${overall?'':'visibility="hidden"'}/><text x="68" y="65" text-anchor="middle">${overall} %</text></svg><strong>Avancement du parcours</strong></div>
+      </div><details><summary>Comment est calculée ma progression ?</summary><p>Moyenne de six avancements de même poids : mini-leçons, synthèses et cartes consultées ; quiz terminé ou tentatives en cours ; production AEI comparée au modèle ; grille du devoir entièrement validée. Les notes ne comptent pas dans cette jauge. Elle ne mesure pas la maîtrise.</p></details></section></div>
+      <details class="evp-card evp-extra"><summary>Diagnostic initial, objectifs et suite du chapitre</summary>
+      <h3>${e3(C3P[0].titre)}</h3>${Object.values(C3P[0].items).map(x=>c3p(x.eleve)).join('')}<button class="evp-go" type="button" data-c3-target="${C3P[0].diagnostic}">Faire le diagnostic →</button>
+      <h3>${e3(C3P[1].titre)}</h3>${c3list(C3P[1].items.map(id=>rub.items[id].titre))}
+      <h3>${e3(C3P[3].titre)}</h3>${c3p(C3P[3].items[0].eleve)}${c3p(C3P[3].items[0].vers_palier_suivant)}${ctl('Passeport général','site-all-progress','chart','evp-go')}</details>
     </section>`;
   }
   function legacy(){
@@ -164,12 +207,17 @@
       if(v==='site-progress') openView('passport');
       else if(v.startsWith('site-')) goV4({ 'site-home':'home','site-program':'chapters','site-progress':'progress','site-all-progress':'progress' }[v]);
       else if(v==='legacy-reason')appOpen(v);
-      else if(v==='module')openC03(Number(btn.dataset.mod));
+      else if(v==='module')openC03(Number(btn.dataset.mod),btn.dataset.target||null);
       else if(v==='resume')openView('lesson',saved().last,saved().tab||0);
       else openView(v,btn.dataset.index,0,btn.dataset.mode);
     });
     document.querySelectorAll('[data-c42-self]').forEach(sel=>sel.onchange=()=>{
       const bag=c3rec(key);(bag.self||(bag.self={}))[sel.dataset.c42Self]=sel.value;c3save();
+      const wrap=sel.closest('.evp');if(!wrap)return;
+      const id=sel.dataset.c42Self, st=sel.value, open=Array.from(wrap.querySelectorAll('details[open]')).map(x=>Array.from(wrap.querySelectorAll('details')).indexOf(x));
+      const host=wrap.parentElement, y=window.scrollY;wrap.outerHTML=passport();
+      host.querySelectorAll('.evp details').forEach((el,k)=>el.open=open.includes(k));
+      bindC03();host.querySelector(`[data-c42-self="${id}"]`)?.focus({preventScroll:true});window.scrollTo(0,y);
     });
     const mount=document.getElementById('ev424-module'), config=modules[c3mod];
     if(mount&&config){

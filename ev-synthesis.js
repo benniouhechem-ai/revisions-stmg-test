@@ -18,13 +18,13 @@
   const sharedC3 = [
     {
       id:'echanges', title:'Les échanges économiques', number:'01', type:'mind', icon:'choice', label:'Carte mentale',
-      heading:'Pourquoi échange-t-on ?', intro:'Des ressources limitées à la rencontre entre offre et demande.',
+      heading:'Pourquoi échange-t-on ?', intro:'Des ressources rares à la rencontre entre l’offre et la demande.',
       center:{heading:'Choisir, se spécialiser, échanger', image:'c03-art/hero.webp'},
       cards:[
-        {key:'choice',color:'prune',link:'Les ressources limitées obligent à choisir',title:'Ressources et choix',points:['Temps, travail et équipements sont limités.','Choisir une possibilité, c’est renoncer à la meilleure autre possibilité.']},
-        {key:'balance',color:'cobalt',link:'On mesure ce à quoi on renonce',title:'Coût d’opportunité',points:['C’est la valeur de la meilleure possibilité abandonnée.','À durée identique : quantité abandonnée ÷ quantité obtenue.']},
-        {key:'gears',color:'teal',link:'On se concentre sur une activité',title:'Spécialisation',points:['Une personne ou une organisation se concentre sur ce qu’elle produit.','Elle échange pour obtenir les biens et services qu’elle ne produit pas.']},
-        {key:'market',color:'gold',link:'Les agents se rencontrent sur le marché',title:'Marché, offre et demande',points:['Le marché organise la rencontre entre offreurs et demandeurs.','Les vendeurs proposent des biens ou des services, les acheteurs souhaitent les acquérir.']}
+        {key:'choice',color:'prune',link:'Rareté des ressources → choix',title:'Rareté des ressources et choix',image:'c03-art/lea-2.webp',points:['Temps, travail et équipements sont limités.','Choisir une possibilité, c’est renoncer à la meilleure autre possibilité.']},
+        {key:'balance',color:'cobalt',link:'Choix → coût d’opportunité',title:'Coût d’opportunité',image:'c03-art/agent-2.webp',points:['C’est la valeur de la meilleure possibilité abandonnée.','À durée identique : quantité abandonnée ÷ quantité obtenue.']},
+        {key:'gears',color:'teal',link:'Spécialisation → échanges',title:'Spécialisation',image:'c03-art/lesson-2.webp',points:['Une personne ou une organisation se concentre sur ce qu’elle produit.','Elle échange pour obtenir les biens et services qu’elle ne produit pas.']},
+        {key:'market',color:'gold',link:'Échanges → rencontre entre offre et demande',title:'Marché, offre et demande',image:'c03-art/lesson-3.webp',points:['Le marché organise la rencontre entre offreurs et demandeurs.','Les vendeurs proposent des biens ou des services, les acheteurs souhaitent les acquérir.']}
       ],
       takeaway:{title:'Un calcul pour vérifier', text:'Dans le même temps, un atelier peut faire 6 réparations ou fabriquer 3 sacs. Fabriquer un sac coûte 6 ÷ 3 = 2 réparations abandonnées par sac.'}
     },
@@ -66,9 +66,9 @@
       id:'monnaie', title:'La monnaie', number:'03', type:'triptych', icon:'coins', label:'Infographie',
       heading:'À quoi sert la monnaie ?', intro:'Trois fonctions à reconnaître dans les situations de tous les jours.',
       cards:[
-        {key:'tag',color:'cobalt',title:'Unité de compte',sub:'Mesurer et comparer',text:'On exprime les prix dans une même unité.',example:'Un casque à 35 € coûte moins cher qu’un casque à 50 €.'},
-        {key:'wallet',color:'teal',title:'Intermédiaire des échanges',sub:'Faciliter les achats',text:'On paie sans devoir proposer en retour un bien que le vendeur souhaite recevoir.',example:'Je règle une réparation en euros, sans avoir à offrir un autre service au réparateur.'},
-        {key:'coins',color:'prune',title:'Réserve de valeur',sub:'Acheter plus tard',text:'On peut conserver de la monnaie pour une dépense future.',example:'Mettre 40 € de côté permet de les utiliser plus tard. Si les prix montent, ces 40 € achèteront moins.'}
+        {key:'tag',color:'cobalt',title:'Unité de compte',visual:'compare',cue:'35 € < 50 €',sub:'Mesurer et comparer',text:'On exprime les prix dans une même unité.',example:'Un casque à 35 € coûte moins cher qu’un casque à 50 €.'},
+        {key:'wallet',color:'teal',title:'Intermédiaire des échanges',image:'c03-art/lea-3.webp',cue:'Réparation ↔ paiement',sub:'Faciliter les achats',text:'On paie sans devoir proposer en retour un bien que le vendeur souhaite recevoir.',example:'Je règle une réparation en euros, sans avoir à offrir un autre service au réparateur.'},
+        {key:'coins',color:'prune',title:'Réserve de valeur',visual:'save',cue:'40 € aujourd’hui → plus tard',sub:'Acheter plus tard',text:'On peut conserver de la monnaie pour une dépense future.',example:'Mettre 40 € de côté permet de les utiliser plus tard. Si les prix montent, ces 40 € achèteront moins.'}
       ],
       notes:[
         {title:'Troc : deux besoins doivent coïncider',text:'Si j’ai des pommes et que je veux du pain, il faut que le boulanger ait justement besoin de mes pommes.'},
@@ -78,6 +78,7 @@
     }
   ];
   let serial = 0;
+  const emphasis = str => texts(str).replace(/(ressources limitées|meilleure autre possibilité|meilleure possibilité abandonnée|offreurs et demandeurs|se concentre|biens et services|quantité abandonnée ÷ quantité obtenue)/g,'<strong>$1</strong>');
   const title = card => `<div class="evs-card-title"><span>${pict(card.key)}</span><h3>${texts(card.title)}</h3></div>`;
   function mind(item){
     return `<div class="evs-mind">
@@ -89,32 +90,79 @@
          ${item.center.image?`<img src="${texts(item.center.image)}" alt="">`:''}
          <p>${texts(item.center.heading)}</p>
        </div>
-       ${item.cards.map(card=>`<article class="evs-branch ${texts(card.color)}">${title(card)}<ul>${card.points.map(line=>`<li>${texts(line)}</li>`).join('')}</ul><span class="evs-relationship">${texts(card.link)}</span></article>`).join('')}
+       ${item.cards.map(card=>`<article class="evs-branch ${texts(card.color)}">${title(card)}${card.image?`<img class="evs-card-image" src="${texts(card.image)}" alt="">`:''}<ul>${card.points.map(line=>`<li>${emphasis(line)}</li>`).join('')}</ul><span class="evs-relationship">${texts(card.link)}</span></article>`).join('')}
      </div>`;
   }
+  // Coordinates describe visual routing only; semantics stay in the shared chapter data.
+  const layoutC3 = {
+    box:[1120,552], size:[230,139],
+    agents:{public:[20,24], home:[445,24], firm:[870,24], bank:[20,403], foreign:[870,403]},
+    lanes:{
+      A:[
+        {d:'M250 77 H440',x:345,y:72,text:'Services collectifs'},
+        {d:'M445 125 H255',x:345,y:120,text:'Impôts et prélèvements'}],
+      B:[
+        {d:'M675 49 H865',x:770,y:44,text:'Travail'},
+        {d:'M870 81 H680',x:770,y:76,text:'Salaires'},
+        {d:'M870 113 H680',x:770,y:108,text:'Biens et services'},
+        {d:'M675 145 H865',x:770,y:140,text:'Paiements des achats'}],
+      C:[
+        {d:'M97 403 V258 Q97 249 106 249 H477 Q486 249 486 240 V168',x:292,y:244,text:'Crédit (versement)'},
+        {d:'M548 163 V301 Q548 310 539 310 H181 Q172 310 172 319 V398',x:356,y:305,text:'Remboursement du crédit (+ intérêts éventuels)'}],
+      D:[
+        {d:'M1043 403 V373 Q1043 364 1034 364 H887 Q878 364 878 355 V168',x:960,y:357,text:'Importations'},
+        {d:'M889 163 V317 Q889 326 898 326 H1049 Q1058 326 1058 335 V398',x:974,y:319,text:'Règlement des importations'},
+        {d:'M900 163 V279 Q900 288 909 288 H1064 Q1073 288 1073 297 V398',x:987,y:281,text:'Exportations'},
+        {d:'M1088 403 V259 Q1088 250 1079 250 H920 Q911 250 911 241 V168',x:1000,y:243,text:'Paiement des exportations'}]
+    }
+  };
   function network(item, uid){
     const typeLabel = {real:'Flux réel',money:'Flux monétaire'};
     const color = {real:'#175faa',money:'#176949'};
     const name = key => item.agents.find(a=>a.id===key)?.label || key;
+    const groups = `<div class="evs-flows">${item.groups.map(g=>`<article class="evs-flowgroup"><h3><span>${texts(g.symbol)}</span> ${texts(g.label)}</h3><ul>${g.flows.map(f=>`<li class="evs-flow" data-type="${f.type}"><div><strong>${texts(f.text)}</strong><small>${typeLabel[f.type]}</small></div><p>${texts(name(f.from))} <b class="evs-arrow" aria-label="vers">→</b> ${texts(name(f.to))}</p></li>`).join('')}</ul></article>`).join('')}</div>`;
+    // Future chapters can supply their own layout or rely on the universally readable flow cards.
+    const layout = item.layout || (item===sharedC3[1]?layoutC3:null);
+    const map = !layout?'':(()=>{
+      const [width,height] = layout.box, [w,h] = layout.size;
+      const coords = a => layout.agents[a.id] || [a.x,a.y];
+      return `<div class="evs-network-box"><svg class="evs-network" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" aria-hidden="true">
+        <defs>${Object.keys(typeLabel).map(k=>`<marker id="evs-${uid}-${k}" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L6 3 L0 6 Z" fill="${color[k]}"/></marker>`).join('')}
+        ${item.agents.map(a=>{const [x,y]=coords(a);return `<clipPath id="evs-${uid}-${texts(a.id)}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="15"/></clipPath>`}).join('')}</defs>
+        ${item.groups.map(g=>`<g>${g.flows.map((f,i)=>{
+          const lane = layout.lanes[g.symbol]?.[i]; if(!lane) return '';
+          return `<path data-evs-flow-route="${texts(g.symbol)}${i+1}" d="${texts(lane.d)}" fill="none" stroke="${color[f.type]}" stroke-width="2.6" marker-end="url(#evs-${uid}-${f.type})"/>
+          <text class="evs-route-label" data-evs-lane="${texts(g.symbol)}" x="${lane.x}" y="${lane.y}" fill="${color[f.type]}" text-anchor="middle">${texts(lane.text||f.text)}</text>`;
+        }).join('')}</g>`).join('')}
+        ${item.agents.map(a=>{const [x,y]=coords(a);return `<g>
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="15" fill="#fff" stroke="#b6cade" stroke-width="1.3"/>
+          <image href="${texts(a.image)}" x="${x+1}" y="${y+1}" width="${w-2}" height="${h-44}" preserveAspectRatio="xMidYMid slice" clip-path="url(#evs-${uid}-${texts(a.id)})"/>
+          <text x="${x+12}" y="${y+h-24}" font-weight="830" font-size="16" fill="#142446">${texts(a.label)}</text>
+          <text x="${x+12}" y="${y+h-8}" font-size="12" fill="#435574">${texts(a.role)}</text>
+        </g>`}).join('')}
+      </svg></div>`;
+    })();
     return `<div class="evs-legend"><span data-type="real"><i></i> Flux réel : travail, biens, services</span><span data-type="money"><i></i> Flux monétaire : déplacements d’argent</span></div>
-    <p class="evs-wide-note">La carte et les échanges détaillés disent la même chose. Tu peux tourner l’écran pour voir la carte.</p>
-    <svg class="evs-network" viewBox="0 0 908 382" width="908" height="382" aria-hidden="true">
-      <defs>${Object.keys(typeLabel).map(k=>`<marker id="evs-${uid}-${k}" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L6 3 L0 6 Z" fill="${color[k]}"/></marker>`).join('')}
-      ${item.agents.map(a=>`<clipPath id="evs-${uid}-${texts(a.id)}"><rect x="${a.x}" y="${a.y}" width="198" height="118" rx="13"/></clipPath>`).join('')}</defs>
-      ${item.groups.map(g=>`<g>${g.flows.map(f=>`<path d="M${f.start.join(' ')} L${f.end.join(' ')}" fill="none" stroke="${color[f.type]}" stroke-width="2.8" marker-end="url(#evs-${uid}-${f.type})"/>`).join('')}
-        <circle cx="${g.x}" cy="${g.y}" r="11" fill="#ecedf4" stroke="#cbcfe2"/><text x="${g.x}" y="${g.y+4}" text-anchor="middle" fill="#15264b" font-size="12" font-weight="800">${texts(g.symbol)}</text></g>`).join('')}
-      ${item.agents.map(a=>`<g>
-        <rect x="${a.x}" y="${a.y}" width="198" height="118" rx="13" fill="#fff" stroke="#d3decf"/>
-        <image href="${texts(a.image)}" x="${a.x}" y="${a.y}" width="198" height="76" preserveAspectRatio="xMidYMid slice" clip-path="url(#evs-${uid}-${texts(a.id)})"/>
-        <text x="${a.x+12}" y="${a.y+94}" font-weight="800" font-size="14" fill="#142446">${texts(a.label)}</text>
-        <text x="${a.x+12}" y="${a.y+109}" font-size="10.5" fill="#475779">${texts(a.role)}</text>
-      </g>`).join('')}
-    </svg>
-    <div class="evs-flows">${item.groups.map(g=>`<article class="evs-flowgroup"><h3><span>${texts(g.symbol)}</span> ${texts(g.label)}</h3><ul>${g.flows.map(f=>`<li class="evs-flow" data-type="${f.type}"><div><strong>${texts(f.text)}</strong><small>${typeLabel[f.type]}</small></div><p>${texts(name(f.from))} <b class="evs-arrow" aria-label="vers">→</b> ${texts(name(f.to))}</p></li>`).join('')}</ul></article>`).join('')}</div>`;
+      ${map}${layout?`<details class="evs-flow-detail"><summary>Lire le détail des 12 échanges</summary>${groups}</details><div class="evs-flow-compact"><ul class="evs-agent-key" aria-label="Les cinq agents économiques">${item.agents.map(a=>`<li><img src="${texts(a.image)}" alt=""><b>${texts(a.label)}</b></li>`).join('')}</ul>${groups}</div>`:groups}`;
   }
+  const moneyVisuals = {
+    compare:`<svg class="evs-card-image evs-money-visual" viewBox="0 0 300 125" aria-hidden="true" focusable="false">
+      <rect width="300" height="125" fill="#eaf3fb"/>
+      <g fill="#fff" stroke="#bfd3eb"><rect x="14" y="12" width="117" height="101" rx="14"/><rect x="169" y="12" width="117" height="101" rx="14"/></g>
+      <g fill="#255b94"><path d="M37 67a38 38 0 0 1 77 0H83l-12-9H54l-9 9Z"/><path d="M192 67a38 38 0 0 1 77 0h-31l-12-9h-17l-9 9Z"/></g>
+      <g stroke="#255b94" stroke-width="2.5" fill="none"><path d="M60 63l12 15 13-15v12"/><path d="M215 63l12 15 13-15v12"/></g>
+      <g fill="#133b64" font-size="17" font-weight="830" text-anchor="middle"><text x="73" y="101">35 €</text><text x="150" y="66">&lt;</text><text x="228" y="101">50 €</text></g>
+    </svg>`,
+    save:`<svg class="evs-card-image evs-money-visual" viewBox="0 0 300 125" aria-hidden="true" focusable="false">
+      <rect width="300" height="125" fill="#f7edf4"/>
+      <g fill="#fff" stroke="#dec4d4"><rect x="14" y="12" width="111" height="101" rx="14"/><rect x="175" y="12" width="111" height="101" rx="14"/></g>
+      <g fill="none" stroke="#793453" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M45 51h47v44H45zM48 51v-7h41v7M56 59h23"/><circle cx="69" cy="33" r="13"/><path d="M132 61h35m-8-7 8 7-8 7M197 63h67v31h-67zM230 63v31m-34-37h70v7h-70Zm34 0c-28-3-24-26-8-15 4 3 6 8 8 15Zm0 0c30-3 25-26 9-15-4 3-6 8-9 15Z"/></g>
+      <text x="69" y="38" text-anchor="middle" fill="#793453" font-weight="900" font-size="14">€</text>
+    </svg>`
+  };
   function triptych(item){
     return `<div class="evs-triptych">${item.cards.map((card,i)=>`<article class="evs-function ${texts(card.color)}">
-      <p class="evs-function-num">FONCTION 0${i+1}</p>${title(card)}<h4>${texts(card.sub)}</h4><p>${texts(card.text)}</p>
+      <p class="evs-function-num">FONCTION 0${i+1}</p>${title(card)}${card.visual&&moneyVisuals[card.visual]?moneyVisuals[card.visual]:card.image?`<img class="evs-card-image" src="${texts(card.image)}" alt="">`:''}${card.cue?`<p class="evs-function-cue">${texts(card.cue)}</p>`:''}<h4>${texts(card.sub)}</h4><p>${texts(card.text)}</p>
       <p class="evs-example"><strong>Exemple</strong><br>${texts(card.example)}</p>
       </article>`).join('')}</div>
       <div class="evs-currency-notes">${item.notes.map(note=>`<article><h3>${texts(note.title)}</h3><p>${texts(note.text)}</p></article>`).join('')}</div>`;
@@ -156,7 +204,8 @@
       if(focus) tabs[variants.indexOf(current)]?.focus({preventScroll:true});
       root.querySelector('[data-evs-print]').addEventListener('click',()=>window.print());
     };
-    setTab(saved.selected,false);
+    const requested = options.topic || options.target;
+    setTab(variants.some(item=>item.id===requested) ? requested : saved.selected,false);
   }
   const progress = state => sharedC3.filter(it=>state?.ev424?.synthesis?.seen?.[it.id]).length;
   window.EVSynthesis = {mount,defaults:sharedC3,progress,summary(state){return {consultedCount:progress(state)};}};

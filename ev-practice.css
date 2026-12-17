@@ -93,3 +93,9 @@
  .ep-flip .ep-flip-inner,.ep-face{transform:none!important}
  .ep-flip:not(.is-back) .ep-back,.ep-flip.is-back .ep-front{display:none}
 }
+.ep-mixed-strip{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.45rem 1rem;margin:.75rem 0;padding:.6rem .9rem;border:1px solid #cdd9ed;border-radius:.85rem;background:#fff;color:#123059}
+.ep-mixed-strip span{font-size:.875rem;color:#364862}
+.ep-history{margin-top:1rem;padding:.7rem 0;border-top:1px solid #cdd9ed}
+.ep-history summary{cursor:pointer;font-weight:700;color:#194874}
+.ep-history li{margin:.35rem 0}
+.ep-errors button{margin-top:.45rem}

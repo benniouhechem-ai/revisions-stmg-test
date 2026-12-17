@@ -1,7 +1,7 @@
 .evr{--evr-ink:#151e40;--evr-purple:#512889;--evr-muted:#465474;--evr-edge:#ded8ed; color:var(--evr-ink);padding:clamp(.65rem,1.3vw,1.25rem);width:100%;margin-inline:auto;max-width:90rem;min-width:0}
 .evr,.evr *, .evr *::before,.evr *::after{box-sizing:border-box}
 .evr h2,.evr h3,.evr h4,.evr p{margin:0;color:inherit}
-.evr-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:linear-gradient(112deg,#30215d,#634096 72%,#533b91);color:#fff;padding:1rem clamp(.8rem,2vw,1.6rem);border-radius:1rem;margin-bottom:1rem}
+.evr-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:linear-gradient(112deg,#30215d,#634096 72%,#533b91);color:#fff;padding:1rem clamp(.8rem,2vw,1.6rem);border-radius:1rem;margin-bottom:.65rem}
 .evr-top p{font-size:.75rem;font-weight:750;letter-spacing:.085em;color:#e8dcff}
 .evr-top h2{font-size:clamp(1.65rem,3vw,2.25rem);line-height:1.2;margin:.2rem 0}.evr-top span{font-size:1rem}
 .evr-grid{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1.35fr);gap:clamp(.75rem,1.6vw,1.3rem);align-items:start}
@@ -9,8 +9,9 @@
 .evr-doc>section,.evr-review article{background:#fff;border:1px solid var(--evr-edge);border-radius:.85rem;padding:.9rem;min-width:0}
 .evr h3{font-size:1.03rem;font-weight:800;line-height:1.35;color:var(--evr-purple)}
 .evr p{line-height:1.52}.evr-doc p,.evr-review p{font-size:.95rem;margin-top:.62rem}.evr-doc .evr-note,.evr .evr-note{font-size:.83rem;color:var(--evr-muted)}
-.evr-doc .evr-problem{background:#f0e9fb;border-left:.3rem solid #7139b4}
-.evr-problem p{font-weight:750}
+.evr-problem{background:#f0e9fb;border:1px solid var(--evr-edge);border-left:.3rem solid #7139b4;border-radius:.85rem;padding:.7rem clamp(.8rem,2vw,1.3rem);margin-bottom:1rem;overflow-wrap:break-word}
+.evr-problem h3{font-size:.84rem;letter-spacing:.055em;text-transform:uppercase}
+.evr-problem p{font-size:clamp(1.05rem,2vw,1.35rem);font-weight:750;line-height:1.35;margin-top:.18rem}
 .evr-table table{width:100%;border-spacing:0;border-collapse:collapse;font-size:.85rem;table-layout:fixed;margin-top:.65rem}
 .evr-table th,.evr-table td{text-align:center;border:1px solid #e5def1;padding:.5rem .3rem;overflow-wrap:normal;line-height:1.38}.evr-table th:first-child{text-align:left;width:49%}.evr-table thead th{background:#f1ebfb;color:#442471}
 .evr-method{display:flex;align-items:center;justify-content:space-between;gap:.4rem;padding:.6rem .8rem;border:1px solid var(--evr-edge);border-radius:.85rem;background:#f1ecf8}

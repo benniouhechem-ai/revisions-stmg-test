@@ -167,8 +167,9 @@ function mount(root, options={}){
    const view=btn.dataset.view;
    options.onNavigate?.(view,i+Number(btn.dataset.offset||0),view==='circuit'?{mode:'observe',operation:['velo','import','emploi','import','velo','velo','velo'][i]}:undefined);
  }
- let motionRun=0, motionEffect=null;
- const stopMotion=()=>{++motionRun;motionEffect?.cancel();motionEffect=null;};
+ const flowTiming={departure:140,travel:1700,arrival:180,pause:280};
+ let motionRun=0, motionEffect=null, endpointTimer;
+ const stopMotion=()=>{++motionRun;clearTimeout(endpointTimer);motionEffect?.cancel();motionEffect=null;};
  const objectArt={
    money:'M3 5h18v14H3z M6 8h1m10 8h1 M14 9c-1-2-5-1-5 3s4 5 5 3m-7-4h5m-5 3h4',
    work:'M3 8h18v12H3z M8 8V5h8v3 M3 12c5 4 13 4 18 0 M10 13h4v4h-4z',
@@ -179,7 +180,7 @@ function mount(root, options={}){
   stopMotion();
   const graph=panel.querySelector('[data-graphs]'), status=panel.querySelector('[data-motion-status]');
   if(!graph||!status)return;
-  graph.querySelectorAll('.flow-emitting,.flow-receiving,.flow-current').forEach(el=>el.classList.remove('flow-emitting','flow-receiving','flow-current'));
+  graph.querySelectorAll('.flow-emitting,.flow-receiving,.flow-current').forEach(el=>el.classList.remove('flow-emitting','flow-receiving','flow-current','flow-r','flow-m'));
   graph.querySelectorAll('.c03ls-traveler').forEach(el=>el.remove());
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate){status.textContent='Version statique : lis le libellé et suis la pointe de chaque flèche jusqu’à l’agent destinataire.';return;}
   const run=motionRun;
@@ -200,14 +201,35 @@ function mount(root, options={}){
     const [x0,y0]=center(from),[x1,y1]=center(to),yArrow=arrow.bottom-base.top-1;
     const xy=(x,y)=>'translate('+x+'px,'+y+'px) translate(-50%,-50%)';
     const start=xy(x0,y0),end=xy(x1,y1);
-    from.classList.add('flow-emitting');rows[j].classList.add('flow-current');
+    const arrivalAt=flowTiming.departure+flowTiming.travel;
+    const duration=arrivalAt+flowTiming.arrival;
+    const offset=t=>t/duration;
+    const via=(fraction)=>xy(x0+(x1-x0)*fraction,yArrow);
+    from.classList.add('flow-emitting','flow-'+kind);rows[j].classList.add('flow-current');
     status.textContent=nature+' : '+what+' · '+fromName+' → '+toName+'.';
-    motionEffect=token.animate([{transform:start,opacity:0},{transform:start,opacity:1,offset:.12},{transform:xy(x0+(x1-x0)*.24,yArrow),opacity:1,offset:.30},{transform:xy(x0+(x1-x0)*.76,yArrow),opacity:1,offset:.57},{transform:end,opacity:1,offset:.76},{transform:end,opacity:1,offset:.9},{transform:end,opacity:0}],{duration:1420,fill:'forwards'});
-    motionEffect.onfinish=()=>{to.classList.remove('flow-receiving');};
-    // The destination is highlighted as the object reaches it, not before.
-    const arrival=to.animate([{outlineColor:'transparent',offset:0},{outlineColor:'transparent',offset:.73},{outlineColor:kind==='m'?'#087647':'#145d9e',offset:.77},{outlineColor:'transparent',offset:1}],{duration:1420});
-    try{await motionEffect.finished;}catch{arrival.cancel();return;}
-    finally{token.remove();if(run===motionRun){from.classList.remove('flow-emitting');rows[j].classList.remove('flow-current');}}
+    motionEffect=token.animate([
+      {transform:start,opacity:1,offset:0},
+      {transform:start,opacity:1,offset:offset(flowTiming.departure)},
+      {transform:via(.24),opacity:1,offset:offset(flowTiming.departure+.24*flowTiming.travel)},
+      {transform:via(.76),opacity:1,offset:offset(flowTiming.departure+.76*flowTiming.travel)},
+      {transform:end,opacity:1,offset:offset(arrivalAt)},
+      {transform:end,opacity:0,offset:1}
+    ],{duration,fill:'forwards'});
+    endpointTimer=setTimeout(()=>{
+     if(run!==motionRun||!diagram.isConnected)return;
+     from.classList.remove('flow-emitting','flow-'+kind);to.classList.add('flow-receiving','flow-'+kind);
+     status.textContent='À l’arrivée · '+nature+' : '+what+' · '+fromName+' → '+toName+'.';
+    },arrivalAt);
+    try{await motionEffect.finished;}catch{return;}
+    finally{
+     token.remove();
+     if(run===motionRun){
+      clearTimeout(endpointTimer);
+      from.classList.remove('flow-emitting','flow-'+kind);to.classList.remove('flow-receiving','flow-'+kind);
+      rows[j].classList.remove('flow-current');motionEffect=null;
+     }
+    }
+    await new Promise(resolve=>setTimeout(resolve,flowTiming.pause));
    }
   }
   if(run===motionRun)status.textContent='Échanges terminés. Les flèches montrent toujours les trajets et la nature des flux.';
