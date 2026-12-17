@@ -171,7 +171,9 @@
     const setTab = (name, focus) => {
       const current = variants.find(it=>it.id===name) || variants[0];
       saved.selected = current.id;
-      const body = current.type==='mind' ? mind(current) : current.type==='network' ? network(current, uid) : triptych(current);
+      const body = current.type==='illustrated'
+        ? `<figure class="e5-syn-picture"><img src="${texts(current.image)}" alt="${texts(current.alt)}"></figure><div class="evs-currency-notes">${current.points.map(p=>`<article><h3>${texts(p.titre)}</h3><p>${texts(p.texte)}</p></article>`).join('')}</div>`
+        : current.type==='mind' ? mind(current) : current.type==='network' ? network(current, uid) : triptych(current);
       saved.seen[current.id] = true;
       save();
       root.innerHTML = `<section class="evs-wrap ${classId}" data-evs-topic="${texts(current.id)}">

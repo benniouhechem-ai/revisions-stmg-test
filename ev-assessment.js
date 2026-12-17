@@ -140,7 +140,7 @@ function mount(root,{data,state,save,open,target}){
  const stepData=[['devoir','Mon devoir'],['correction','Ma correction'],['auto','Mon autoévaluation']];
  function shell(body){
   const steps=stepData.map(([id,label],i)=>'<button type="button" class="evas-step'+(a.phase===id||a.phase==='bilan'&&id==='auto'?' active':'')+'" data-step="'+id+'" '+(a.phase===id||a.phase==='bilan'&&id==='auto'?'aria-current="step" ':'')+(!a.doneAt&&i?'disabled ':'')+'><span aria-hidden="true">'+(i+1)+'</span>'+label+'</button>').join('');
-  root.innerHTML='<section class="evas"><header class="evas-hero"><div><p>ÉDUVISION <span aria-hidden="true">/</span> CHAPITRE 03</p><h2 tabindex="-1" class="evas-title">Évaluer</h2><p class="evas-topic">'+e(pack.chapterTitle||'Les échanges économiques')+'</p></div><div class="evas-hero-label">CONTRÔLE DE FIN DE CHAPITRE</div></header><nav class="evas-steps" aria-label="Étapes du devoir">'+steps+'</nav>'+body+'</section>';
+  root.innerHTML='<section class="evas"><header class="evas-hero"><div><p>ÉDUVISION <span aria-hidden="true">/</span> CHAPITRE '+e(pack.chapterNumber||'03')+'</p><h2 tabindex="-1" class="evas-title">Évaluer</h2><p class="evas-topic">'+e(pack.chapterTitle||'Les échanges économiques')+'</p></div><div class="evas-hero-label">CONTRÔLE DE FIN DE CHAPITRE</div></header><nav class="evas-steps" aria-label="Étapes du devoir">'+steps+'</nav>'+body+'</section>';
  }
  function grad(sc){
   const graded=pack.items.map((q,i)=>{

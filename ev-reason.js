@@ -179,7 +179,7 @@
     bag.drafts ||= {};
     const rec=(bag.drafts[lesson.id] ||= {text:['','',''],levels:['','',''],screen:'draft'});
     bag.seen=true; save();
-    const nav=()=>`<header class="evr-top"><div><p>CHAPITRE 3 · LES ÉCHANGES ÉCONOMIQUES</p><h2 tabindex="-1">${rec.screen==='draft'?'Raisonner':'Comparer et améliorer'}</h2><span>${esc(lesson.title)}</span></div><div class="evr-top-actions"></div></header>`;
+    const nav=()=>`<header class="evr-top"><div><p>${esc(data.chapterLabel||'CHAPITRE 3 · LES ÉCHANGES ÉCONOMIQUES')}</p><h2 tabindex="-1">${rec.screen==='draft'?'Raisonner':'Comparer et améliorer'}</h2><span>${esc(lesson.title)}</span></div><div class="evr-top-actions"></div></header>`;
     const dossier=()=>`<aside class="evr-doc" aria-label="Dossier documentaire">
       <section><h3>Contexte</h3>${lesson.context.map(s=>`<p>${esc(s)}</p>`).join('')}</section>
       <section class="evr-table"><h3>Document · ${esc(lesson.document.title)}</h3><div><table aria-label="${esc(lesson.document.title)}"><thead><tr>${lesson.document.headers.map(s=>`<th scope="col">${esc(s)}</th>`).join('')}</tr></thead><tbody>${lesson.document.rows.map(row=>`<tr><th scope="row">${esc(row[0])}</th>${row.slice(1).map(s=>`<td>${esc(s)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="evr-note">${esc(lesson.document.note)}</p></section>

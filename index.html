@@ -225,6 +225,8 @@ body{background:var(--bg)} #app{padding-bottom:132px} .screen{gap:20px} .inner-m
 <link rel="stylesheet" href="ev-practice.css">
 <link rel="stylesheet" href="ev-reason.css">
 <link rel="stylesheet" href="ev-assessment.css">
+<link rel="stylesheet" href="c01-theme.css">
+<link rel="stylesheet" href="c01-simulation.css">
 </head>
 <body>
 <div id="app"></div>
@@ -563,6 +565,8 @@ function profileScreen(){
   </section>`;
 }
 function render(){
+  document.body.classList.toggle('e5-app',route.screen==='c01v5');
+  if(route.screen==='c01v5'&&window.EV5){window.EV5.render();bottomNavHTML();return;}
   const ch = route.chapterId ? chapterById(route.chapterId) : null;
   let html='';
   if(route.screen==='home') html = homeScreen();
@@ -621,7 +625,7 @@ function bindEvents(){
     const reset=document.querySelector('[data-reset-cards]'); if(reset) reset.addEventListener('click',()=>{ chapterState(ch).cards={}; save(); route={...route,cardIndex:0,flipped:false}; render(); });
   }
 }
-</script><script src="v4-program.js"></script><script src="v4-ui.js"></script><script src="v41-data.js"></script><script src="v41-engine.js"></script><script src="c03-data.js"></script><script src="c03-engine.js"></script><script src="c03-challenges.js"></script><script src="c03-build.js"></script><script src="c03-story.js"></script><script src="c03-lessons.js"></script><script src="c03-circuit.js"></script><script src="ev-synthesis.js"></script><script src="ev-practice.js"></script><script src="ev-reason.js"></script><script src="ev-indicators.js"></script><script src="ev-assessment.js"></script><script src="c03-showcase.js"></script><script>
+</script><script src="v4-program.js"></script><script src="v4-ui.js"></script><script src="v41-data.js"></script><script src="v41-engine.js"></script><script src="c03-data.js"></script><script src="c03-engine.js"></script><script src="c03-challenges.js"></script><script src="c03-build.js"></script><script src="c03-story.js"></script><script src="c03-lessons.js"></script><script src="c03-circuit.js"></script><script src="ev-synthesis.js"></script><script src="ev-practice.js"></script><script src="ev-reason.js"></script><script src="ev-indicators.js"></script><script src="ev-assessment.js"></script><script src="c03-showcase.js"></script><script src="c01-contenus.js"></script><script src="c01-evaluation.js"></script><script src="c01-simulation.js"></script><script src="c01-engine.js"></script><script>
 render();
 if('serviceWorker' in navigator && location.protocol !== 'file:') { let hadController=!!navigator.serviceWorker.controller, refreshing=false; navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController&&!refreshing){refreshing=true;location.reload();}hadController=true;}); navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update().catch(()=>{})).catch(()=>{}); }
 </script>

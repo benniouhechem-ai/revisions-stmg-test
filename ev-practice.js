@@ -19,8 +19,9 @@
   };
   function draw(data,{exclude=[],random=Math.random}={}){
     const pool=available(data), out=[], seen=new Set(), quota={qcm:6,vrai_faux:4};
-    const layout=q=>[...(q.notions||[]),...(q.capacites?.includes('C-AGT')?['C-AGT']:[])];
-    const goals=[...Object.keys(topics),'C-AGT'];
+    const cap=data.practiceConfig?.capacites||['C-AGT'];
+    const layout=q=>[...(q.notions||[]),...(q.capacites||[]).filter(c=>cap.includes(c))];
+    const goals=[...Object.keys(data.practiceConfig?.topics||topics),...cap];
     // Representation of the six notions and agents before filling the type quotas.
     // Rare topics first; randomness chooses among equally well-covered options.
     const add=q=>{out.push(q);quota[q.type]--;layout(q).forEach(n=>seen.add(n));};
@@ -45,11 +46,11 @@
   };
   function priorities(data,attempt){
     if(!attempt)return [];
-    return Object.entries(topics).map(([id,label])=>{
+    return Object.entries(data.practiceConfig?.topics||topics).map(([id,label])=>{
       const qs=available(data).filter(q=>attempt.ids.includes(q.id)&&q.notions?.includes(id)&&attempt.answers[q.id]);
       const wrong=qs.filter(q=>!attempt.answers[q.id].ok);
       const lessonIndex=2+Object.keys(topics).indexOf(id);
-      return {id,label,missed:wrong.length,seen:qs.length,target:wrong.some(q=>q.remediations?.length)?'ECO-C03-M1-0'+lessonIndex:null};
+      return {id,label,missed:wrong.length,seen:qs.length,target:data.practiceConfig?wrong.find(q=>q.remediations?.length)?.remediations[0]||null:wrong.some(q=>q.remediations?.length)?'ECO-C03-M1-0'+lessonIndex:null};
     }).filter(q=>q.missed>0).sort((a,b)=>b.missed-a.missed||b.missed/b.seen-a.missed/a.seen);
   }
   function summary(state,data){
@@ -72,7 +73,7 @@
     const active=kind==='memoriser';
     root.classList.add('ep-root');
     root.dataset.epKind=kind;
-    const head=(title,desc,eyebrow)=>'<header class="ep-header"><div><p class="ep-kicker">CHAPITRE 03 · '+esc(eyebrow)+'</p><h1>'+esc(title)+'</h1><p>'+esc(desc)+'</p></div><div class="ep-header-mark" aria-hidden="true">'+(active?'M':'T')+'</div></header>';
+    const head=(title,desc,eyebrow)=>'<header class="ep-header"><div><p class="ep-kicker">CHAPITRE '+esc(data.practiceConfig?.chapitre||'03')+' · '+esc(eyebrow)+'</p><h1>'+esc(title)+'</h1><p>'+esc(desc)+'</p></div><div class="ep-header-mark" aria-hidden="true">'+(active?'M':'T')+'</div></header>';
     const focus=(selector)=>root.querySelector(selector)?.focus({preventScroll:true});
     const cardSet=library(data,'flashcard');
     if(active) {
@@ -211,7 +212,7 @@
           if(missing>=0)r.index=missing;
           else if(!r.done){
             r.done=true;
-            const score=runScore(r);
+            const score=runScore(r,data.practiceConfig?.version);
             if(test.mode==='review')test.reviews.push(score);
             else test.history.push(score);
           }
