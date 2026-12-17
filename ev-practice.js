@@ -12,6 +12,7 @@
   const progress=(value,total,label)=>'<progress class="ep-progress" aria-label="'+esc(label)+'" max="'+Math.max(1,total)+'" value="'+value+'"></progress>';
   const svg=(different=false)=>'<svg viewBox="0 0 80 80" class="ep-award-icon" aria-hidden="true"><circle cx="40" cy="40" r="37" fill="'+(different?'#ede7fb':'#fff1c8')+'"/>'+(different?'<path d="M25 51 35 26h10l10 25-15 17z" fill="#5842a4"/><circle cx="40" cy="38" r="16" stroke="#efc071" stroke-width="4" fill="#f3d697"/><path d="m33 38 5 5 9-10" stroke="#704a00" stroke-width="3" fill="none"/>':'<path d="M23 18h34v9h9c0 14-8 22-18 25-2 2-4 3-5 3v7h10v6H27v-6h10v-7l-6-4C18 47 14 38 14 27h9zm0 14h-3c1 6 4 10 8 12zm34 0-5 12c4-2 7-6 8-12z" fill="#b66a03"/><path d="m40 25 2 6 7 .1-5 4 2 6-6-4-6 4 2-6-5-4 7-.1z" fill="#fff0b0"/>')+'</svg>';
   const available=data=>(data.eleve?.activites||[]).filter(q=>Object.hasOwn(names,q.type));
+  const catalog=data=>[...available(data),...(data.practiceLegacy||[])];
   const shuffle=(items,random=Math.random)=>{
     const a=items.slice();
     for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
@@ -47,7 +48,7 @@
   function priorities(data,attempt){
     if(!attempt)return [];
     return Object.entries(data.practiceConfig?.topics||topics).map(([id,label])=>{
-      const qs=available(data).filter(q=>attempt.ids.includes(q.id)&&q.notions?.includes(id)&&attempt.answers[q.id]);
+      const qs=catalog(data).filter(q=>attempt.ids.includes(q.id)&&q.notions?.includes(id)&&attempt.answers[q.id]);
       const wrong=qs.filter(q=>!attempt.answers[q.id].ok);
       const lessonIndex=2+Object.keys(topics).indexOf(id);
       return {id,label,missed:wrong.length,seen:qs.length,target:data.practiceConfig?wrong.find(q=>q.remediations?.length)?.remediations[0]||null:wrong.some(q=>q.remediations?.length)?'ECO-C03-M1-0'+lessonIndex:null};
@@ -133,7 +134,7 @@
       view();return;
     }
     const test=p.testerMixed??={mode:'full',full:newRun(draw(data)),history:[],reviews:[]};
-    const items=available(data), byId=new Map(items.map(q=>[q.id,q]));
+    const items=available(data), byId=new Map(catalog(data).map(q=>[q.id,q]));
     const beginReview=ids=>{
       if(!ids.length)return false;
       test.mode='review';test.review=newRun(ids);return true;

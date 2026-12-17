@@ -1,0 +1,39 @@
+/* Accueil général et dossier AEI du chapitre 1, sans incidence sur le pilote C3. */
+.ev51-home { max-width:1100px; gap:clamp(16px,3vw,30px); }
+.ev51-home *, .ev51-program * { min-width:0; }
+.ev51-home h1,.ev51-home h2 { margin:0; line-height:1.13; }
+.ev51-home .ev51-intro { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); align-items:center; background:#0f2848; color:#fff; border-radius:20px; overflow:hidden; }
+.ev51-intro-copy { padding:clamp(18px,4.7vw,46px); }
+.ev51-intro h1 { font-size:clamp(2rem,4.35vw,3.8rem); margin:.35em 0; letter-spacing:-.03em; overflow-wrap:normal; }
+.ev51-intro p { margin:.6em 0; color:#edf4fc; line-height:1.52; }
+.ev51-intro .ev51-eyebrow { color:#b8e4de; }
+.ev51-intro img { display:block; min-width:0; width:100%; min-height:170px; aspect-ratio:1.42; object-fit:cover; object-position:50% 46%; }
+.ev51-eyebrow { font-weight:800; letter-spacing:.075em; font-size:.75rem; text-transform:uppercase; }
+.ev51-resume { border:1px solid #bccfe1; border-radius:16px; background:#f6fafc; padding:clamp(16px,3vw,27px); display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; }
+.ev51-resume h2 { font-size:clamp(1.05rem,3vw,1.5rem); margin:.2em 0; }
+.ev51-resume p { margin:.28em 0; color:#405c75; line-height:1.5; }
+.ev51-resume button,.ev51-all { color:#fff; background:#971c42; border:1px solid #971c42; border-radius:10px; min-height:44px; padding:.63rem .9rem; font-weight:800; }
+.ev51-home section>h2 { margin-bottom:.45em; }
+.ev51-home .ev51-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.ev51-card { background:#fff; color:#102f54; border:1px solid #c7d7e6; border-radius:13px; padding:clamp(12px,2.4vw,25px); min-height:100px; display:grid; align-content:start; justify-items:start; gap:.45em; text-align:left; }
+.ev51-card:hover { background:#eef7ff; border-color:#406d99; }
+.ev51-card strong { font-size:clamp(1rem,2.3vw,1.28rem); overflow-wrap:break-word; }
+.ev51-card span { font-weight:770; color:#8d1c42; }
+.ev51-card small { color:#405c75; }
+.ev51-all { display:block; margin-top:.85rem; background:#0f2848; border-color:#0f2848; }
+.ev51-program .v4-chapter>span:nth-child(2) { min-width:0; }
+.ev51-program .v4-chapter strong { overflow-wrap:break-word; }
+.e5-shell .evr-table table { table-layout:fixed; }
+.e5-shell .evr-table th,.e5-shell .evr-table td { width:24%; padding:.52rem .28rem; overflow-wrap:anywhere; hyphens:auto; }
+.e5-shell .evr-table th:first-child { width:28%; }
+.e5-shell .evr-table thead th { line-height:1.28; }
+@media(max-width:610px) {
+  .ev51-home .ev51-intro,.ev51-home .ev51-cards,.ev51-resume { grid-template-columns:minmax(0,1fr); }
+  .ev51-intro img { max-height:218px; }
+  .ev51-intro-copy { padding:19px; }
+  .ev51-resume button { justify-self:start; }
+  .ev51-card { min-height:0; }
+}
+@media(max-width:440px) {
+  .e5-shell .evr-table th,.e5-shell .evr-table td { padding:.44rem .16rem; }
+}

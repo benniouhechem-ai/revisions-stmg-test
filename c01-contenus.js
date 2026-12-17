@@ -167,5 +167,184 @@
       'Je cite au moins une donnée chiffrée exacte et j’explique son lien avec la décision.'
     ]
   };
-  window.EV5Content={lecons,syntheses,cartes,questions,atelierAEI};
+
+lecons[0].pratique.etapes=[
+ b('7 h 30 · Le même objectif','Yanis doit rejoindre le lycée avant 8 h. Il ne pleut pas. Deux solutions sont possibles.'),
+ b('À pied · 25 minutes','Yanis arrive à 7 h 55. La marche ne lui coûte rien et lui laisse cinq minutes de marge.'),
+ b('En bus · 15 minutes, attente incluse','Pour 2 €, il arrive à 7 h 45. La marge de quinze minutes peut compter s’il doit aussi déposer un dossier.')
+];
+lecons[0].expert=[
+ b('Sépare le besoin, l’objectif et le moyen','Se déplacer est le besoin ; arriver avant 8 h est l’objectif ; marcher ou prendre le bus sont les moyens. Cette distinction permet d’envisager une autre solution au lieu d’abandonner l’objectif dès qu’un moyen manque.'),
+ b('Compare à situation différente','Avec 30 minutes devant lui, Yanis peut garder ses 2 € en marchant. S’il ne reste que 20 minutes, la marche devient incompatible avec l’heure de cours ; le bus reste possible à condition qu’il ait 2 € et que le bus circule. Le besoin n’a pas changé, l’éventail des solutions si.'),
+ b('Un moyen peut satisfaire plusieurs besoins','Un casque peut permettre d’écouter un cours et de s’isoler du bruit. Demande à quelle finalité l’élève donne la priorité : emprunter un casque à la médiathèque permet d’écouter sur place, mais pas de travailler dans un autre lieu.')
+];
+lecons[1].pratique.etapes=[
+ b('En route · Nora s’équipe','Nora achète une gourde à un fabricant. Elle consomme ; le fabricant, dont c’est l’activité principale, produit un bien marchand.'),
+ b('En ville · Nora se renseigne','Elle consulte une banque, qui fournit des services financiers, puis se rend à la médiathèque municipale, un service de la commune.'),
+ b('En fin de journée · Nora trouve de l’aide','Une association privée indépendante, financée par des dons, organise une permanence gratuite pour les familles. Ce service n’est pas fourni par la mairie.')
+];
+lecons[1].expert=[
+ b('Une tâche ne suffit pas pour classer un agent','La mairie achète des chaises et une banque peut distribuer des dépliants gratuits. Cela ne change pas leur fonction principale : la première fournit notamment des services publics non marchands ; la seconde fournit des services financiers.'),
+ b('Deux services gratuits, deux secteurs possibles','Une permanence d’aide peut être municipale ou organisée par une association indépendante qui sert les familles sans but lucratif. Le prix pour l’usager est identique ; c’est l’identité de l’organisme et sa fonction qui permettent de distinguer administration publique et ISBLSM.'),
+ b('La résidence ne se lit pas sur un passeport','Une étudiante suisse résidente en France appartient aux ménages de l’économie française. Une entreprise non résidente qui vend à son lycée relève du reste du monde du point de vue français, même si les associés sont français.')
+];
+lecons[2].pratique.etapes=[
+ b('À l’atelier · Un produit à emporter','Un client achète un antivol vendu 29 €. Il repart avec un objet qu’il pourra utiliser sur plusieurs trajets.'),
+ b('Sur place · Une intervention','Le réparateur règle les freins et facture 35 €. Le client achète ici le résultat d’un travail, pas un nouvel objet.'),
+ b('Le samedi · Un apprentissage','La commune propose une initiation gratuite à l’entretien. Il s’agit aussi d’une prestation, fournie sans paiement des participants.')
+];
+lecons[2].expert=[
+ b('Deux axes, pas un classement unique','D’abord : reçoit-on un objet ou bénéficie-t-on d’une action ? Ensuite : paie-t-on un prix économiquement significatif ? Acheter une lampe est un achat de bien ; payer un électricien est l’achat d’un service. Les deux opérations peuvent être marchandes.'),
+ b('Le prix pour l’usager ne dit pas tout','La bibliothèque doit financer ses locaux, son matériel et le travail des agents. Prêter un livre sans paiement de l’usager produit un service non marchand, pas un service sans coût. Un prix symbolique, à lui seul, ne rend pas la prestation marchande.'),
+ b('Le même objet, des usages économiques distincts','Une tablette achetée est un bien durable. Emprunter cette même tablette à la médiathèque donne accès à un service de prêt ; l’objet reste la propriété de la médiathèque. Ce que l’on classe dépend de l’opération étudiée.')
+];
+lecons[3].pratique.etapes=[
+ b('Avant l’ouverture · Trois limites','L’équipe a 60 €, 45 minutes de montage et un emplacement de 6 m².'),
+ b('Option A · Disponible, mais trop large','Le présentoir à 42 € prend 30 minutes à monter. Il occupe 7 m² : il faut comparer l’espace demandé à la surface disponible, même quand les deux autres limites sont respectées.'),
+ b('Option B · La durée manque','Le présentoir à 48 € occupe 4 m². Sa faisabilité reste à vérifier tant que le fournisseur n’a pas donné le temps de montage.')
+];
+lecons[3].expert=[
+ b('Pourquoi une ressource gratuite peut être rare','Dans un jardin partagé, une cuve de 80 L est disponible sans paiement. Arroser les jeunes plants en demande 50 L ; arroser les autres parcelles en demande 45. Les deux usages totalisent 95 L : le manque est de 15 L. La rareté vient de l’écart entre ressources et usages, pas de l’existence d’un prix.'),
+ b('Repère ce qui bloque et ce que tu ignores','Le présentoir de 7 m² est impossible sur 6 m², même s’il est abordable. Celui de 4 m² n’est ni écarté ni validé : il manque une information. Une estimation de 40 minutes le rend compatible avec l’installation ; 50 minutes le rend incompatible.'),
+ b('Desserre une limite, contrôle les autres','Si un autre emplacement offre 8 m², le premier présentoir tient. Mais une réservation à 25 € laisserait seulement 35 € pour le matériel : un obstacle de budget remplacerait l’obstacle d’espace.')
+];
+lecons[4].pratique.etapes=[
+ b('Vendredi · L’objectif passe avant le prix','L’atelier a 55 €. Il lui faut son matériel samedi matin. Le kit à 39 € arrive lundi : on l’écarte malgré son prix plus bas.'),
+ b('Deux solutions · Deux avantages','L’emprunt coûte 20 € mais demande un aller-retour ; le kit à 53 € peut être retiré sur le lieu de l’atelier vendredi. Les deux sont compatibles avec le budget et le délai.'),
+ b('Le choix · Une priorité annoncée','Si l’équipe cherche à éviter le trajet supplémentaire, le kit à 53 € répond à cette priorité. Si elle cherche à garder du budget et peut se déplacer, l’emprunt est cohérent.')
+];
+lecons[4].expert=[
+ b('Ne confonds pas « possible » et « préférable »','La faisabilité impose de respecter chaque limite. La préférence compare ensuite des solutions qui restent possibles. Citer un prix inférieur ne prouve pas qu’une option est préférable si le matériel arrive trop tard.'),
+ b('Justifie avec une preuve liée à la priorité','« Je choisis le kit à 53 € » est une affirmation. « Il reste sous notre plafond de 55 €, est prêt avant samedi et évite le trajet demandé par l’emprunt » relie trois faits à la décision. « Il coûte 53 € » seul ne démontre ni sa disponibilité ni son intérêt.'),
+ b('Formule une décision conditionnelle','Si le kit n’est plus confirmé pour vendredi, garde l’emprunt comme solution de repli. Si aucun moyen de déplacement n’est disponible, vérifie d’autres possibilités : l’ancien premier choix n’est plus garanti et l’emprunt ne convient pas automatiquement.')
+];
+const synthesesEditorial=[
+ {alt:'Le schéma relie un besoin à des agents et aux biens ou services qui permettent d’y répondre, puis à leurs critères de classement.',points:[
+  b('Identifier le besoin','Le but est de se déplacer ; acheter un vélo n’est qu’une des réponses possibles.'),
+  b('Reconnaître les agents','Un ménage choisit un moyen ; une société peut vendre un vélo ou une réparation ; une commune peut prêter un vélo sans paiement. On classe ces agents par fonction principale.'),
+  b('Classer ce que l’on obtient','Le vélo acheté est un bien durable marchand. Le réglage payé est un service marchand. Le prêt gratuit de la commune est un service non marchand.')]},
+ {alt:'Une cuve de 80 litres ne suffit pas à deux usages de 50 et 45 litres. Quatre familles de contraintes entourent l’exemple.',points:[
+  b('Ressources disponibles → usages souhaités','Une cuve contient 80 L ; deux arrosages demandent 50 et 45 L. Il manque 15 L, même sans paiement. Il faut ajuster les usages au volume disponible.'),
+  b('Repérer quatre contraintes','Revenu : budget ; temps : créneau ou durée ; espace : surface ou places ; information : prix, taille ou disponibilité à confirmer.'),
+  b('Vérifier chaque limite','Un présentoir à 42 € respecte un budget de 60 €, mais ses 7 m² ne tiennent pas sur 6 m².')]},
+ {alt:'La méthode relie besoin et objectif à la vérification des contraintes, puis distingue option impossible, option à vérifier et choix justifié.',points:[
+  b('1 · Définis la priorité','Quel besoin l’agent cherche-t-il à satisfaire ? À quel résultat donne-t-il la priorité ?'),
+  b('2 · Filtre les options','Écarte une option qui dépasse une limite. Si une donnée manque, demande-la : l’option reste à vérifier.'),
+  b('3 · Compare les options faisables','Identifie leur avantage pour l’objectif. Un emprunt peut préserver le budget ; un retrait sur place peut éviter un trajet.'),
+  b('4 · Décide avec une preuve','Formule ton choix, cite la donnée pertinente et explique pourquoi elle soutient le choix. Indique, s’il y a lieu, ce qui ferait changer la décision.')]}
+];
+syntheses.forEach((value,i)=>Object.assign(value,synthesesEditorial[i]));
+
+const challengeBanks=[
+ [
+  ['reperage','Dans « prendre le bus pour aller en cours », quel est le besoin ?',['Posséder un bus','Se rendre au lycée','Acheter un ticket'],1,'Se rendre au lycée est le but ; le bus et son ticket sont des moyens.'],
+  ['association','Quel couple distingue correctement besoin et moyen ?',['Se nourrir / préparer un sandwich','Acheter un vélo / se déplacer','Prendre le bus / être à l’heure'],0,'Se nourrir est le besoin ; le sandwich est une réponse.'],
+  ['situation','Yanis ne peut pas marcher demain. Son besoin de déplacement disparaît-il ?',['Oui, car la marche était son seul besoin.','Non, c’est un moyen qui disparaît, pas le but.','Non, mais prendre ce bus devient en soi son besoin.'],1,'Si le cours a toujours lieu, il doit encore rejoindre le lycée. Il peut chercher un moyen différent.'],
+  ['preuve','Yanis a 30 minutes et 2 €. Quel constat explique pourquoi le bus devient pertinent s’il doit aussi déposer un dossier sur place ?',['La marche coûte moins cher, quel que soit le délai.','Le bus devient le seul moyen de déplacement habituel de Yanis.','Le bus laisse 15 minutes pour le dossier, contre 5 à pied.'],2,'C’est la marge de temps qui change l’avantage relatif du bus, pas le besoin de se déplacer.']
+ ],
+ [
+  ['reperage','Quel groupe correspond à une banque qui prête ?',['Ménages','Sociétés non financières','Sociétés financières'],2,'Prêter et fournir des services financiers sont des activités du secteur financier.'],
+  ['association','Une commune organise une bibliothèque municipale. Quel groupe ?',['Administrations publiques','ISBLSM','Sociétés non financières'],0,'La commune fait partie des administrations publiques. Le fait de prêter des livres n’en fait ni une association ni une entreprise.'],
+  ['situation','Une association privée non marchande accompagne gratuitement les familles. Quel groupe ?',['Ménages','ISBLSM','Administrations publiques'],1,'Elle fournit surtout un service non marchand aux ménages et n’est pas administrée par la mairie.'],
+  ['preuve','Quel cas relève du reste du monde du point de vue français ?',['Un atelier résident en France qui achète à l’étranger','Un ménage résident en France de nationalité suisse','Un fabricant établi au Portugal qui livre un client français'],2,'Le fabricant est non résident et a une relation économique avec un résident. La nationalité ou un achat à l’étranger ne suffisent pas à changer le groupe d’un résident.']
+ ],
+ [
+  ['reperage','Quel exemple est une prestation ?',['Un antivol neuf','Un réglage des freins','Un pneu neuf'],1,'Le réglage est une intervention réalisée pour toi.'],
+  ['association','Lequel est un bien non durable ?',['Un tabouret','Un ordinateur','Une baguette'],2,'La baguette est consommée rapidement. Les deux autres biens s’utilisent de façon répétée.'],
+  ['situation','Une médiathèque municipale prête gratuitement un livre. Que reçoit l’usager dans cette opération ?',['Un service non marchand de prêt','Un bien marchand vendu','Un service marchand vendu'],0,'Il bénéficie d’une prestation de prêt et n’achète pas le livre.'],
+  ['preuve','Un coiffeur vend une coupe au tarif affiché. Quel classement est justifié ?',['Bien durable, car le résultat tient plusieurs semaines.','Service marchand, car le travail du coiffeur est vendu au tarif habituel.','Service non marchand, car le client ne repart pas avec un objet neuf.'],1,'L’absence d’objet est un indice de service, pas de gratuité. La coupe est bien une prestation vendue.']
+ ],
+ [
+  ['reperage','Le présentoir occupe 7 m² ; le stand en offre 6. Quelle limite bloque ?',['L’information','L’espace','Le revenu'],1,'Il manque 1 m², même si les autres ressources suffisent.'],
+  ['association','Un atelier gratuit dure 70 min. Tu disposes de 50 min. Quelle contrainte ?',['Le temps','Le revenu','L’espace'],0,'La durée est incompatible avec le temps disponible, même sans prix.'],
+  ['situation','Le prix de livraison n’est pas connu. Quelle limite te gêne ?',['Le temps : la livraison prend déjà trop de temps.','Le revenu : le prix total dépasse le budget à coup sûr.','L’information : les frais manquent pour calculer le coût total.'],2,'Le prix inconnu ne prouve pas un dépassement : il empêche de le vérifier.'],
+  ['preuve','Une cuve gratuite contient 80 L. Deux arrosages demandent 50 L et 45 L. Quelle preuve montre que l’eau est rare ici ?',['Chaque arrosage est faisable seul ; on peut donc faire les deux.','Les arrosages demandent 95 L ensemble : il manque 15 L.','Il reste 30 L après le premier arrosage : l’eau n’est donc pas rare.'],1,'Le besoin total se compare au stock total. Les 30 L restants ne suffisent pas pour le deuxième arrosage de 45 L.']
+ ],
+ [
+  ['ordre','Quel ordre aide à décider ?',['Choisir le moins cher, contrôler le temps, formuler l’objectif','Lister les contraintes, repérer les options possibles, les comparer','Choisir l’option préférée, puis contrôler le budget sans revenir sur le choix'],1,'Il faut d’abord vérifier que les possibilités respectent toutes les limites.'],
+  ['association','Pourquoi écarter le kit à 39 € ?',['Il arrive après le moment où le matériel est nécessaire.','Il ne laisse pas de marge dans le budget de 55 €.','Un achat est forcément moins adapté qu’un emprunt.'],0,'Il est abordable, mais le délai n’est pas respecté. Il reste même 16 € de budget.'],
+  ['situation','Deux options sont possibles ; l’une économise de l’argent, l’autre du temps. Que faut-il préciser ?',['La comparaison des prix, sans se demander si gagner du temps est important.','La préférence du vendeur entre les deux solutions.','La priorité qui guide le choix de l’agent.'],2,'Les deux options sont réalisables : c’est la priorité qui permet de les départager.'],
+  ['preuve','Le prix du kit à 53 € ne change pas, mais sa disponibilité vendredi n’est plus confirmée. Quelle décision est prudente ?',['L’acheter, car respecter le budget prouve qu’il sera prêt.','Vérifier sa disponibilité avant de s’engager et garder l’emprunt comme option.','Écarter l’emprunt aussi, même s’il reste disponible aux mêmes conditions.'],1,'L’incertitude ne porte que sur la disponibilité du kit. Garder un repli possible évite de confondre prix et délai.']
+ ]
+];
+const defisLegacy=Object.freeze(Object.fromEntries(lecons.map(({id,defis})=>[id,defis])));
+lecons.forEach((value,i)=>value.defis=challengeBanks[i].map(([format,...row])=>({...d(...row),format})));
+
+const flashEditorial={
+ 1:['Besoin ou moyen : « prendre le bus » ?','Un moyen : le besoin est de se déplacer.','Si le bus ne circule pas, le besoin reste et l’on cherche une autre solution.'],
+ 4:['Comment reconnaître une société financière ?','Son activité principale est de fournir des services financiers.','Une banque fournit un crédit ; une menuiserie vend un meuble.'],
+ 5:['Association ou mairie : quel indice permet de trancher ?','Identifie l’organisateur. La gratuité ne suffit pas à classer un agent.','Permanence de la commune : administration publique ; permanence d’une association indépendante à but non lucratif : ISBLSM.'],
+ 8:['Prêt gratuit d’une tablette : bien ou service ?','Un service de prêt ; la tablette reste la propriété de la bibliothèque.','Une tablette achetée est au contraire un bien durable.'],
+ 10:['Quelles contraintes faut-il repérer ?','Revenu, temps, espace, information.','Une marge sur le budget ne compense pas une durée de montage excessive.'],
+ 11:['Une donnée manque : peut-on déclarer l’option irréalisable ?','Non, le manque d’information empêche de conclure.','Demande le montant de la livraison avant de vérifier le budget total.'],
+ 14:['Quelle formule aide à justifier un choix ?','Un choix + une preuve du dossier + le lien entre les deux.','« Le kit est prêt vendredi et reste sous 55 € : il répond au budget et au délai. »']
+};
+Object.entries(flashEditorial).forEach(([i,[recto,verso,exemple]])=>Object.assign(cartes[i],{recto,verso,exemple}));
+
+const quizLegacy=Object.freeze(questions.map(q=>Object.freeze({...q,options:Object.freeze([...q.options])})));
+const quizQcm=[
+ ['Farah envisage le tram pour rejoindre son entraînement. Quel est son besoin ?',['Se déplacer jusqu’au gymnase','Choisir entre un ticket et un abonnement','Acheter un titre de transport','Prendre le tram plutôt que le bus'],0,'Se déplacer est le but. Le tram, le ticket et l’abonnement sont des moyens ou des modalités.'],
+ ['Quelles deux options répondent directement au même besoin de transmettre une information à distance ?',['Enregistrer une information pour soi et l’envoyer à quelqu’un','Consulter le prix d’un billet et le réserver','Appeler une personne et lui envoyer un message','Se rendre à la mairie et y retirer un dossier'],2,'L’appel et le message transmettent l’information à une autre personne. Enregistrer pour soi ne la transmet pas.'],
+ ['Un élève dit : « Je cherche à me protéger du froid ; je pourrais emprunter un manteau. » Que désigne « se protéger du froid » ?',['La solution matérielle retenue','Le besoin à satisfaire','La décision d’emprunter','Le critère de prix de la solution'],1,'Se protéger est la finalité. Le manteau est le moyen ; l’emprunt, la façon d’en disposer.'],
+ ['À 7 h 30, marcher est possible pour Yanis, qui est à 25 min du lycée. Léa est à 40 min à pied. Tous deux doivent arriver à 8 h. Qu’est-ce qui peut expliquer des choix différents ?',['Ils n’ont pas le même besoin puisqu’ils habitent à des distances différentes.','Leur heure d’arrivée commune rend les mêmes moyens possibles pour chacun.','Comme la marche ne coûte rien, elle respecte le délai pour chacun.','La durée demandée par la marche n’est pas compatible avec le délai pour Léa.'],3,'Yanis dispose des 25 min nécessaires ; Léa n’a pas les 40 min nécessaires. Même objectif, contraintes différentes.'],
+ ['Quelle est la fonction principale d’une société d’assurance ?',['Aider les ménages par des prestations non marchandes','Fournir un service financier de couverture des risques','Produire un bien matériel contre une prime','Redistribuer les prélèvements obligatoires'],1,'Une assurance vend une couverture contre les risques : c’est un service financier, pas un bien matériel ni une prestation publique.'],
+ ['Un collège public prête gratuitement des manuels aux élèves. À quel groupe appartient l’organisme qui rend ce service ?',['ISBLSM, parce que les élèves ne paient pas le prêt','Ménages, parce qu’ils sont bénéficiaires du prêt','Sociétés non financières, parce que les manuels sont des biens','Administrations publiques, parce que le service est organisé par un établissement public'],3,'On identifie celui qui fournit le service. Sa gratuité n’en fait pas une association et le bénéficiaire n’est pas le fournisseur.'],
+ ['Quel organisme relève des ISBLSM dans les cas décrits ?',['Une association indépendante qui offre un soutien aux familles, financé par des dons','Une commune qui organise une permanence gratuite','Une société qui vend aux familles des séances de soutien au tarif habituel','Une banque qui gère les paiements des familles'],0,'L’association indépendante fournit un service privé non marchand aux ménages ; la commune relève des administrations publiques.'],
+ ['Du point de vue français, qui relève du reste du monde ?',['Un atelier résident en France qui commande en Belgique','Une étudiante suisse résidente en France qui achète en France','Un fournisseur non résident en France qui livre un client résident','Une société résidente en France dont un associé est étranger'],2,'La résidence économique est le critère, pas la nationalité ou la propriété seule.'],
+ ['Dans une boutique de vélos, quel exemple est un service marchand ?',['Le prix d’un vélo d’occasion acheté par le client','La remise gratuite d’une notice à tous les visiteurs','La vente d’une pompe à vélo','Le réglage des freins facturé au tarif habituel'],3,'Le réglage est une prestation fournie contre un prix économiquement significatif. Les ventes du vélo et de la pompe portent sur des biens.'],
+ ['Une table est utilisée plusieurs années et une baguette est consommée dans la journée. Quel classement est correct ?',['La table est un bien durable ; la baguette, un bien non durable.','La baguette est durable parce qu’il faut en acheter régulièrement.','Les deux biens sont durables, puisqu’ils sont vendus.','Les deux biens sont non durables, puisqu’ils finissent par s’user.'],0,'C’est la durée d’utilisation de chaque bien qui compte, pas la fréquence de l’achat, le fait de payer, ni l’usure éventuelle.'],
+ ['Un atelier municipal est gratuit pour les participants. Quel indice montre qu’il mobilise des ressources coûteuses ?',['Il bénéficie à des personnes qui auraient aussi pu rester chez elles.','Une séance ressemble à celle proposée par une entreprise.','Les locaux sont chauffés et l’animateur est rémunéré.','Le nombre de visiteurs est limité à quinze par séance.'],2,'Le chauffage et la rémunération sont des coûts. La jauge limite l’accès, mais ne mesure pas directement ce coût.'],
+ ['Un magasin vend une ampoule, propose sa pose et facture parfois un contrôle électrique. Quel élément est un bien ?',['La pose de l’ampoule','L’ampoule remise au client','Le contrôle électrique','Le diagnostic réalisé avant l’installation'],1,'L’ampoule est un objet. Les trois autres éléments sont des travaux réalisés pour le client.'],
+ ['Une salle pourrait accueillir les groupes, mais on dispose de 10 tables alors qu’il en faudrait 14 simultanément. Quelle limite bloque ici ?',['La quantité de mobilier disponible','L’espace total de la salle','La durée de la séance','Le tarif de location'],0,'La salle peut accueillir les groupes ; ce sont les quatre tables manquantes qui empêchent l’organisation prévue.'],
+ ['Un présentoir coûte 42 €, prend 30 min et occupe 5 m² ; le club a 40 €, 45 min et 6 m². Quelle contrainte bloque le projet ?',['L’espace','Le temps','Le budget','L’information sur le prix'],2,'Seul le prix dépasse une limite : il manque 2 €. Le prix est connu et les autres contraintes sont respectées.'],
+ ['Les dimensions du présentoir sont connues, mais celles du stand n’ont pas été communiquées. Qu’est-ce qui empêche de conclure pour l’instant ?',['On sait déjà que le stand est trop petit.','Il manque une information pour vérifier la surface disponible.','Le montage dépasse la durée disponible.','Le revenu est insuffisant puisque la surface n’est pas connue.'],1,'Le manque d’information empêche de conclure que l’espace est insuffisant aussi bien que de confirmer qu’il suffit.'],
+ ['Un fabricant reçoit 60 demandes d’affiches ; il a 45 feuilles, une par affiche, sans réapprovisionnement immédiat. Pourquoi doit-il ajuster ou prioriser les demandes ?',['Il peut traiter toutes les demandes en modifiant seulement leur ordre.','Deux demandes portant sur la même quantité peuvent être servies avec la même feuille.','Tant que le prix de la feuille est inchangé, la quantité ne limite pas la production.','La quantité disponible ne permet pas de réaliser les 60 affiches demandées.'],3,'La quantité bloque : 45 feuilles permettent 45 affiches, soit 15 de moins que les demandes. Un changement d’ordre ne crée pas de feuilles.'],
+ ['Tu as 30 € au maximum et 50 min avant ton rendez-vous. Quelle option respecte les deux limites ?',['A : 32 €, 30 min','B : 27 €, 40 min','C : 22 €, 70 min','D : 31 €, 55 min'],1,'B respecte budget et durée. A dépasse le budget ; C dépasse le délai ; D dépasse les deux.'],
+ ['A coûte 15 € et prend 45 min ; B coûte 20 € et prend 20 min. Les deux sont faisables. Quelle recommandation répond à la priorité annoncée : gagner du temps ?',['A : elle est moins chère de 5 €.','A : elle profite d’un délai de 45 min.','B : elle est la moins coûteuse des deux.','B : elle libère 25 min par rapport à A.'],3,'Les deux options sont faisables. Seule la dernière proposition choisit l’option rapide et le justifie avec une différence exacte.'],
+ ['Tu dois t’entraîner aujourd’hui. Ton budget est 30 € ; une place coûte 24 € et est disponible aujourd’hui. Quelle phrase justifie le choix à la fois par l’objectif et par une contrainte ?',['Je prends la place : elle est disponible aujourd’hui et ses 24 € restent sous mon plafond de 30 €.','Je prends la place : elle coûte 24 €, sans vérifier si je peux m’entraîner aujourd’hui.','Je prends la place : elle est disponible aujourd’hui, donc son prix n’a pas d’importance.','Je prends la place : en gardant 24 € sur 30 €, j’ai une marge de 24 €.'],0,'La première phrase relie la disponibilité à l’objectif et le prix au budget. La marge réelle serait 6 €, pas 24 €.'],
+ ['Une salle gratuite n’est pas disponible pour l’unique créneau où tout le groupe est présent. Que faire ?',['Confirmer cette salle, puis déplacer le groupe même si ce créneau ne peut pas changer.','Écarter toutes les salles payantes même si le budget le permet.','Écarter la salle gratuite pour ce créneau et comparer les autres salles disponibles.','Choisir la salle la moins chère avant de vérifier son créneau.'],2,'La disponibilité horaire est une contrainte indépendante du prix. On compare ensuite les options compatibles.']
+];
+const quizVf=[
+ ['Nora peut emprunter ou acheter des chaussures de sport adaptées. Dans ce cas, acheter une marque précise est le besoin à satisfaire.',false,'Le besoin est de se chausser pour le sport. Emprunter ou acheter des chaussures adaptées sont deux moyens.'],
+ ['Un élève peut satisfaire le même besoin de déplacement à pied ou à vélo, si les deux moyens lui permettent d’arriver à temps.',true,'Le but peut être identique même si le moyen change.'],
+ ['Si le départ d’un train est imminent, arriver à la gare peut devenir plus urgent sans que le besoin de déplacement change.',true,'Le contexte modifie la priorité ; il ne transforme pas le moyen de déplacement en besoin.'],
+ ['Une personne salariée qui achète des aliments reste classée parmi les ménages du point de vue de la consommation.',true,'Une personne peut participer à l’économie de plusieurs façons. Acheter pour sa consommation relève des ménages.'],
+ ['Une menuiserie qui vend du mobilier à une banque devient une société financière parce que son client est une banque.',false,'La menuiserie reste une société non financière : on regarde sa fonction, pas celle du client.'],
+ ['Une association établie à l’étranger qui rend un service à des résidents relève du reste du monde du point de vue français.',true,'Le classement repose sur la résidence économique de l’organisation dans cette relation avec la France.'],
+ ['Une coupe se classe comme un bien durable dès lors que le résultat reste visible plusieurs semaines.',false,'La coupe vendue est une prestation. Le temps pendant lequel on voit son résultat ne la rend pas matérielle.'],
+ ['Un vélo utilisé plusieurs années est un bien durable, qu’il soit neuf ou acheté d’occasion.',true,'La durée d’utilisation est le critère ; le fait qu’il ait été vendu d’occasion ne change pas sa nature.'],
+ ['Quand la médiathèque prête un livre sans paiement, le prêt peut avoir un coût même s’il est gratuit pour l’usager.',true,'Les agents, les locaux et le matériel restent nécessaires.'],
+ ['Quinze places sont gratuites pour vingt participants intéressés. La gratuité empêche de parler de rareté dans cette situation.',false,'Le nombre de places est inférieur au nombre de personnes intéressées : une ressource peut être rare sans prix.'],
+ ['Si le prêteur n’a pas confirmé le retrait pour vendredi, l’information sur la disponibilité manque encore.',true,'Il faut obtenir la confirmation avant de considérer la solution comme acquise.'],
+ ['Un atelier gratuit dure 70 min, dans un créneau de 50 min. L’absence de dépense suffit à rendre ce choix réalisable.',false,'La durée dépasse le créneau de 20 min ; respecter le budget ne suffit pas.'],
+ ['Réserver la même salle en même temps pour deux ateliers incompatibles résout l’arbitrage entre eux.',false,'Il faut retenir un usage, trouver une autre salle ou déplacer un atelier.'],
+ ['Deux choix possibles peuvent être justifiés différemment si l’un privilégie le temps et l’autre préserve le budget.',true,'Des priorités différentes peuvent conduire à deux choix cohérents dès lors que les contraintes sont respectées.'],
+ ['« Cette formule coûte 46 € » suffit à justifier qu’elle est compatible avec le budget et prête dans le délai.',false,'Il faut comparer 46 € au plafond et vérifier une donnée de durée ou de disponibilité.']
+];
+if(quizQcm.length!==20||quizVf.length!==15)throw new Error('Banque 5.1 incomplète.');
+const quizV51=quizLegacy.map((q,i)=>{
+ const [enonce,options,reponse,explication]=i<20?quizQcm[i]:[quizVf[i-20][0],['Vrai','Faux'],quizVf[i-20][1]?0:1,quizVf[i-20][2]];
+ if(reponse!==q.reponse)throw new Error('Indice modifié : '+q.id);
+ return {...q,id:q.id+'-v51',legacyId:q.id,enonce,options,reponse,explication};
+});
+atelierAEI.context=[
+ 'Le club Sonothèque présente ses podcasts samedi. Il veut ouvrir une cabine d’écoute dès l’accueil des visiteurs : il lui faut au moins deux postes utilisables en même temps. Le club dispose de 48 € pour le matériel. L’équipe ne peut monter et tester les casques que le vendredi, pendant 40 minutes.',
+ 'Un commerce propose un pack prêt à poser ; la maison de quartier peut prêter trois casques à condition de confirmer sa réservation ; une troisième formule consiste à adapter des écouteurs déjà disponibles. Le club ne peut retenir qu’une formule. Une troisième place serait utile, mais elle n’est pas prioritaire par rapport à l’ouverture samedi matin.',
+ 'Tu conseilles l’équipe avant la fermeture du commerce vendredi. La maison de quartier n’a pas encore répondu. Distingue ce qu’on sait déjà, ce qui doit être vérifié et la solution que tu retiendrais si la réponse n’arrive pas à temps.'
+];
+atelierAEI.document.headers=['Solution','Dépense','Montage et essai','Postes','Samedi matin'];
+atelierAEI.document.note='Cas et données fictifs. L’installation inclut un essai d’écoute. Les options ne sont pas cumulables. Les 18 € du prêt couvrent le transport et les accessoires, pas la location des casques.';
+atelierAEI.problem='Quelle solution recommandes-tu pour garantir deux postes samedi ? Explique ce qui pourrait te faire changer de décision et appuie-toi sur les données du dossier.';
+atelierAEI.models=[
+ 'Je recommande le pack prêt à poser si le club doit décider avant de recevoir une confirmation du prêt.',
+ 'Il faut vérifier séparément le coût, le temps de préparation, le nombre de postes et la disponibilité. L’adaptation dépasse le créneau. Le prêt répondrait au besoin en mobilisant moins d’argent et offrirait un troisième poste ; sans confirmation, il ne garantit pas l’ouverture. Le pack confirmé constitue alors la solution de repli.',
+ 'Le pack offre 2 postes ; 46 € restent sous 48 € et 20 min sous 40 min. Les écouteurs dépassent le créneau de 10 min (50 contre 40). Si le prêt de 3 casques est confirmé à temps, ses 18 € et ses 35 min rendent ce choix possible et permettent de conserver 30 € du budget.'
+];
+atelierAEI.criteria=[
+ 'J’affirme une décision et précise dans quelle situation elle vaut.',
+ 'Je compare les options et distingue une contrainte dépassée d’une information manquante.',
+ 'Je relie au moins deux données exactes à la faisabilité ou à la priorité.'
+];
+
+  window.EV5Content={lecons,syntheses,cartes,questions:quizV51,quizLegacy,defisLegacy,atelierAEI};
 })();
