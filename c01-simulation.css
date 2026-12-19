@@ -106,3 +106,43 @@
 .fab-twoplans{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.fab *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* V5.2 — Atlas M003. The coordinate space is the full, uncropped source. */
+.fab .fab-hero{min-height:0;background:#112c45;border-bottom:0}
+.fab .fab-hero:before{display:none}
+.fab-campus{padding:clamp(.65rem,2.4cqw,1.45rem);background:#e8eff2;border-bottom:1px solid #c5d5df}
+.fab-map-caption{display:flex;align-items:baseline;gap:.22rem 1rem;flex-wrap:wrap;margin:0 0 .58rem;color:var(--fn);font-size:.9rem}
+.fab-map-caption strong{font-size:1.04rem}
+.fab-map,.fab-room,.fab-compare-scene{position:relative;isolation:isolate;aspect-ratio:1672/941;background:#c3d6e0;overflow:hidden;border-radius:.72rem}
+.fab .fab-map{max-width:980px;margin-inline:auto;box-shadow:0 .2rem .65rem #102a4233}
+.fab-backdrop{width:100%;height:100%;object-fit:fill;display:block}
+.fab .fab-hotspot{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);min-height:44px;margin:0;padding:0;display:grid;place-items:center;outline-offset:-3px;border:2px solid transparent;border-radius:.55rem;background:transparent;color:#fff;z-index:1}
+.fab .fab-hotspot:is(:hover,[aria-pressed=true]){background:#102c4320;color:white;border:2px dashed #fff8;box-shadow:inset 0 0 0 1px #16364c}
+.fab .fab-hotspot:focus-visible{outline:3px solid #fecc76;box-shadow:inset 0 0 0 5px #16364c;z-index:2}
+.fab-pin{min-width:0;max-width:100%;display:flex;align-items:center;gap:.42rem;padding:.38rem .57rem;background:#102e48;color:#fff;border:2px solid #fff;border-radius:999px;box-shadow:0 .2rem .44rem #0a233c70;font-size:clamp(.72rem,1.5cqw,.95rem);line-height:1.15;text-align:center}
+.fab-pin b,.fab-map-key b{display:grid;place-items:center;width:1.4rem;aspect-ratio:1;border-radius:50%;background:#c9e6ef;color:#143249;flex:none}
+.fab [aria-pressed=true] .fab-pin{background:#214e49;border-color:#ffe0a6}
+.fab [aria-pressed=true] .fab-pin b{background:#ffe0a6}
+.fab-map-key{display:none}
+.fab-scene{margin:.65rem 0 1rem;padding:.52rem;border:1px solid #c1d0d9;background:#fff;border-radius:.9rem}
+.fab-scene figcaption{padding:.52rem .22rem .09rem;font-size:.88rem;color:#28465a}
+.fab-room{max-width:850px;margin-inline:auto}
+.fab-sprite{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);z-index:var(--z);object-fit:fill;pointer-events:none}
+.fab-compare-scene{margin:.55rem 0}
+.fab-atlas-examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.fab-atlas-examples figure{margin:0;min-width:0}
+.fab-atlas-examples img{display:block;width:100%;height:auto;border-radius:.55rem}
+.fab-atlas-examples figcaption{padding:.25rem;font-size:.87rem}
+@container(max-width:540px){
+ .fab .fab-hotspot{min-width:44px}
+ .fab-pin{padding:.21rem}
+ .fab-pin span{display:none}
+ .fab-map-key{display:grid;list-style:none;padding:0;margin:.66rem 0 0;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;font-size:.8rem;font-weight:650;line-height:1.23}
+ .fab-map-key li{display:flex;align-items:center;gap:.3rem}
+ .fab-map-key b{width:1.1rem}
+}
+@container(max-width:340px){.fab-map-key{gap:.15rem;font-size:.74rem}.fab-map-key li{gap:.19rem}.fab-atlas-examples{grid-template-columns:1fr}}
+@container(max-width:550px){
+ .fab .fab-twoplans dl{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .fab .fab-twoplans dl dd{white-space:normal;line-height:1.28;overflow-wrap:normal}
+}

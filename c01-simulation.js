@@ -5,6 +5,7 @@ const scenarios=[
  {title:'Un kiosque pour la semaine culturelle',brief:'Ton équipe dispose d’un seul emplacement. Compose un kiosque utile à ses visiteurs.',limits:[125,100,6],shock:[125,70,6],news:'Le montage commence avec 30 minutes de retard. Il reste 70 minutes.',options:[['Exposition photo',35,30,3,'Les visiteurs parcourent un récit en images.'],['Atelier affiche',55,40,3,'Un petit groupe peut produire une affiche.'],['Coin écoute',45,30,2,'On peut écouter des extraits au casque.'],['Rencontre courte',25,45,2,'Le public peut interroger un intervenant.'],['Fiches à emporter',40,20,1,'La découverte peut continuer après la visite.']]},
  {title:'Réaménager la salle commune',brief:'Tu représentes les usagers d’une petite salle commune. Tu ne peux pas tout installer : choisis quel usage faciliter en priorité.',limits:[190,110,7],shock:[190,110,5],news:'Un accès doit rester libre. L’espace utilisable passe à 5 m².',options:[['Table de travail',75,35,3,'Quatre personnes peuvent travailler ensemble.'],['Deux fauteuils',60,25,3,'Deux personnes peuvent lire ou se reposer.'],['Rangement mural',50,45,1,'Le matériel est rangé et accessible.'],['Point d’information',30,20,1,'Les usagers trouvent les activités proposées.'],['Espace discussion',85,40,4,'Un groupe peut discuter sans déplacer les meubles.']]}
 ];
+const atlas={"assets":[{"file":"c01-fabrique-lycee.png","width":1672,"height":941,"alpha":false,"alt":"Cour d’un lycée moderne, hall d’accueil à gauche, kiosque culturel au centre, foyer vitré à droite."},{"file":"c01-salle-commune-fond.png","width":1672,"height":941,"alpha":false,"alt":"Salle commune vide, parquet, mur clair et grandes baies vitrées à gauche."},{"file":"c01-salle-table.png","width":1536,"height":1024,"alpha":true,"alt":"Table de travail en bois avec quatre chaises bleu marine."},{"file":"c01-salle-fauteuils.png","width":1535,"height":1025,"alpha":true,"alt":"Deux fauteuils de repos, bleu pétrole et ocre."},{"file":"c01-salle-rangement.png","width":2172,"height":724,"alpha":true,"alt":"Rangement mural en bois avec trois compartiments."},{"file":"c01-salle-etat-initial.png","width":1672,"height":941,"alpha":false,"alt":"Salle commune avec table de travail et deux fauteuils, sans rangement mural."},{"file":"c01-salle-etat-adapte.png","width":1672,"height":941,"alpha":false,"alt":"Même salle avec table de travail et rangement mural, sans fauteuils."},{"file":"c01-portes-ouvertes-fond.png","alt":"Hall vitré du lycée, vide, baigné de lumière et ouvert sur la cour."},{"file":"c01-kiosque-fond.png","alt":"Kiosque en bois vide sous un préau vitré, dans la cour du lycée."}],"hotspots":[{"id":"portes-ouvertes","label":"Portes ouvertes","x":0.02,"y":0.37,"w":0.31,"h":0.48},{"id":"kiosque-culturel","label":"Kiosque culturel","x":0.42,"y":0.45,"w":0.24,"h":0.34},{"id":"salle-commune","label":"Salle commune","x":0.67,"y":0.28,"w":0.32,"h":0.49}],"placements":[{"id":"table","label":"Table de travail","file":"c01-salle-table.png","x":0.26,"y":0.44,"w":0.39,"h":0.461977,"anchor":"top-left","z":2,"budget":75,"time":35,"space":3},{"id":"fauteuils","label":"Deux fauteuils","file":"c01-salle-fauteuils.png","x":0.65,"y":0.49,"w":0.32,"h":0.379675,"anchor":"top-left","z":2,"budget":60,"time":25,"space":3},{"id":"rangement","label":"Rangement mural","file":"c01-salle-rangement.png","x":0.58,"y":0.29,"w":0.34,"h":0.201374,"anchor":"top-left","z":1,"budget":50,"time":45,"space":1}],"states":[{"id":"initial","selection":["table","fauteuils"],"budget":135,"time":60,"space":6},{"id":"adapte","selection":["table","rangement"],"budget":125,"time":80,"space":4}]};
 const labels=['Budget','Temps','Espace'], units=['€','min','m²'];
 const notes=['Dépenses du plan','Minutes de préparation','Surface mobilisée'];
 const stems=['Portes ouvertes','Kiosque culturel','Salle commune'];
@@ -21,11 +22,16 @@ function mount(root,{state={},save=()=>{}}={}){
  let s=scenarios[index],r=round();
  root.innerHTML=`<section class="fab" aria-label="La Fabrique des choix">
  <header class="fab-hero"><div class="fab-hero-copy"><p class="fab-kicker">ÉDUVISION · ATELIER DE DÉCISION</p><h2>La Fabrique des choix</h2><p>Tu ne peux pas tout faire. Construis un plan, teste un imprévu et compare les deux décisions.</p></div></header>
- <nav aria-label="Choisir une situation" class="fab-tabs"></nav>
+ <nav aria-label="Choisir une situation sur la carte du lycée" class="fab-campus">
+   <p class="fab-map-caption"><strong>Explore le lycée</strong><span>Choisis un lieu sur la carte pour démarrer ou reprendre une mission.</span></p>
+   <div class="fab-map"></div>
+   <ol class="fab-map-key" aria-hidden="true">${stems.map((name,i)=>`<li><b>${i+1}</b> ${esc(name)}</li>`).join('')}</ol>
+ </nav>
  <div class="fab-body">
  <div class="fab-intro"><p class="fab-kicker" data-stage></p><h3 data-title tabindex="-1"></h3><p data-brief></p></div>
  <ol class="fab-steps" aria-label="Étapes de l’atelier"><li data-step="1"><span>1</span> Construire</li><li data-step="2"><span>2</span> Faire face à l’imprévu</li><li data-step="3"><span>3</span> Comparer</li></ol>
  <p data-change class="fab-change" hidden></p>
+ <figure class="fab-scene"><div class="fab-room"></div><figcaption></figcaption></figure>
  <div class="fab-work">
    <fieldset><legend>Actions à ta disposition</legend><p class="fab-explain">Coche une ou plusieurs actions, puis vérifie leurs effets.</p><div class="fab-options" data-options></div></fieldset>
    <div class="fab-controls"><h4>Les ressources de ton plan</h4><div class="fab-meters" data-meters></div></div>
@@ -33,6 +39,7 @@ function mount(root,{state={},save=()=>{}}={}){
  <div class="fab-feedback" role="status" aria-live="polite"></div>
  <div class="fab-reflect"><div class="fab-section-no" aria-hidden="true">✎</div><div class="fab-reflect-copy"><label for="fab-reason">Écris la raison de ton choix</label><p data-guide></p><textarea id="fab-reason" rows="3" maxlength="850" aria-describedby="fab-guide"></textarea><p class="fab-saved" role="status"></p><div class="fab-actions"><button type="button" class="fab-primary" data-keep>Enregistrer mon plan</button><button type="button" data-shock>Tester un changement</button><button type="button" data-reset>Recommencer cette situation</button></div></div></div>
  <section class="fab-comparison" data-comparison hidden><h4>Deux décisions à comparer</h4><p data-baseline></p><div class="fab-twoplans" data-plans></div></section>
+ <details class="fab-atlas-reference" hidden><summary>Voir deux aménagements illustrés</summary><p>Exemples comparés sous les contraintes de départ : 190 € · 110 min · 7 m². Ce ne sont ni les plans de ta mission ni les étapes de l’imprévu.</p><div class="fab-atlas-examples"></div></details>
  <details data-help><summary>Repères pour me relire</summary><ul><li>Mon plan respecte le budget, le temps et l’espace.</li><li>J’indique quelle priorité mon plan sert et une conséquence concrète.</li><li>Je relève une action écartée, sans dire que c’est forcément un mauvais choix.</li><li>Après l’imprévu, j’explique pourquoi j’ai modifié ou conservé mon plan.</li></ul></details>
  </div></section>`;
  const ui=root.querySelector('.fab'),get=x=>ui.querySelector(x);
@@ -43,10 +50,34 @@ function mount(root,{state={},save=()=>{}}={}){
  function limits(){return r.shock?s.shock:s.limits;}
  function selected(){return Array.isArray(r.selected)?[...new Set(r.selected.filter(k=>Number.isInteger(k)&&s.options[k]))]:[];}
  const validSel=arr=>Array.isArray(arr)?[...new Set(arr.filter(i=>Number.isInteger(i)&&s.options[i]))].sort((a,b)=>a-b):[];
+ const image=(file,alt,attrs='')=>`<img src="atlas/${file.replace(/\.png$/,'.webp')}" alt="${esc(alt)}" ${attrs}>`;
+ const altFor=file=>atlas.assets.find(a=>a.file===file)?.alt||'';
+ const dims=q=>['x','y','w','h'].map(k=>`--${k}:${q[k]*100}%`).join(';');
+ const backgrounds=['c01-portes-ouvertes-fond.png','c01-kiosque-fond.png','c01-salle-commune-fond.png'];
+ function sceneMarkup(sel,live=false){
+  const bg=backgrounds[index];
+  return image(bg,altFor(bg),'class="fab-backdrop"')+(index===2?atlas.placements.map((o,i)=>sel.includes(i)?image(o.file,altFor(o.file),`data-${live?'atlas':'example'}-object="${o.id}" class="fab-sprite" style="${dims(o)};--z:${o.z}"`):'').join(''):'');
+ }
+ const scene=get('.fab-room'), caption=get('.fab-scene figcaption');
+ let sceneKey='';
+ function drawScene(sel){
+   const key=index+':'+(index===2?sel.join(','):'');
+   if(sceneKey===key)return;
+   sceneKey=key;scene.innerHTML=sceneMarkup(sel,true);
+   const labelsHere=sel.filter(i=>i<3).map(i=>s.options[i][0]);
+   caption.textContent=index===2
+    ?(labelsHere.length?'Dans la salle : '+labelsHere.join(', ')+'. ':'Aucun équipement illustré sélectionné. ')+(sel.some(i=>i>=3)?'Certaines actions n’ont pas de calque ; leurs effets restent indiqués dans le plan.':'Coche ou décoche un équipement pour modifier la salle.')
+    :'Décor de la mission. Les effets des choix sont expliqués dans le plan ci-dessous.';
+ }
+ const map=get('.fab-map');
+ map.innerHTML=image('c01-fabrique-lycee.png',altFor('c01-fabrique-lycee.png'),'class="fab-backdrop"')+
+ atlas.hotspots.map((z,i)=>`<button type="button" class="fab-hotspot" data-scenario="${i}" aria-label="${esc(z.label)}" style="${dims(z)}"><span class="fab-pin"><b aria-hidden="true">${i+1}</b><span>${esc(z.label)}</span></span></button>`).join('');
+ get('.fab-atlas-examples').innerHTML=atlas.states.map(s=>{const file=`c01-salle-etat-${s.id}.png`;return `<figure>${image(file,altFor(file),'loading="lazy"')}<figcaption><strong>${s.selection.map(id=>atlas.placements.find(o=>o.id===id).label).map(esc).join(' + ')}</strong><br>${s.budget} € · ${s.time} min · ${s.space} m²</figcaption></figure>`}).join('');
  const matching=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
  function snapshot(phase,sel,limit,motive,kind){
    const used=totals(sel);
    return `<article><p class="fab-snapshot-flag">${esc(kind)}</p><h5>${esc(phase)}</h5>
+     ${index===2?`<div class="fab-compare-scene">${sceneMarkup(sel)}</div>`: ''}
      ${sel.length?`<ul class="fab-plan-actions">${sel.map(x=>`<li><strong>${esc(s.options[x][0])}</strong> : ${esc(s.options[x][4])}</li>`).join('')}</ul>`:'<p>Aucune action sélectionnée.</p>'}
      <dl aria-label="Utilisation des ressources">${labels.map((n,i)=>`<div><dt>${n}</dt><dd>${fmt(used[i],i)} / ${fmt(limit[i],i)}</dd></div>`).join('')}</dl>
      <p class="fab-quote"><strong>Ma justification</strong><br>${motive?esc(motive):'Pas encore renseignée.'}</p>
@@ -68,6 +99,7 @@ function mount(root,{state={},save=()=>{}}={}){
   get('[data-keep]').disabled=iOver>=0||!sel.length;
   // L’imprévu s’applique au plan confirmé, pas à une sélection de travail éventuellement modifiée.
   get('[data-shock]').hidden=!r.before||r.shock;
+  drawScene(sel);
   comparePlans(sel,cap);
  }
  function comparePlans(sel=selected(),cap=limits()){
@@ -79,13 +111,14 @@ function mount(root,{state={},save=()=>{}}={}){
    const storedAfter=r.after;
    const storedSel=validSel(storedAfter?.selected);
    const afterSaved=Boolean(storedAfter&&matching(storedSel,validSel(sel))&&r.draft.trim()===storedAfter.justification);
-   get('[data-baseline]').textContent=failures.length?'Le plan initial ne tient plus après l’imprévu : il dépasse '+failures.join(' et ')+'.':same?'Le plan initial tient encore dans les nouvelles limites. Le conserver est possible si ta priorité le justifie.':'Le plan initial restait réalisable. Indique pourquoi tu préfères maintenant une autre combinaison.';
+   get('[data-baseline]').textContent=failures.length?'Le plan initial ne tient plus après l’imprévu : dépassement : '+failures.join(' et ')+'.':same?'Le plan initial tient encore dans les nouvelles limites. Le conserver est possible si ta priorité le justifie.':'Le plan initial restait réalisable. Indique pourquoi tu préfères maintenant une autre combinaison.';
    get('[data-plans]').innerHTML=snapshot('Avant l’imprévu',initial,s.limits,r.before.justification,'01 · Plan enregistré')+snapshot('Après l’imprévu',sel,cap,r.draft,afterSaved?'02 · Plan enregistré':'02 · Brouillon en cours')+(storedAfter&&!afterSaved?`<details class="fab-archive"><summary>Voir ma dernière décision enregistrée après l’imprévu</summary>${snapshot('Dernier plan enregistré',storedSel,cap,storedAfter.justification,'Historique de cette situation')}</details>`:'');
   }
  }
  function render(){
   s=scenarios[index];r=round();r.selected=selected();
-  get('.fab-tabs').innerHTML=scenarios.map((_,i)=>`<button type="button" data-scenario="${i}" aria-pressed="${i===index}"><span class="fab-tab-n" aria-hidden="true">0${i+1}</span> ${stems[i]}</button>`).join('');
+  map.querySelectorAll('[data-scenario]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+  get('.fab-atlas-reference').hidden=index!==2;
   get('[data-title]').textContent=s.title;get('[data-brief]').textContent=s.brief;box.value=r.draft||'';
   announce.textContent='';
   get('[data-options]').innerHTML=s.options.map(([name,b,t,e,result],i)=>`<label class="fab-option"><input type="checkbox" value="${i}" ${r.selected.includes(i)?'checked':''}><span><strong>${esc(name)}</strong><small>${b} € · ${t} min · ${e} m²</small><span class="fab-effect">${esc(result)}</span></span></label>`).join('');
