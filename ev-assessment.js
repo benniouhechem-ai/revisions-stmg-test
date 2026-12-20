@@ -109,6 +109,7 @@ function mount(root,{data,state,save,open,target}){
  const pack=model(data);
  const pdfs={sujet:pack.assets?.subject||'evaluer-grand-rive-sujet.pdf',corrige:pack.assets?.correction||'evaluer-grand-rive-corrige.pdf'};
  const apercu=pack.assets?.preview||'evaluer-grand-rive-apercu.png';
+ const durationNote=pack.durationNote?'<p class="evas-duration-note">'+e(pack.durationNote)+'</p>':'';
  state.ev425??={};
  let a=state.ev425.assessment??=defaults();
  let consultation=false, print=false;
@@ -118,7 +119,7 @@ function mount(root,{data,state,save,open,target}){
  const qs=(s)=>root.querySelector(s);
  const qsa=(s)=>[...root.querySelectorAll(s)];
  function switchTo(phase){a.phase=phase;consultation=false;print=false;persist();render(true);}
- function criteria(q){return '<ul>'+q.criteria.map(c=>'<li><strong>'+fs(c.max)+' pt</strong> · '+e(c.label)+(c.partial?' '+e(c.partial):'')+' 0 si absent ou faux.</li>').join('')+'</ul>';}
+ function criteria(q){return '<ul>'+q.criteria.map(c=>'<li><strong>'+fs(c.max)+' pt</strong> · '+e(c.label)+(c.partial?(pack.durationNote?'<br><strong>Crédit partiel :</strong> ':' ')+e(c.partial):'')+' 0 si absent ou faux.</li>').join('')+'</ul>';}
  function sheet(kind){
   const corr=kind==='corrige';
   const heading=corr?'Correction intégrale':'Sujet intégral';
@@ -128,7 +129,7 @@ function mount(root,{data,state,save,open,target}){
   const table=(rows,title,caption)=>rows?'<div class="evas-tablewrap"><table>'+(title?'<caption>'+e(title)+'</caption>':'')+'<thead><tr>'+rows[0].map(x=>'<th scope="col">'+e(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.slice(1).map(r=>'<tr>'+r.map((x,j)=>j?'<td>'+e(x)+'</td>':'<th scope="row">'+e(x)+'</th>').join('')+'</tr>').join('')+'</tbody></table>'+(caption?'<p>'+e(caption)+'</p>':'')+'</div>':'';
   const paras=(texts=[])=>texts.map(x=>'<p>'+e(x)+'</p>').join('');
   const doc=d=>'<div class="evas-sheet-doc"><small>'+e(d.kind||'Document')+(d.source?' · '+e(d.source):'')+'</small>'+(d.lead?'<p><strong>'+e(d.lead)+'</strong></p>':'')+paras(d.paragraphs)+(d.body?'<p>'+e(d.body)+'</p>':'')+(d.quotes?'<div class="evas-sheet-quotes">'+d.quotes.map(([who,quote])=>'<blockquote><strong>'+e(who)+'</strong><p>'+e(quote)+'</p></blockquote>').join('')+'</div>':'')+(d.context?'<p>'+e(d.context)+'</p>':'')+chart(d)+table(d.extra_table,d.extra_table_title)+table(d.table,d.table_title,d.caption)+'</div>';
-  return '<section class="evas-card evas-sheet" aria-label="'+heading+'"><h3 tabindex="-1">'+heading+' · '+e(pack.title)+'</h3><div class="evas-actions"><a class="evas-btn" href="'+e(pdfs[kind])+'" target="_blank" rel="noopener">Ouvrir le PDF dans un nouvel onglet</a></div>'+(corr?'<p>Accepte toute formulation économiquement équivalente et applique les critères. Toutes les valeurs absentes ou erronées valent zéro sur leur critère.</p>':'<p>Fais le devoir sans aide ni cours. Écris sur une copie personnelle si tu n’imprimes pas le sujet. Détaille les calculs, donne les unités et justifie les réponses demandées. Cas et documents fictifs.</p>'+(pack.context?.length?'<article class="evas-sheet-context"><h4>Contexte général</h4>'+paras(pack.context)+'</article>':''))+
+  return '<section class="evas-card evas-sheet" aria-label="'+heading+'"><h3 tabindex="-1">'+heading+' · '+e(pack.title)+'</h3><div class="evas-actions"><a class="evas-btn" href="'+e(pdfs[kind])+'" target="_blank" rel="noopener">Ouvrir le PDF dans un nouvel onglet</a></div>'+(corr?'<p>Accepte toute formulation économiquement équivalente et applique les critères. Toutes les valeurs absentes ou erronées valent zéro sur leur critère.</p>':'<p>Fais le devoir sans aide ni cours. Écris sur une copie personnelle si tu n’imprimes pas le sujet. Détaille les calculs, donne les unités et justifie les réponses demandées. Cas et documents fictifs.</p>'+durationNote+(pack.context?.length?'<article class="evas-sheet-context"><h4>Contexte général</h4>'+paras(pack.context)+'</article>':''))+
    '<nav aria-label="Aller à un dossier" class="evas-actions evas-doc-nav">'+pack.documents.map(d=>'<button type="button" class="evas-btn" data-doc-jump="'+e(d.id)+'">Dossier '+e(d.id)+'</button>').join('')+'</nav>'+
    pack.documents.map(d=>'<article data-dossier="'+e(d.id)+'"><h4 tabindex="-1">Dossier '+e(d.id)+' · '+e(d.title)+'</h4>'+(corr?'':doc(d))+
    pack.items.map((v,i)=>v.group===d.id?q(v,i):'').join('')+'</article>').join('')+'</section>';
@@ -176,7 +177,7 @@ function mount(root,{data,state,save,open,target}){
   else if(a.phase==='bilan'&&sc.complete){shell(bilan(sc));}
   else{
    a.phase='devoir';
-   shell('<section class="evas-card evas-intro"><div class="evas-intro-main"><span class="evas-tag">Devoir de chapitre · Cas fictif</span><h3 tabindex="-1">'+e(pack.title)+'</h3><p>'+e(pack.chapterTitle||'Les échanges économiques • Première STMG')+'</p><div class="evas-kpis"><div><strong>'+max+' pts</strong><span>barème total</span></div><div><strong>'+e(pack.duration)+'</strong><span>durée conseillée</span></div><div><strong>'+pack.items.length+'</strong><span>questions progressives</span></div></div><p>Place-toi dans les conditions d’un devoir : travaille seul, sans aide ni cours, sur le sujet imprimé ou sur ta copie personnelle. Ouvre le corrigé une fois ton devoir terminé.</p>'+links('sujet')+'<button type="button" class="evas-btn primary" data-do="done">J’ai terminé mon devoir</button></div><figure class="evas-preview"><img src="'+e(apercu)+'" alt="Aperçu de la première page du devoir" width="707" height="1000"><figcaption>Aperçu de la première page</figcaption></figure></section>'+(consultation?sheet('sujet'):''));
+   shell('<section class="evas-card evas-intro"><div class="evas-intro-main"><span class="evas-tag">Devoir de chapitre · Cas fictif</span><h3 tabindex="-1">'+e(pack.title)+'</h3><p>'+e(pack.chapterTitle||'Les échanges économiques • Première STMG')+'</p><div class="evas-kpis"><div><strong>'+max+' pts</strong><span>barème total</span></div><div><strong>'+e(pack.duration)+'</strong><span>durée conseillée</span></div><div><strong>'+pack.items.length+'</strong><span>questions progressives</span></div></div>'+durationNote+'<p>Place-toi dans les conditions d’un devoir : travaille seul, sans aide ni cours, sur le sujet imprimé ou sur ta copie personnelle. Ouvre le corrigé une fois ton devoir terminé.</p>'+links('sujet')+'<button type="button" class="evas-btn primary" data-do="done">J’ai terminé mon devoir</button></div><figure class="evas-preview"><img src="'+e(apercu)+'" alt="Aperçu de la première page du devoir" width="707" height="1000"><figcaption>Aperçu de la première page</figcaption></figure></section>'+(consultation?sheet('sujet'):''));
   }
   qsa('[data-step]').forEach(x=>x.onclick=()=>switchTo(x.dataset.step));
   const on=(cmd,fn)=>{const b=qs('[data-do="'+cmd+'"]');if(b)b.onclick=fn;};

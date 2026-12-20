@@ -12,7 +12,7 @@
  };
  const views={home:['Accueil du chapitre','⌂'],comprendre:['Comprendre','▤'],retenir:['Retenir','◫'],memoriser:['Mémoriser','▣'],tester:['Tester','◎'],raisonner:['Raisonner','↗'],evaluer:['Évaluer','✓'],passport:['Passeport','▥']};
  const modules=['comprendre','retenir','memoriser','tester','raisonner','evaluer'];
- const captions=['Découvrir en cinq mini-leçons','Relier les notions en trois synthèses','Réviser avec 15 cartes','Vérifier ses acquis sur 10','Argumenter avec la méthode AEI','Faire le devoir et s’autoévaluer'];
+ const captions=['Étudier trois ensembles de notions','Voir les cinq notions sur une page','Réviser avec 15 cartes','Vérifier ses acquis sur 10','Argumenter avec la méthode AEI','Faire le devoir et s’autoévaluer'];
  const art=n=>'c01-scene-'+n+'.webp';
  const arts=['Yanis compare la marche et le bus pour se rendre au lycée.','Dans un quartier, une médiathèque, un atelier et des ménages ont des rôles différents.','Un professionnel règle les freins à l’atelier ; un antivol est proposé à la vente.','Des élèves comparent la place d’un présentoir avec l’espace disponible.','Un groupe compare des solutions de matériel avant un atelier.'];
  const icons={comprendre:'M3 5c4-1 7 0 9 2v13c-2-2-5-3-9-2z M21 5c-4-1-7 0-9 2v13c2-2 5-3 9-2z',retenir:'m12 3 9 5-9 5-9-5z M3 12l9 5 9-5 M3 16l9 5 9-5',memoriser:'M5 6h14a2 2 0 0 1 2 2v10H5z M3 15V4h14 M8 10h10 M8 14h6',tester:'M21 12a9 9 0 1 1-9-9 M16 12a4 4 0 1 1-4-4 M12 12l8-8 M18 3v4h4',raisonner:'M12 3a6 6 0 0 1 4 10c-1 1-2 2-2 4h-4c0-2-1-3-2-4A6 6 0 0 1 12 3z M9 20h6 M12 17v-5',evaluer:'M8 5H5v16h14V5h-3 M8 3h8v4H8z M8 13l3 3 5-6',passport:'M6 3h13v18H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z M8 16h7 M9 9a3 3 0 1 0 6 0 3 3 0 0 0-6 0z',home:'m3 11 9-8 9 8 M5 10v11h14V10 M10 21v-7h4v7',simulation:'M3 20h18 M5 16v-5h3v5 M11 16V4h3v12 M17 16V7h3v9'};
@@ -28,6 +28,7 @@
  const content=()=>{const c=window.EV5Content;if(!c)return null;return canonical??={...c,...Object.fromEntries(['lecons','syntheses','cartes','questions'].map(key=>[key,c[key].map(item=>({...item,id:item.id.replace(/^c01-/, 'C01-')}))]))};};
  const legacyQuiz=()=>((window.EV5Content?.quizLegacy)||[]).map(q=>({...q,id:q.id.replace(/^c01-/, 'C01-')}));
  const pack=()=>window.EV5Assessment;
+ const completedSections=()=>window.EVC01Prod002.completedSections(rec,{lessons:content().lecons,syntheses:content().syntheses});
  function adapt(){
   const c=content(); const skills=Object.fromEntries(Object.entries(items).map(([id,[label]])=>[id,{eleve:label}]));
   const raw=pack(); const pdfAssessment=raw?{...raw,chapterNumber:'01',chapterTitle:TITLE,passportCriteria:raw.passportCriteria||Object.fromEntries(raw.items.map(q=>[q.id,q.passportCriteria||q.criteria.map(x=>x.tags||q.tags||[])]))}:undefined;
@@ -58,8 +59,8 @@
   return '<header class="e5-banner"><p class="c42-tag">'+esc(k)+'</p><h1>'+esc(title)+'</h1>'+(p?'<p>'+esc(p)+'</p>':'')+'</header>';
  }
  function home(){
-  const visited=Object.values(rec.seen||{}).filter(Boolean).length;
-  return '<section class="e5-home"><div class="e5-herobox"><div><p class="e5-eyebrow">CHAPITRE 01 · PREMIÈRE STMG</p><h1>L’économie,<br> science de la rareté</h1><p>Une heure, un budget, une salle : tout ne peut pas être utilisé deux fois. Apprends à repérer les contraintes et à expliquer tes choix.</p>'+btn(rec.last?'Reprendre ma mini-leçon':'Commencer le chapitre',rec.last?'lesson':'comprendre',rec.last,'e5-button e5-primary')+'<p class="e5-hero-meter">'+visited+' / '+content().lecons.length+' mini-leçons consultées · sur cet appareil</p></div><img src="'+art('hero')+'" alt="Des lycéens préparent un atelier et examinent ensemble le temps, le matériel et la place dont ils disposent." fetchpriority="high"></div><section class="e5-home-deck"><article class="e5-launch"><span class="e5-launch-icon">'+icon('simulation')+'</span><div><p class="c42-tag">SIMULATION · TOUT EST QUESTION DE PRIORITÉ</p><h2>La Fabrique des choix</h2><p>Construis un projet réalisable. Puis change de plan quand l’une des ressources vient à manquer.</p>'+btn('Lancer la simulation','simulation',null,'e5-button e5-primary')+'</div></article><article class="e5-brief"><p class="c42-tag">LE CAP DU CHAPITRE</p><h2>De quoi a-t-on besoin pour décider ?</h2><ol><li>Reconnaître le besoin et les agents concernés.</li><li>Distinguer ce qu’on peut faire de ce qu’on aimerait faire.</li><li>Défendre une décision avec une donnée précise.</li></ol></article></section><h2 class="e5-section-title">Réviser à ton rythme</h2><div class="e5-card-grid">'+modules.map((m,i)=>'<button type="button" class="e5-menu-card e5-icon-card" data-e5="'+m+'"><span>'+icon(m)+'</span><div><strong>'+views[m][0]+'</strong><small>'+captions[i]+'</small></div></button>').join('')+'</div><p class="e5-trail">'+btn('Voir mon Passeport','passport')+btn('Consulter les activités et scores antérieurs','legacy')+'</p></section>';
+  const visited=completedSections().filter(id=>id!=='retenir').length;
+  return '<section class="e5-home"><div class="e5-herobox"><div><p class="e5-eyebrow">CHAPITRE 01 · PREMIÈRE STMG</p><h1>L’économie,<br> science de la rareté</h1><p>Une heure, un budget, une salle : tout ne peut pas être utilisé deux fois. Apprends à repérer les contraintes et à expliquer tes choix.</p>'+btn(rec.last?'Reprendre le cours':'Commencer le chapitre','comprendre',rec.last,'e5-button e5-primary')+'<p class="e5-hero-meter">'+visited+' / '+window.EVC01Prod002.sectionCount+' ensembles lus · sur cet appareil</p></div><img src="'+art('hero')+'" alt="Des lycéens préparent un atelier et examinent ensemble le temps, le matériel et la place dont ils disposent." fetchpriority="high"></div><section class="e5-home-deck"><article class="e5-launch"><span class="e5-launch-icon">'+icon('simulation')+'</span><div><p class="c42-tag">SIMULATION · TOUT EST QUESTION DE PRIORITÉ</p><h2>La Fabrique des choix</h2><p>Choisis une mission, observe les effets de tes décisions et ajuste tes choix.</p>'+btn('Lancer la simulation','simulation',null,'e5-button e5-primary')+'</div></article><article class="e5-brief"><p class="c42-tag">LE CAP DU CHAPITRE</p><h2>De quoi a-t-on besoin pour décider ?</h2><ol><li>Reconnaître le besoin et les agents concernés.</li><li>Distinguer ce qu’on peut faire de ce qu’on aimerait faire.</li><li>Défendre une décision avec une donnée précise.</li></ol></article></section><h2 class="e5-section-title">Réviser à ton rythme</h2><div class="e5-card-grid">'+modules.map((m,i)=>'<button type="button" class="e5-menu-card e5-icon-card" data-e5="'+m+'"><span>'+icon(m)+'</span><div><strong>'+views[m][0]+'</strong><small>'+captions[i]+'</small></div></button>').join('')+'</div><p class="e5-trail">'+btn('Voir mon Passeport','passport')+btn('Consulter les activités et scores antérieurs','legacy')+'</p></section>';
  }
  function path(){
   const total=content().lecons.length, consulted=Object.values(rec.seen||{}).filter(Boolean).length;
@@ -83,9 +84,10 @@
  function passport(data){
   const practice=EVPractice.summary(rec,data), reason=EVReason.summary(rec), assessment=EVAssessment.summary(rec,data);
   const c=content(), m=practice.memoriser,t=practice.tester.mixed,last=t.latest;
-  const consulted=c.syntheses.filter(s=>rec.ev424?.synthesis?.seen?.[s.id]).length, visited=c.lecons.filter((_,i)=>rec.seen?.[i+1]).length;
-  const progress=[visited/c.lecons.length,consulted/c.syntheses.length,m.seen/Math.max(1,m.total),(t.complete?10:t.answered)/10,reason.completed?1:0,assessment.complete?1:assessment.doneAt?0.5:0];
-  const metrics=[visited+' / '+c.lecons.length+' leçons consultées',consulted+' / '+c.syntheses.length+' synthèses',m.seen+' / '+m.total+' cartes vues',t.answered+' / 10 traitées',reason.completed?'Production rédigée':'Production à rédiger',assessment.complete?'Note autoévaluée':'Devoir de chapitre'];
+  const completed=completedSections(), total=window.EVC01Prod002.sectionCount;
+  const consulted=Number(completed.includes('retenir')), visited=completed.filter(id=>id!=='retenir').length;
+  const progress=[visited/total,consulted,m.seen/Math.max(1,m.total),(t.complete?10:t.answered)/10,reason.completed?1:0,assessment.complete?1:assessment.doneAt?0.5:0];
+  const metrics=[visited+' / '+total+' ensembles lus',consulted+' / 1 fiche de synthèse lue',m.seen+' / '+m.total+' cartes vues',t.answered+' / 10 traitées',reason.completed?'Production rédigée':'Production à rédiger',assessment.complete?'Note autoévaluée':'Devoir de chapitre'];
   const score=(n,max)=>n==null?'—':String(n).replace('.',',')+' / '+String(max).replace('.',',');
   const declared=rec.self||{};
   const evidenceData={...data,eleve:{activites:[...data.eleve.activites,...data.practiceLegacy]}};
@@ -107,15 +109,15 @@
   });
   const pr=[...groups].sort((a,b)=>a[1].level===b[1].level?a[0]-b[0]:a[1].level==='review'?-1:1);
   const pct=Math.round(progress.reduce((a,b)=>a+b,0)/6*100);
-  const review=(pr.length?pr.map(([n,x])=>'<article><p class="c42-tag">'+(x.level==='review'?'À RETRAVAILLER':'À CONSOLIDER')+'</p><h3>'+esc(x.labels.join(' · '))+'</h3><div class="e5-pr-actions">'+btn('Revoir la mini-leçon '+n,'lesson',n)+(x.refs.length?btn('Revenir à la correction','evaluer','question:'+x.refs[0].id):'')+'</div></article>').join(''):'<p>Fais le quiz ou compare ton devoir au corrigé pour obtenir des pistes ciblées. Aucune difficulté n’est déduite d’une absence de résultat.</p>');
+  const review=(pr.length?pr.map(([n,x])=>'<article><p class="c42-tag">'+(x.level==='review'?'À RETRAVAILLER':'À CONSOLIDER')+'</p><h3>'+esc(x.labels.join(' · '))+'</h3><div class="e5-pr-actions">'+btn('Revoir dans Comprendre','comprendre',n)+(x.refs.length?btn('Revenir à la correction','evaluer','question:'+x.refs[0].id):'')+'</div></article>').join(''):'<p>Fais le quiz ou compare ton devoir au corrigé pour obtenir des pistes ciblées. Aucune difficulté n’est déduite d’une absence de résultat.</p>');
   return '<header class="e5-pass-hero"><div><p class="e5-eyebrow">CHAPITRE 01 · SUIVI SUR CET APPAREIL</p><h1>Mon passeport économique</h1><p>Vois ce que tu as parcouru et choisis quoi revoir. Avoir terminé une activité ne veut pas dire maîtriser une notion.</p></div><div class="e5-pass-seal" aria-hidden="true">'+icon('passport')+'</div></header><section class="e5-spot e5-pass-stats" aria-label="Les trois repères du passeport"><div><small>Avancement · six modules</small><strong>'+pct+' %</strong><progress max="100" value="'+pct+'" aria-label="Avancement global"></progress></div><div><small>Dernier score du quiz</small><strong>'+esc(last?score(last.correct,last.total):'— / 10')+'</strong></div><div><small>Note du devoir autoévaluée</small><strong>'+esc(assessment.complete?score(assessment.total,20):'— / 20')+'</strong><small>Non validée par l’enseignant</small></div></section><h2 class="e5-section-title">Mes priorités de révision</h2><div class="e5-priorities">'+review+'<div class="e5-pr-actions">'+(last&&last.correct<last.total?btn('Reprendre les erreurs du dernier quiz','tester','review'):'')+(m.review?btn('Revoir les cartes signalées','memoriser','review'):'')+(!reason.completed?btn('Reprendre mon atelier AEI','raisonner'):'')+'</div></div><h2 class="e5-section-title">Mon parcours</h2><div class="e5-card-grid">'+modules.map((m,i)=>'<button type="button" class="e5-menu-card e5-icon-card" data-e5="'+m+'"><span>'+icon(m)+'</span><div><strong>'+views[m][0]+'</strong><small>'+esc(metrics[i])+'</small><progress aria-label="'+views[m][0]+'" max="100" value="'+Math.round(progress[i]*100)+'"></progress></div></button>').join('')+'</div><div class="e5-pass-detail"><section><h2 class="e5-section-title">Mes connaissances</h2>'+d.filter(x=>items[x.id][2]==='notion').map(cell).join('')+'</section><section><h2 class="e5-section-title">Mes capacités</h2>'+d.filter(x=>items[x.id][2]==='capacite').map(cell).join('')+'</section></div><p>'+btn('Voir mes anciens scores de chapitre 1','legacy')+'</p>';
 
  }
  function render(){
   document.body.classList.add('e5-app');
   const c=content();if(!c){app.textContent='Le contenu du chapitre 1 ne s’est pas chargé.';return;}
-  const v=current.view, data=adapt(), inner=v==='home'?home():v==='comprendre'?path():v==='lesson'?lesson():v==='passport'?passport(data):'<div id="e5-module"></div>';
-  app.innerHTML='<div class="c42-shell e5-shell"><header class="c42-header"><button type="button" class="c42-brand" data-e5="site-home">ÉduVision</button><span class="c42-divider"></span><span class="c42-head-label">CHAPITRE 01</span><span class="c42-head-title">'+TITLE+'</span><div class="c42-head-actions">'+btn('Passeport','passport',null,'c42-head-button')+'</div></header><aside class="c42-rail" aria-label="Modules du chapitre"><div class="e5-poster"><span>ÉCONOMIE</span><strong>Première STMG</strong><small>Chapitre 01</small></div><nav class="c42-rail-items">'+Object.keys(views).map(k=>nav(k)).join('')+'</nav><div class="c42-campus"><span>Lycée Montaigne<br><b>Mulhouse</b></span></div></aside><main class="c42-stage e5-stage" tabindex="-1"><details class="ev424-mobile"><summary>Choisir une rubrique</summary><div>'+Object.keys(views).map(k=>nav(k)).join('')+'</div></details><div class="e5-toolbar">'+btn(v==='home'?'← Mon programme':'← Accueil du chapitre',v==='home'?'site-program':'home')+'</div><div class="e5-save-alert" data-e5-save-status role="status" '+(canSave?'hidden':'')+'>Le navigateur ne permet pas la sauvegarde sur cet appareil.</div>'+inner+'<footer class="c42-footer">ÉduVision · Économie <span>Chapitre 01 · V5.2</span><span>Lycée Montaigne · Mulhouse</span></footer></main></div>';
+  const v=current.view, data=adapt(), inner=v==='home'?home():v==='lesson'?lesson():v==='passport'?passport(data):'<div id="e5-module"></div>';
+  app.innerHTML='<div class="c42-shell e5-shell"><header class="c42-header"><button type="button" class="c42-brand" data-e5="site-home">ÉduVision</button><span class="c42-divider"></span><span class="c42-head-label">CHAPITRE 01</span><span class="c42-head-title">'+TITLE+'</span><div class="c42-head-actions">'+btn('Passeport','passport',null,'c42-head-button')+'</div></header><aside class="c42-rail" aria-label="Modules du chapitre"><div class="e5-poster"><span>ÉCONOMIE</span><strong>Première STMG</strong><small>Chapitre 01</small></div><nav class="c42-rail-items">'+Object.keys(views).map(k=>nav(k)).join('')+'</nav><div class="c42-campus"><span>Lycée Montaigne<br><b>Mulhouse</b></span></div></aside><main class="c42-stage e5-stage" tabindex="-1"><details class="ev424-mobile"><summary>Choisir une rubrique</summary><div>'+Object.keys(views).map(k=>nav(k)).join('')+'</div></details><div class="e5-toolbar">'+(v!=='home'?btn('← Accueil du chapitre','home'):'')+btn('Tous les chapitres','site-program')+'</div><div class="e5-save-alert" data-e5-save-status role="status" '+(canSave?'hidden':'')+'>Le navigateur ne permet pas la sauvegarde sur cet appareil.</div>'+inner+'<footer class="c42-footer">ÉduVision · Économie <span>Chapitre 01 · V5.3.1</span><span>Lycée Montaigne · Mulhouse</span></footer></main></div>';
   app.querySelectorAll('[data-e5]').forEach(b=>b.onclick=()=>{
    const page=b.dataset.e5;
    if(page==='site-program'||page==='site-home'){goV4(page==='site-home'?'home':'chapters');return;}
@@ -124,12 +126,26 @@
   });
   const mount=app.querySelector('#e5-module');
   if(mount){
-   const rem=(one,t)=>open('lesson',(typeof t==='object'?t.lesson:t)||1);
-   if(v==='simulation'){if(window.EV5Simulation)EV5Simulation.mount(mount,{state:rec,save,open});else mount.textContent='Simulation indisponible.';}
+   const rem=(one,t)=>open('comprendre',(typeof t==='object'?t.lesson:t)||1);
+   if(v==='simulation'){if(window.EVFAB53)EVFAB53.mount(mount,{state:rec,save,open});else mount.textContent='Simulation indisponible.';}
    if(v==='memoriser'||v==='tester')EVPractice.mount(mount,{kind:v,data,state:rec,save,open:rem,target:current.target});
-   if(v==='raisonner')EVReason.mount(mount,{data,state:rec,save,open});
+   if(v==='raisonner')EVReason.mount(mount,{data:{...data,documentFirst:true},state:rec,save,open,legacyOpen:()=>goV4('reason')});
    if(v==='evaluer'){if(data.pdfAssessment)EVAssessment.mount(mount,{data,state:rec,save,open:rem,target:current.target});else mount.textContent='Devoir indisponible.';}
-   if(v==='retenir')EVSynthesis.mount(mount,{state:rec,save,syntheses:c.syntheses.map((s,i)=>({id:s.id,type:'illustrated',title:s.titre,heading:s.titre,number:i+1,label:'CHAPITRE 01',icon:'route',intro:'Relie les étapes du raisonnement.',image:s.visuel,alt:s.alt,points:s.points}))});
+   if(v==='comprendre'||v==='retenir'){
+    const svc=window.EVC01Prod002;
+    const initial=typeof current.target==='string'&&['besoins','agents','arbitrages'].includes(current.target)?current.target:current.target?svc.fromLegacyLesson(Number(String(current.target).split('-').at(-1))):rec.cours53Dernier;
+    svc.mount(mount,{kind:v,initial,completed:completedSections(),
+      onVisit:e=>{if(e.kind==='comprendre'&&rec.cours53Dernier!==e.section){rec.cours53Dernier=e.section;save();}},
+      onComplete:e=>{
+       own('cours53Consulte')[e.kind==='retenir'?'retenir':e.section]=true;
+       for(const n of e.legacyLessons||[]){own('seen')[n]=true;rec.last=n;}
+       if(e.kind==='retenir'){
+        const syn=(own('ev424').synthesis??={}).seen??={};
+        for(const entry of c.syntheses)syn[entry.id]=true;
+       }
+       save();
+      },onNavigate:open});
+   }
   }
   const tabs=[...app.querySelectorAll('[data-e5-tab]')];
   const updateTab=i=>{current.tab=i;render();app.querySelector('#e5-tab-'+i)?.focus({preventScroll:true});};

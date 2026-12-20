@@ -199,7 +199,7 @@
     let disposeVoice;
     function render(focus=false){
       disposeVoice?.(); disposeVoice=null;
-      root.innerHTML=`<section class="evr">${nav()}${rec.screen==='draft'?problem()+form():correction()}</section>`;
+      root.innerHTML=`<section class="evr">${nav()}${rec.screen==='draft'?problem()+(data.documentFirst?'<p class="evr-note evr-read-first"><strong>1.</strong> Lis le contexte. <strong>2.</strong> Consulte le document et repère une preuve. <strong>3.</strong> Rédige avec la méthode AEI.</p>':'')+form():correction()}</section>`;
       const legacy=root.querySelector('.evr-top-actions');
       if(typeof legacyOpen==='function'||open){
         legacy.innerHTML='<button type="button" class="evr-soft" data-evr="other">Autres entraînements</button>';
