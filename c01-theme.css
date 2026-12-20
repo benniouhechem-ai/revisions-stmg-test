@@ -190,3 +190,16 @@ body.e5-app #bottomNav,body.e5-app .bottom-nav{display:none!important}
 .e5-shell .evr-top p,.e5-shell .evas .evas-hero p:not(.evas-topic),
 .e5-shell .evas-hero-label,.e5-shell .evas-mastery li span,
 .e5-shell .evas-mastery .evas-btn{font-size:max(13px,.8125rem)}
+
+/* PROD-004/R1-R3. Le voile est opaque à gauche et garde un contraste
+   >4,5:1 pour le texte même si la photo était blanche à droite. */
+.e5-shell .ep-root[data-ep-kind="tester"] .ep-header{
+ background:linear-gradient(98deg,#28196f 0%,#492b99 56%,rgba(43,27,105,.90) 100%),url("c01-scene-4.webp") right 48% / 52% auto no-repeat,#48288c;
+}
+.e5-shell .evr-table th,.e5-shell .evr-table td{
+ font-size:max(13px,.8125rem);
+}
+.e5-shell .ev424-mobile .c42-rail-btn,.e5-shell .ev424-mobile summary,.e5-shell .c42-footer,.e5-shell .c42-footer span{
+ font-size:max(13px,.8125rem);
+}
+.e5-shell .ev424-mobile .c42-rail-btn{overflow-wrap:anywhere;line-height:1.22}

@@ -1,0 +1,15 @@
+/* PROD-004 · seul le Passeport du chapitre 1 porte cette classe. */
+.c1p532{font-size:clamp(.875rem,1.1vw,1rem)}
+.c1p532 .evp-badge,.c1p532 .evp-grade span,.c1p532 .evp-module small,.c1p532 .evp-source-key,.c1p532 .evp-source-key small,.c1p532 .evp-hero p:first-child,.c1p532 .evp-gauge strong,.c1p532 .evp-go{font-size:max(13px,.8125rem)}
+.c1p532 .evp-go,.c1p532 summary,.c1p532 select{min-height:44px}
+.c1p532 .evp-history summary,.c1p532 .evp-extra summary{align-content:center}
+.c1p532 .evp-details summary{display:grid;grid-template-columns:12px minmax(0,1fr);align-content:center}
+.c1p532 .evp-details summary>.evp-evidence-badges{grid-column:2;display:flex;flex-wrap:wrap;justify-content:flex-start;max-width:none}
+.c1p532 .evp-evidence-badges .evp-badge{white-space:normal;overflow-wrap:anywhere}
+.c1p532 .evp-source-key .evp-badge{margin-block:2px}
+.c1p532 .evp-recommend-actions{display:flex;gap:.45rem;flex-wrap:wrap}
+.c1p532 article .evp-recommend-actions{flex-direction:column;align-items:start}
+.c1p532 .evp-review article ul{margin:.25rem 0;padding-inline-start:1rem;font-size:max(13px,.8125rem);color:#284563}
+.c1p532 .evp-bilan>.evp-go{margin-top:.6rem}
+.c1p532 .evp-cardname b{overflow-wrap:anywhere}
+@media(max-width:440px){.c1p532 .evp-module{padding:9px 7px}.c1p532 .evp-cardname svg{width:19px;margin-right:3px}}

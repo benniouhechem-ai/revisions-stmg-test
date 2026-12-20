@@ -83,41 +83,96 @@
  }
  function passport(data){
   const practice=EVPractice.summary(rec,data), reason=EVReason.summary(rec), assessment=EVAssessment.summary(rec,data);
-  const c=content(), m=practice.memoriser,t=practice.tester.mixed,last=t.latest;
+  const m=practice.memoriser,t=practice.tester.mixed,last=t.latest;
   const completed=completedSections(), total=window.EVC01Prod002.sectionCount;
   const consulted=Number(completed.includes('retenir')), visited=completed.filter(id=>id!=='retenir').length;
-  const progress=[visited/total,consulted,m.seen/Math.max(1,m.total),(t.complete?10:t.answered)/10,reason.completed?1:0,assessment.complete?1:assessment.doneAt?0.5:0];
-  const metrics=[visited+' / '+total+' ensembles lus',consulted+' / 1 fiche de synthèse lue',m.seen+' / '+m.total+' cartes vues',t.answered+' / 10 traitées',reason.completed?'Production rédigée':'Production à rédiger',assessment.complete?'Note autoévaluée':'Devoir de chapitre'];
-  const score=(n,max)=>n==null?'—':String(n).replace('.',',')+' / '+String(max).replace('.',',');
+  const score=(n,max)=>(Number.isFinite(n)?String(n).replace('.',','):'—')+' / '+String(max).replace('.',',');
+  const quizDone=Number.isFinite(last?.correct), assessStarted=Boolean(assessment.doneAt||assessment.filled);
+  const quizAnswered=quizDone?t.total:t.answered;
+  // Measure completion of the six routes, never average indications of knowledge.
+  const cards=[
+   [visited,total,visited+' / '+total+' ensembles lus','Lecture explicite'],
+   [consulted,1,consulted+' / 1 fiche de synthèse lue','Une synthèse schématique'],
+   [m.seen,m.total,m.seen+' / '+m.total+' cartes vues',m.review?m.review+' à revoir (déclarées)':'Consultation des cartes'],
+   [quizAnswered,t.total,quizAnswered+' / '+t.total+' réponses traitées',quizDone?'Dernier quiz : '+score(last.correct,last.total):'Quiz autocorrigé'],
+   [Number(reason.completed),1,reason.completed?'Production comparée au modèle':reason.seen?'Atelier commencé':'Production à rédiger','Sans note automatique'],
+   [Number(assessment.complete),1,assessment.complete?'Grille entièrement validée':assessStarted?'Correction ou grille en cours':'Devoir de chapitre','Points autoattribués']
+  ];
+  const progress=cards.map(([value,max])=>Math.max(0,Math.min(1,value/Math.max(1,max))));
+  const finished=progress.filter(p=>p===1).length;
+  const pct=Math.round(progress.reduce((a,b)=>a+b,0)/cards.length*100);
   const declared=rec.self||{};
   const evidenceData={...data,eleve:{activites:[...data.eleve.activites,...data.practiceLegacy]}};
   const d=EVIndicators.passport({data:evidenceData,state:rec,attempt:last,items:assessment.items,assessment,declared});
-  const badges=(value,mode)=>{
-   const level=mode==='declared'?value:value?.level||'none';
-   return '<span class="e5-badge" data-level="'+level+'">'+esc(EVIndicators.labels[mode][level]||EVIndicators.labels[mode].none)+(value?.max?' · '+esc(score(value.value,value.max)):'')+'</span>';
-  };
+  const badge=(label,level='none')=>'<span class="evp-badge" data-level="'+level+'">'+esc(label)+'</span>';
+  const call=(label,view,target)=>btn(label,view,target,'evp-go');
+  const sectionName={besoins:'Besoins, biens et services',agents:'Les agents économiques',arbitrages:'Rareté, choix et arbitrages'};
+  const collect=new Map(), rank={review:2,doing:1};
+  const sectionFor=id=>window.EVC01Prod002.fromLegacyLesson(items[id][1]);
+  const declarationLabel={'yes':'Je maîtrise','doing':'Je consolide','review':'Je dois retravailler','none':'—'};
   const cell=x=>{
    const status=['0','1','2'].includes(declared[x.id])?declared[x.id]:'';
-   return '<details class="e5-evidence"><summary>'+esc(items[x.id][0])+(x.observed?.level&&x.observed.level!=='none'?badges(x.observed,'observed'):'')+'</summary><div><small>Résultat observé · quiz ou activité</small>'+badges(x.observed,'observed')+'</div><div><small>Points autoattribués au devoir</small>'+badges(x.assessed,'scored')+'</div><div><small>Mon appréciation</small>'+badges(x.declared,'declared')+'</div><label>Modifier mon appréciation <select data-e5-self="'+x.id+'"><option value="">Non renseignée</option>'+['Je maîtrise','Je consolide','Je dois retravailler'].map((l,i)=>'<option value="'+i+'" '+(String(i)===status?'selected':'')+'>'+l+'</option>').join('')+'</select></label></details>';
+   const observed=x.observed;
+   const sources=[
+    badge((observed?.source==='Dernier quiz'?'Quiz':observed?.source||'Quiz')+' : '+(observed?score(observed.value,observed.max):'—'),observed?.level),
+    badge('Devoir : '+(x.assessed?score(x.assessed.value,x.assessed.max):'—'),x.assessed?.level),
+    badge('Déclaration : '+declarationLabel[x.declared],x.declared)
+   ];
+   return '<details data-c1p-item="'+esc(x.id)+'"><summary><span>'+esc(items[x.id][0])+'</span><span class="evp-evidence-badges">'+sources.join('')+'</span></summary>'+
+    (x.bySource||[]).map(v=>'<p>'+esc(v.source)+' (autocorrigé) : '+esc(score(v.value,v.max))+' · '+esc(EVIndicators.labels.observed[v.level])+'.</p>').join('')+
+    (x.assessed?'<p>Devoir (points autoattribués) : '+esc(score(x.assessed.value,x.assessed.max))+' · '+esc(EVIndicators.labels.scored[x.assessed.level])+'.</p>':'')+
+    '<label>Modifier mon appréciation <select data-e5-self="'+esc(x.id)+'"><option value="">Non renseignée</option>'+['Je maîtrise','Je consolide','Je dois retravailler'].map((l,i)=>'<option value="'+i+'" '+(String(i)===status?'selected':'')+'>'+l+'</option>').join('')+'</select></label>'+
+    call('Réviser dans Comprendre','comprendre',sectionFor(x.id))+'</details>';
   };
-  const groups=new Map();
-  d.forEach(x=>{
-   const weak=[x.observed?.level,x.assessed?.level,x.declared].filter(l=>['review','doing'].includes(l));if(!weak.length)return;
-   const dest=items[x.id][1], level=weak.includes('review')?'review':'doing';
-   const g=groups.get(dest)||{level,labels:[],refs:[]};if(level==='review')g.level='review';
-   g.labels.push(items[x.id][0]);g.refs.push(...x.referenced.filter(q=>['review','doing'].includes(q.level)));groups.set(dest,g);
-  });
-  const pr=[...groups].sort((a,b)=>a[1].level===b[1].level?a[0]-b[0]:a[1].level==='review'?-1:1);
-  const pct=Math.round(progress.reduce((a,b)=>a+b,0)/6*100);
-  const review=(pr.length?pr.map(([n,x])=>'<article><p class="c42-tag">'+(x.level==='review'?'À RETRAVAILLER':'À CONSOLIDER')+'</p><h3>'+esc(x.labels.join(' · '))+'</h3><div class="e5-pr-actions">'+btn('Revoir dans Comprendre','comprendre',n)+(x.refs.length?btn('Revenir à la correction','evaluer','question:'+x.refs[0].id):'')+'</div></article>').join(''):'<p>Fais le quiz ou compare ton devoir au corrigé pour obtenir des pistes ciblées. Aucune difficulté n’est déduite d’une absence de résultat.</p>');
-  return '<header class="e5-pass-hero"><div><p class="e5-eyebrow">CHAPITRE 01 · SUIVI SUR CET APPAREIL</p><h1>Mon passeport économique</h1><p>Vois ce que tu as parcouru et choisis quoi revoir. Avoir terminé une activité ne veut pas dire maîtriser une notion.</p></div><div class="e5-pass-seal" aria-hidden="true">'+icon('passport')+'</div></header><section class="e5-spot e5-pass-stats" aria-label="Les trois repères du passeport"><div><small>Avancement · six modules</small><strong>'+pct+' %</strong><progress max="100" value="'+pct+'" aria-label="Avancement global"></progress></div><div><small>Dernier score du quiz</small><strong>'+esc(last?score(last.correct,last.total):'— / 10')+'</strong></div><div><small>Note du devoir autoévaluée</small><strong>'+esc(assessment.complete?score(assessment.total,20):'— / 20')+'</strong><small>Non validée par l’enseignant</small></div></section><h2 class="e5-section-title">Mes priorités de révision</h2><div class="e5-priorities">'+review+'<div class="e5-pr-actions">'+(last&&last.correct<last.total?btn('Reprendre les erreurs du dernier quiz','tester','review'):'')+(m.review?btn('Revoir les cartes signalées','memoriser','review'):'')+(!reason.completed?btn('Reprendre mon atelier AEI','raisonner'):'')+'</div></div><h2 class="e5-section-title">Mon parcours</h2><div class="e5-card-grid">'+modules.map((m,i)=>'<button type="button" class="e5-menu-card e5-icon-card" data-e5="'+m+'"><span>'+icon(m)+'</span><div><strong>'+views[m][0]+'</strong><small>'+esc(metrics[i])+'</small><progress aria-label="'+views[m][0]+'" max="100" value="'+Math.round(progress[i]*100)+'"></progress></div></button>').join('')+'</div><div class="e5-pass-detail"><section><h2 class="e5-section-title">Mes connaissances</h2>'+d.filter(x=>items[x.id][2]==='notion').map(cell).join('')+'</section><section><h2 class="e5-section-title">Mes capacités</h2>'+d.filter(x=>items[x.id][2]==='capacite').map(cell).join('')+'</section></div><p>'+btn('Voir mes anciens scores de chapitre 1','legacy')+'</p>';
-
+  for(const x of d){
+   const evidence=[[x.observed?.level,x.observed?.source||'Quiz',x.observed],[x.assessed?.level,'Devoir autoévalué',x.assessed],[x.declared,'Déclaration',null]].filter(([level])=>rank[level]);
+   if(!evidence.length)continue;
+   const key=sectionFor(x.id), g=collect.get(key)||{severity:0,reasons:new Set(),refs:new Map()};
+   evidence.forEach(([level,source,points])=>{
+    g.severity=Math.max(g.severity,rank[level]);
+    g.reasons.add(items[x.id][0]+' · '+source+' : '+(points?score(points.value,points.max):declarationLabel[level]));
+   });
+   if(rank[x.assessed?.level])for(const q of x.referenced)if(rank[q.level])g.refs.set(q.id,q);
+   collect.set(key,g);
+  }
+  const opts=[...collect].sort((a,b)=>b[1].severity-a[1].severity||Object.keys(sectionName).indexOf(a[0])-Object.keys(sectionName).indexOf(b[0]));
+  const next=Object.keys(sectionName).find(k=>!completed.includes(k));
+  const nextModule=modules[progress.findIndex(i=>i<1)], nextAction=next?call('Lire '+sectionName[next],'comprendre',next):nextModule?call('Ouvrir '+views[nextModule][0],nextModule):call('Retour au quiz','tester');
+  const quizAction=quizDone&&last.correct<last.total?call('Revoir mes erreurs du dernier quiz','tester','review'):'';
+  const review=(opts.length?opts.map(([key,g])=>{
+   const q=[...g.refs.values()].sort((a,b)=>a.value/a.max-b.value/b.max)[0];
+   return '<article data-c1p-target="'+key+'" data-priority="'+g.severity+'"><div><strong>'+esc(sectionName[key])+'</strong><small>'+(g.severity===2?'À retravailler':'À consolider')+'</small><ul>'+[...g.reasons].map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul></div><div class="evp-recommend-actions">'+call('Réviser la leçon','comprendre',key)+(q?call('Relire la question '+q.number,'evaluer','question:'+q.id):'')+'</div></article>';
+  }).join(''):'<p>Aucune difficulté n’est déduite d’une absence de résultat. Fais le quiz, compare ton devoir au corrigé ou indique ton appréciation.</p>')+
+   '<div class="evp-recommend-actions">'+quizAction+(m.review?call('Revoir mes cartes signalées','memoriser','review'):'')+'</div>';
+  const old=Object.entries(practice.tester).filter(([k,x])=>k!=='mixed'&&x.answered).map(([k,x])=>'<li>'+(k==='qcm'?'Ancien QCM':'Ancien vrai/faux')+' : '+esc(score(x.correct,x.total))+(x.complete?'':' · '+x.answered+' réponses traitées')+'</li>');
+  const history=[
+   ...t.history.map((x,i)=>'<li>Quiz mixte · essai '+(i+1)+' : '+esc(score(x.correct,x.total))+'</li>'),
+   ...assessment.history.map((x,i)=>'<li>Devoir autoévalué archivé '+(i+1)+' : '+esc(score(x.total,x.max||20))+'</li>'),
+   ...assessment.legacy.map(x=>'<li>Ancien devoir hybride : '+(Number.isFinite(x.total)?esc(score(x.total,x.max||20)):'grille incomplète')+' · non repris comme note actuelle</li>'),...old
+  ].join('');
+  const groups=['notion','capacite'].map(kind=>{
+   const title=kind==='notion'?'Mes connaissances':'Mes capacités';
+   return '<section class="evp-card evp-details"><h2>'+icon(kind==='notion'?'comprendre':'tester')+title+'</h2>'+d.filter(x=>items[x.id][2]===kind).map(cell).join('')+'</section>';
+  }).join('');
+  return '<section class="evp c1p532" aria-label="Passeport du chapitre"><header class="evp-hero"><div class="evp-passicon" aria-hidden="true">'+icon('passport')+'</div><div><p>CHAPITRE 01 · SUIVI SUR CET APPAREIL</p><h1>Mon passeport économique</h1><h2>'+esc(TITLE)+' · Première STMG</h2><p>Consulter une ressource ne signifie pas la maîtriser.</p></div><div class="evp-grade"><b>Ma note autoévaluée</b><strong>'+esc(score(assessment.complete?assessment.total:null,20))+'</strong><span>Non vérifiée par un enseignant</span></div></header>'+
+   '<section class="evp-card"><h2>Mon parcours dans le chapitre</h2><div class="evp-cards">'+cards.map(([v,max,metric,sub],i)=>{
+    const module=modules[i], title=views[module][0], started=v>0||module==='raisonner'&&reason.seen||module==='evaluer'&&assessStarted;
+    const complete=progress[i]===1;
+    return '<button type="button" class="evp-module" data-e5="'+module+'" data-tone="'+i+'"><span class="evp-cardname">'+icon(module)+'<b>'+title+'</b></span><span>'+esc(metric)+'</span><small>'+esc(sub)+'</small><progress value="'+Math.min(v,max)+'" max="'+Math.max(max,1)+'" aria-label="Avancement '+title+'"></progress>'+badge(complete?'Parcours terminé':started?'En cours':'À découvrir',complete?'yes':started?'doing':'none')+'</button>';
+   }).join('')+'</div><details class="evp-history"><summary>Historique des résultats</summary><ul>'+(history||'<li>Aucun résultat enregistré sur cet appareil.</li>')+'</ul>'+call('Voir les activités et scores historiques du chapitre 1','legacy')+'</details></section>'+
+   '<section class="evp-source-key" aria-label="Lecture des indices"><strong>Lire mes indices</strong><span>Quiz : résultats autocorrigés · Devoir : points autoattribués · Déclaration : ton appréciation.</span><span>'+badge('Au moins 80 %','yes')+' '+badge('50 % à moins de 80 %','doing')+' '+badge('Moins de 50 %','review')+' '+badge('Pas d’indice')+'</span><small>Les seuils s’appliquent aux résultats chiffrés. La déclaration reste distincte. Les sources ne sont jamais additionnées en un taux de maîtrise.</small></section>'+
+   '<div class="evp-grid">'+groups+'</div><div class="evp-grid"><section class="evp-card evp-review"><h2>'+icon('tester')+'Mes priorités de révision</h2><p>Les difficultés repérées sont regroupées par leçon.</p>'+review+'</section>'+
+   '<section class="evp-card evp-bilan"><h2>'+icon('passport')+'Mon bilan</h2><div class="evp-bilan-grid"><ul><li>'+finished+' sur 6 rubriques terminées.</li><li>'+(opts.length?opts.length+' leçon'+(opts.length===1?'':'s')+' à revoir en priorité.':'Pas de difficulté signalée par les résultats disponibles.')+'</li></ul>'+
+   '<div class="evp-gauge" data-c1p-progress="'+pct+'"><svg viewBox="0 0 136 78" role="img" aria-label="'+pct+' % d’avancement"><path d="M12 69a56 56 0 0 1 112 0" pathLength="100" stroke="#cad6e5"/><path d="M12 69a56 56 0 0 1 112 0" pathLength="100" stroke="#18834f" stroke-dasharray="'+pct+' 100" '+(pct?'':'visibility="hidden"')+'/><text x="68" y="65" text-anchor="middle">'+pct+' %</text></svg><strong>Avancement du parcours</strong></div></div>'+
+   '<details><summary>Comment est calculé mon avancement ?</summary><p>Moyenne à poids égal des six rubriques : ensembles lus, fiche lue, cartes vues, réponses traitées (ou quiz déjà terminé), production AEI comparée au modèle et grille du devoir entièrement validée. Les notes ne comptent pas dans cette jauge.</p></details>'+nextAction+'</section></div>'+
+   '<details class="evp-card evp-extra"><summary>Diagnostic, prérequis, objectifs et prochaine étape</summary><h3>Diagnostic de départ</h3><p>Peux-tu distinguer ce que cherche un élève du moyen qu’il utilise pour y parvenir ? Le quiz te permet de vérifier tes premières réponses.</p>'+call('Ouvrir Tester','tester')+
+   '<h3>Prérequis</h3><p>Savoir lire un prix, une quantité et une limite de budget.</p><h3>Objectifs</h3><p>Identifier un besoin et les agents concernés, distinguer biens et services et justifier un arbitrage sous contrainte.</p><h3>Prochaine étape</h3>'+nextAction+'</details></section>';
  }
  function render(){
   document.body.classList.add('e5-app');
   const c=content();if(!c){app.textContent='Le contenu du chapitre 1 ne s’est pas chargé.';return;}
   const v=current.view, data=adapt(), inner=v==='home'?home():v==='lesson'?lesson():v==='passport'?passport(data):'<div id="e5-module"></div>';
-  app.innerHTML='<div class="c42-shell e5-shell"><header class="c42-header"><button type="button" class="c42-brand" data-e5="site-home">ÉduVision</button><span class="c42-divider"></span><span class="c42-head-label">CHAPITRE 01</span><span class="c42-head-title">'+TITLE+'</span><div class="c42-head-actions">'+btn('Passeport','passport',null,'c42-head-button')+'</div></header><aside class="c42-rail" aria-label="Modules du chapitre"><div class="e5-poster"><span>ÉCONOMIE</span><strong>Première STMG</strong><small>Chapitre 01</small></div><nav class="c42-rail-items">'+Object.keys(views).map(k=>nav(k)).join('')+'</nav><div class="c42-campus"><span>Lycée Montaigne<br><b>Mulhouse</b></span></div></aside><main class="c42-stage e5-stage" tabindex="-1"><details class="ev424-mobile"><summary>Choisir une rubrique</summary><div>'+Object.keys(views).map(k=>nav(k)).join('')+'</div></details><div class="e5-toolbar">'+(v!=='home'?btn('← Accueil du chapitre','home'):'')+btn('Tous les chapitres','site-program')+'</div><div class="e5-save-alert" data-e5-save-status role="status" '+(canSave?'hidden':'')+'>Le navigateur ne permet pas la sauvegarde sur cet appareil.</div>'+inner+'<footer class="c42-footer">ÉduVision · Économie <span>Chapitre 01 · V5.3.1</span><span>Lycée Montaigne · Mulhouse</span></footer></main></div>';
+  app.innerHTML='<div class="c42-shell e5-shell"><header class="c42-header"><button type="button" class="c42-brand" data-e5="site-home">ÉduVision</button><span class="c42-divider"></span><span class="c42-head-label">CHAPITRE 01</span><span class="c42-head-title">'+TITLE+'</span><div class="c42-head-actions">'+btn('Passeport','passport',null,'c42-head-button')+'</div></header><aside class="c42-rail" aria-label="Modules du chapitre"><div class="e5-poster"><span>ÉCONOMIE</span><strong>Première STMG</strong><small>Chapitre 01</small></div><nav class="c42-rail-items">'+Object.keys(views).map(k=>nav(k)).join('')+'</nav><div class="c42-campus"><span>Lycée Montaigne<br><b>Mulhouse</b></span></div></aside><main class="c42-stage e5-stage" tabindex="-1"><details class="ev424-mobile"><summary>Choisir une rubrique</summary><div>'+Object.keys(views).map(k=>nav(k)).join('')+'</div></details><div class="e5-toolbar">'+(v!=='home'?btn('← Accueil du chapitre','home'):'')+btn('Tous les chapitres','site-program')+'</div><div class="e5-save-alert" data-e5-save-status role="status" '+(canSave?'hidden':'')+'>Le navigateur ne permet pas la sauvegarde sur cet appareil.</div>'+inner+'<footer class="c42-footer">ÉduVision · Économie <span>Chapitre 01 · V5.3.2</span><span>Lycée Montaigne · Mulhouse</span></footer></main></div>';
   app.querySelectorAll('[data-e5]').forEach(b=>b.onclick=()=>{
    const page=b.dataset.e5;
    if(page==='site-program'||page==='site-home'){goV4(page==='site-home'?'home':'chapters');return;}
