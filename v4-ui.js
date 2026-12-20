@@ -1,17 +1,17 @@
 const v4nav=[['home','Accueil','⌂'],['chapters','Programme','▤'],['progress','Passeport','▣'],['reason','Raisonner','↗'],['cases','BAC','◎']];let selectedNumber=1;
 function goV4(screen){route={...route,screen,chapterId:null,activity:null};render();}
 function bottomNavHTML(){if(route.screen==='c01v5'){bottomNav.innerHTML='';return;}bottomNav.innerHTML=v4nav.map(([id,label,symbol])=>`<button class="bottom-item ${route.screen===id||(['chapter','preview','testmenu','engine','c03','c01v5'].includes(route.screen)&&id==='chapters')?'active':''}" data-v4-nav="${id}"><span class="nav-symbol" aria-hidden="true">${symbol}</span><span>${label}</span></button>`).join('');bottomNav.querySelectorAll('[data-v4-nav]').forEach(b=>b.onclick=()=>goV4(b.dataset.v4Nav));}
-function v4head(k,t,d){return `${topBar(t,'V5.3.1',false)}<section class="screen v4-screen"><div class="editor-heading"><div class="edition-kicker">${k}</div><h1>${t}</h1><p>${d}</p></div>`;}
+function v4head(k,t,d){return `${topBar(t,'V5.3.2',false)}<section class="screen v4-screen"><div class="editor-heading"><div class="edition-kicker">${k}</div><h1>${t}</h1><p>${d}</p></div>`;}
 function homeScreen(){
   const last=window.EV51Route?.session();
   const status=['Nouveau parcours illustré','Parcours de révision conservé','Chapitre de référence'];
-  return `<main class="screen edition-home ev51-home"><header class="edition-mast"><div class="edition-logo" aria-hidden="true">É.</div><div><div class="edition-brand">ÉDUVISION</div><div class="edition-meta">ÉCONOMIE · PREMIÈRE STMG · V5.3.1</div></div></header>
+  return `<main class="screen edition-home ev51-home"><header class="edition-mast"><div class="edition-logo" aria-hidden="true">É.</div><div><div class="edition-brand">ÉDUVISION</div><div class="edition-meta">ÉCONOMIE · PREMIÈRE STMG · V5.3.2</div></div></header>
   <div class="ev51-intro"><div class="ev51-intro-copy"><p class="ev51-eyebrow">01—11 · TON PARCOURS D’ÉCONOMIE</p><h1>L’économie au quotidien</h1><p>Choisis un chapitre pour comprendre les décisions économiques, t’entraîner et suivre tes progrès à ton rythme.</p></div><img src="${editionImages[1]}" alt="Un lycéen réfléchit à ses choix d’achat et d’épargne en ville"></div>
   ${last?`<section class="ev51-resume" aria-label="Dernière session"><div><p class="ev51-eyebrow">Ta dernière session</p><h2>Chapitre ${last.chapter} · ${catalog[last.chapter-1].title}</h2><p>${EV51Route.label(last)}</p></div><button type="button" data-v51-resume>Reprendre ma session →</button></section>`:''}
   <section><h2>Choisir un chapitre</h2><div class="ev51-cards">${catalog.slice(0,3).map((c,i)=>`<button type="button" class="ev51-card" data-v51-open="${c.number}"><span>Chapitre 0${c.number}</span><strong>${c.title}</strong><small>${status[i]} →</small></button>`).join('')}</div>
   <button type="button" class="ev51-all" data-go="chapters">Voir les 11 chapitres →</button></section>
   <details class="edition-install"><summary>Installer l’application</summary><p>Android : Chrome → Installer l’application. iPhone : Safari → Partager → Sur l’écran d’accueil. Une première ouverture en ligne est nécessaire.</p></details>
-  <footer class="edition-footer">V5.3.1 · Lycée Montaigne · Mulhouse · Laboratoire</footer></main>`;
+  <footer class="edition-footer">V5.3.2 · Lycée Montaigne · Mulhouse · Laboratoire</footer></main>`;
 }
 function programScreen(){
   return v4head('5 thèmes · 11 chapitres','Mon programme','Trois chapitres sont accessibles. Les autres sont présentés pour te repérer dans le programme.')+

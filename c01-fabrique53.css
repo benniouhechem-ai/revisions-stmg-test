@@ -58,3 +58,35 @@
 .f53-observe dl:has([data-f53-need]){grid-template-columns:repeat(6,minmax(0,1fr))}
 .f53-observe dl:has([data-f53-need])>div{grid-column:span 2;overflow-wrap:anywhere}
 .f53-observe dl:has([data-f53-need])>div[data-f53-need]{grid-column:span 3;background:#e8f4f0;color:#153e37}
+/* PROD-004 : indices écrits et représentés, en complément des réactions. */
+.f532 .f532-rating{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.22rem .45rem;font-size:.81rem;line-height:1.35;color:#193e52;margin:.25rem 0}
+.f532 .f532-rating>span{display:inline}
+.f532 .f532-rating strong{display:inline}
+.f532 .f532-icons{white-space:nowrap;display:inline-flex!important;gap:.14rem}
+.f532-icons i{display:inline-block;width:1rem;height:1rem;color:#6b7280}
+.f532-icons .on{color:#946300}
+.f532-icons.book .on{color:#076d68}
+.f532-icons svg{width:100%;height:100%;fill:currentColor}
+.f532 .f532-budget{padding:.45rem .55rem;border-radius:.43rem;background:#fff;margin:.5rem 0;color:#17384b}
+.f532 .f532-method,.f532 .f532-pending{background:#edf5f5;color:#20495c;padding:.6rem .78rem;border-radius:.55rem;border:1px solid #bdd0d7;margin:0 0 .75rem;line-height:1.45}
+.f532 .f532-method summary{cursor:pointer;min-height:44px;display:list-item;padding:.35rem 0;font-weight:720}
+.f532 .f532-method p{margin:.25rem 0 .05rem}
+.f532 .f532-pending{min-height:3.1rem;display:grid;place-items:center;text-align:center;margin:0;font-size:.87rem}
+.f532 .f53-option .f532-rating{margin:.27rem 0 0}
+.f532 .f53-observe{position:static}
+.f532 .f532-reactions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.5rem 0}
+.f532 .f532-reactions div{background:#fff;border:1px solid #bad3c7;border-radius:.45rem;padding:.45rem .55rem;min-width:0}
+.f532 .f532-reactions dt{font-weight:770}
+.f532 .f532-reactions dd{margin:.17rem 0 0}
+.f532-tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.7rem}
+.f532-tabs button[aria-current="true"]{background:#205f55;color:#fff;border-color:#205f55}
+.f532-case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.8rem;background:#fff;border:1px solid #bad3c7;border-radius:.65rem;padding:.7rem}
+.f532-case h2{margin:.1rem 0}
+.f532-case figure{margin:0}
+.f532-case figure img,.f532-result-art{width:100%;display:block;max-height:24rem;object-fit:contain;border-radius:.55rem}
+.f532-select{display:block;font-weight:700;margin:.72rem 0;color:#17384b}
+.f532-select select{display:block;width:100%;min-height:44px;border:1px solid #68889c;border-radius:.52rem;color:#102d45;background:#fff;font:inherit;font-weight:500;margin-top:.16rem;padding:.25rem .4rem}
+@container(max-width:540px){.f532 .f532-reactions,.f532-case{grid-template-columns:1fr}}
+/* Lot M005 : image illustrative séparée du cas, sans fausse continuité de personnage. */
+.f532-result-example{margin:.75rem 0 0}
+.f532-result-example figcaption{margin-top:.4rem;font-size:.875rem}

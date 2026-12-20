@@ -1,5 +1,2 @@
-# ÉduVision V5.3.1 · Candidat PROD-003
-
-Chapitre 1 : L’économie, science de la rareté. Base laboratoire V5.2. Voir la notice et les réserves à la racine du dossier de livraison.
-
-Démarrer via un serveur HTTP local ; ne rien publier sans autorisation.
+# ÉduVision V5.3.2 · Candidat PROD-004
+Chapitre 1, lot Atlas M005 intégré. À tester via un serveur HTTP local. Candidat pour audit QA-005, sans validation artistique finale ni autorisation de déploiement. Ne pas modifier GitHub.
