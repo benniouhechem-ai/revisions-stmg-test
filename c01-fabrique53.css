@@ -90,3 +90,23 @@
 /* Lot M005 : image illustrative séparée du cas, sans fausse continuité de personnage. */
 .f532-result-example{margin:.75rem 0 0}
 .f532-result-example figcaption{margin-top:.4rem;font-size:.875rem}
+
+/* Foyer : les regroupements correspondent aux catégories de la mission. */
+.f53-foyer-group+.f53-foyer-group{margin-top:1rem}
+.f53-foyer-group h3{margin:.5rem 0;padding:.3rem .55rem;border-left:.23rem solid #1f6259;background:#e8f4f0;border-radius:.2rem;font-size:1rem;line-height:1.35}
+.f532 .f532-method ul{padding-inline-start:1.25rem;margin:.5rem 0}
+.f532 .f532-method li+li{margin-top:.3rem}
+[data-f53-retry-foyer]{margin-top:.2rem}
+/* Post-audit 5.3.2 : verdict de sortie après les quatre réactions. */
+.f532 .f532-outing-verdict {
+ border-inline-start:.35rem solid #a34914;
+ background:#fff3df;
+ padding:.75rem .9rem;
+ border-radius:.4rem;
+ color:#5f290b;
+}
+.f532 .f532-outing-verdict[data-ok="true"] {
+ border-inline-start-color:#21755c;
+ background:#e9f8f2;
+ color:#164e3e;
+}
