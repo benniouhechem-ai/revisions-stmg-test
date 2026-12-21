@@ -56,7 +56,7 @@
  const intro=[
  ['besoins','Besoins, biens et services','Distinguer ce que l’on cherche à satisfaire et ce que l’on utilise pour y parvenir.'],
  ['agents','Les agents économiques','Identifier les acteurs et expliquer leur rôle principal.'],
- ['arbitrages','Rareté, choix et arbitrages','Vérifier les contraintes, comparer les solutions et expliquer une décision.']
+ ['arbitrages','Rareté, choix et arbitrages','Quand une ressource ne suffit pas à tous les usages, il faut décider lequel privilégier.']
  ];
  const heading=(tag,title,desc)=>'<header class="evc01p-hero"><p class="evc01p-kicker">'+tag+'</p><h1 data-evc01p-focus tabindex="-1">'+title+'</h1><p>'+desc+'</p></header>';
  const scene=(label,title,body)=>'<article class="evc01p-panel"><p class="evc01p-kicker">'+label+'</p><h2>'+title+'</h2>'+body+'</article>';
@@ -64,7 +64,7 @@
  const illustration=()=>'<figure class="evc01p-figure evc01p-jardin">'+
   '<img src="atlas/m005/c01-v532-jardin.webp" width="1200" height="751" alt="Deux lycéens et une enseignante étudient une cuve d’eau, les jeunes plants et les bacs cultivés du jardin du lycée.">'+
   '<dl><div><dt>Réserve disponible</dt><dd>100 L</dd></div><div><dt>Jeunes plants</dt><dd>60 L</dd></div><div><dt>Bacs cultivés</dt><dd>55 L</dd></div><div><dt>Manque</dt><dd>15 L</dd></div></dl>'+
-  '<figcaption><strong>Le jardin des choix.</strong> 100 L disponibles pour deux usages qui demandent 115 L au total : il manque 15 L. La cuve est gratuite à l’usage, mais l’eau est rare dans cette situation fictive.</figcaption></figure>';
+  '<figcaption><strong>Le jardin des choix.</strong> 100 L disponibles pour deux usages qui demandent 115 L au total : il manque 15 L. L’eau de la cuve est gratuite à l’usage, mais la quantité disponible est limitée dans cette situation fictive.</figcaption></figure>';
  const views={
   besoins:()=>scene('Un objectif, plusieurs moyens','Du besoin à la réponse',
    '<p>Se déplacer, se nourrir ou communiquer sont des besoins. Un produit n’est pas le besoin lui-même : une élève veut arriver en cours. Elle peut marcher, utiliser un vélo ou prendre le bus. Le choix du moyen dépend de sa situation.</p>'+
@@ -78,11 +78,13 @@
    scene('Une catégorie à part','Le reste du monde',
    '<div class="evc01p-world">'+portrait('globe')+'<div><p>Du point de vue français, le reste du monde regroupe les <strong>agents non résidents</strong> qui entretiennent des relations économiques avec des résidents. La nationalité n’est pas le critère.</p><p class="evc01p-example"><strong>Exemple :</strong> un fabricant non résident, établi au Portugal, vend du matériel à un lycée français. Il relève du reste du monde ; le lycée reste une administration publique.</p></div></div>'+
    tip('À ne pas confondre','Une commune et une association peuvent offrir gratuitement de l’aide. La première relève des administrations publiques ; l’association indépendante, si elle fournit surtout des services non marchands aux ménages, relève des ISBLSM.')),
-  arbitrages:()=>scene('Observer la rareté','Plus d’usages que de ressources',
-   '<p>Les agents ne disposent pas de toutes les ressources qu’ils souhaiteraient employer. Le <strong>revenu</strong> (budget), le <strong>temps</strong>, l’<strong>espace</strong> et l’<strong>information</strong> peuvent limiter ce qu’ils peuvent faire.</p>'+illustration())+
-   scene('Décider sous contraintes','Comparer les possibilités',
-    '<ol class="evc01p-method"><li><strong>Nommer l’objectif.</strong> Dans le jardin, l’équipe veut protéger en priorité les jeunes plants fragiles.</li><li><strong>Vérifier les limites.</strong> Il y a 100 L et l’arrivée d’une autre réserve n’est pas confirmée ; 60 L + 55 L ne tiennent pas dans le stock actuel.</li><li><strong>Comparer, puis décider.</strong> Consacrer 60 L aux jeunes plants laisse 40 L pour les autres bacs. Donner 55 L aux bacs laisserait 45 L aux jeunes plants. Les deux répartitions sont possibles, mais elles ne répondent pas à la même priorité.</li></ol>'+
-    tip('Une justification utile','« Je garde 60 L pour les jeunes plants : ils sont prioritaires et il restera 40 L pour les bacs. » Si 15 L supplémentaires arrivent effectivement, les deux usages complets redeviennent possibles.'))
+  arbitrages:()=>scene('Le jardin du lycée','Deux besoins pour une seule réserve',
+   '<p>Dans le jardin du lycée, deux élèves préparent l’arrosage avec leur enseignante. Les jeunes plants, tout juste repiqués, sont fragiles et risquent de se dessécher si l’arrosage est insuffisant. Les plantes déjà installées dans les autres bacs supportent mieux un arrosage réduit. L’équipe donne donc la priorité aux jeunes plants.</p>'+
+   '<p>L’équipe dispose de <strong>100 L</strong> d’eau dans une cuve, gratuitement à l’usage. Les jeunes plants ont besoin de <strong>60 L</strong> et les autres bacs de <strong>55 L</strong>. Il faudrait <strong>115 L</strong> pour satisfaire les deux besoins. Il manque donc <strong>15 L</strong>.</p>'+illustration())+
+   scene('Deux usages concurrents','Deux répartitions, deux conséquences',
+    '<div class="evc01p-duo"><article><h3>60 L aux jeunes plants, 40 L aux autres bacs</h3><p>Les jeunes plants reçoivent toute l’eau dont ils ont besoin. Les autres bacs reçoivent 40 L sur les 55 L nécessaires : leur arrosage est réduit de 15 L.</p></article><article><h3>45 L aux jeunes plants, 55 L aux autres bacs</h3><p>Les autres bacs sont entièrement arrosés, mais il manque 15 L aux jeunes plants. Leur risque de dessèchement augmente.</p></article></div>'+
+    '<p>L’équipe choisit la <strong>première répartition</strong> : elle protège les plants les plus fragiles et accepte de réduire l’arrosage des bacs qui supportent mieux ce manque.</p>'+
+    tip('La rareté impose un arbitrage','Une ressource est rare lorsque la quantité disponible ne suffit pas à tous les usages souhaités, même si elle est gratuite. Les deux usages sont concurrents : un litre donné à un groupe de plants n’est plus disponible pour l’autre. Choisir une répartition en fonction de la priorité, c’est faire un arbitrage. Le budget, le temps, l’espace ou l’information peuvent aussi limiter les choix.'))
  };
  const navLinks=(items)=>items.map(([id,text])=>'<button type="button" class="evc01p-link" data-evc01p-action="'+id+'">'+text+'</button>').join('');
  const readNext=(id)=>'<div class="evc01p-reading-nav">'+(id==='besoins'?'':navLinks([[ids[ids.indexOf(id)-1],'← Ensemble précédent']]))+navLinks([[id==='arbitrages'?'retenir':ids[ids.indexOf(id)+1],id==='arbitrages'?'Passer à l’essentiel →':'Ensemble suivant →']])+'</div>';

@@ -5,36 +5,45 @@ const actors=['Élèves','Parents','Enseignants','Direction'];
 const sortie=[
  ['patrimoine-local','Patrimoine de proximité',12,1,5,'Trajet, visite des archives et enquête sur des documents anciens.',['Déçus : ils préféraient une sortie plus ludique.','Déçus de voir les élèves si peu enthousiastes, malgré le prix abordable.','Satisfaits : l’enquête s’appuie sur des sources.','Satisfaite : la sortie est peu coûteuse et instructive.'],'Tu renonces à une sortie qui motive davantage les élèves.'],
  ['centre-sciences','Centre de sciences',20,3,5,'Trajet, visite interactive et atelier d’expérimentation en groupe.',['Satisfaits : l’atelier leur permet de manipuler, même si d’autres projets les attiraient davantage.','Satisfaits : le prix reste en dessous du plafond.','Satisfaits : les expériences servent directement le travail en classe.','Satisfaite : le projet concilie coût, intérêt pédagogique et adhésion.'],'Tu renonces à l’option la moins chère et à celle qui plaît le plus aux élèves. En échange, les quatre groupes sont satisfaits.'],
- ['spectacle-debat','Spectacle suivi d’un débat',27,5,2,'Trajet, spectacle puis débat avec les artistes.',['Satisfaits : ils voulaient voir le spectacle.','Neutres : la sortie les intéresse, mais le coût est proche du plafond.','Déçus : le débat est peu lié aux notions étudiées.','Réservée : le projet reste possible, mais mobilise presque toute la participation pour un intérêt pédagogique limité.'],'Tu privilégies l’envie des élèves. À 20 €, le centre de sciences aurait laissé 10 € par élève sous le plafond et offert davantage de liens avec le cours.'],
- ['parc-loisirs','Parc de loisirs',30,5,1,'Trajet et accès aux attractions, sans atelier prévu.',['Satisfaits : les attractions sont très attendues.','Insatisfaits : la participation atteint 30 €, même sans dépassement.','Insatisfaits : aucun atelier n’est prévu en lien direct avec le cours.','Insatisfaite : toute l’enveloppe est utilisée ; il ne reste aucune marge pour absorber un imprévu ou envisager un autre projet dans la même enveloppe.'],'Tu ne dépasses pas le plafond, mais tu ne laisses aucune marge. Le centre de sciences aurait laissé 10 € par élève sous le plafond.']
-].map(([id,label,cost,eleves,ped,offer,reactions,regret])=>({id,label,cost,eleves,ped,offer,reactions,regret,success:id==='centre-sciences'}));
+ ['spectacle-debat','Spectacle suivi d’un débat',27,5,2,'Trajet, spectacle puis débat avec les artistes.',['Satisfaits : ils voulaient voir le spectacle.','Neutres : la sortie les intéresse, mais le coût est proche du plafond.','Déçus : le débat est peu lié aux notions étudiées.','Réservée : le projet reste possible, mais mobilise presque toute la participation pour un intérêt pédagogique limité.'],'Tu privilégies l’envie des élèves. Ce critère ne suffit pas à obtenir l’adhésion des enseignants et de la direction.'],
+ ['parc-loisirs','Parc de loisirs',30,5,1,'Trajet et accès aux attractions, sans atelier prévu.',['Satisfaits : les attractions sont très attendues.','Insatisfaits : la participation atteint 30 €, même sans dépassement.','Insatisfaits : aucun atelier n’est prévu en lien direct avec le cours.','Insatisfaite : toute l’enveloppe est utilisée ; il ne reste aucune marge pour absorber un imprévu ou envisager un autre projet dans la même enveloppe.'],'Tu privilégies les attractions, mais tu renonces à la marge qui aurait permis d’absorber un imprévu.']
+].map(([id,label,cost,eleves,ped,offer,reactions,regret])=>({id,label,cost,eleves,ped,offer,reactions,regret,satisfied:reactions.filter(r=>/^Satisfait/.test(r)).length,success:reactions.every(r=>/^Satisfait/.test(r))}));
+const foyerGroups=['Loisirs','Travail','Confort','Décoration'];
+// Montants et indices fictifs de simulation. Les trois leviers côté élèves ne se cumulent pas dans une même catégorie.
 const foyer=[
- ['billard','Billard',220,4,0,0,'Une activité très attendue, mais coûteuse.'],
- ['babyfoot','Baby-foot',160,3,0,0,'Un jeu collectif qui rassemble pendant la pause.'],
- ['jeux','Jeux de société',50,2,0,0,'Une activité de groupe économique.'],
- ['bureau-ordinateur','Bureau avec ordinateur',115,0,1,0,'Une place pour préparer un projet et consulter des documents.'],
- ['rangement','Rangement adapté',75,0,1,0,'Le matériel se range facilement après usage.'],
- ['canape','Canapé au fond',95,0,0,1,'Un coin pour s’asseoir et discuter, distinct du jeu.'],
- ['aquarium','Aquarium décoratif',170,0,0,0,'Décor agréable mais sans nouveau service ; entretien à prévoir.']
-].map(([id,label,cost,leisure,management,comfort,effect])=>({id,label,cost,leisure,management,comfort,effect}));
+ ['billard','Billard',215,0,4,'Le loisir le plus recherché, mais il réduit le budget pour les autres usages.'],
+ ['babyfoot','Baby-foot',150,0,3,'Un jeu collectif pour les pauses.'],
+ ['jeux','Jeux de société',50,0,2,'Une activité de groupe peu coûteuse.'],
+ ['bureau-ordinateur','Bureau avec ordinateur',110,1,1,'Un poste pour préparer un projet et consulter des documents.'],
+ ['rangement','Rangement adapté',60,1,1,'Un espace pour ranger le matériel après usage.'],
+ ['tableau-blanc','Tableau blanc',55,1,1,'Un support pour organiser le travail à plusieurs.'],
+ ['canape','Canapé',95,2,2,'Un coin confortable pour s’asseoir ensemble.'],
+ ['aquarium','Aquarium',160,2,1,'Une ambiance plus calme, avec un coût élevé et de l’entretien.'],
+ ['fauteuils','Fauteuils',75,2,1,'Des places assises pour lire ou discuter.'],
+ ['plantes-vertes','Plantes vertes',35,3,1,'Quelques plantes pour rendre le lieu plus accueillant.'],
+ ['tableaux-muraux','Tableaux muraux',40,3,1,'Des murs décorés sans occuper le sol.'],
+ ['tapis','Tapis',55,3,1,'Un tapis pour délimiter le coin détente.']
+].map(([id,label,cost,group,points,effect])=>({id,label,cost,group,points,effect}));
 const budget=360,reserve=100;
 function calcFoyer(ids){
  const items=foyer.filter(x=>ids.includes(x.id));
  const cost=items.reduce((s,x)=>s+x.cost,0),left=budget-cost;
- const relax=Math.max(0,...items.map(x=>x.leisure)),comfort=Number(items.some(x=>x.comfort));
- const management=items.filter(x=>x.management).length,reserveBonus=items.length>0&&left>=reserve?2:0;
- const student=items.length?Math.min(5,1+relax+comfort):0;
+ const best=group=>Math.max(0,...items.filter(x=>x.group===group).map(x=>x.points));
+ const relax=best(0),comfort=best(2),decor=best(3);
+ const management=items.filter(x=>x.group===1).length,reserveBonus=items.length>0&&left>=reserve?2:0;
+ const student=items.length?Math.min(5,1+relax+comfort+decor):0;
  const direction=items.length?Math.min(5,1+management+reserveBonus):0;
- return {items,cost,left,student,direction,relax,comfort,management,reserveBonus,valid:items.length>0&&left>=0,win:items.length>0&&left>=0&&student>=4&&direction>=4};
+ const valid=items.length>0&&left>=0;
+ return {items,cost,left,student,direction,relax,comfort,decor,management,reserveBonus,valid,
+  win:valid&&student>=4&&direction>=4,perfect:valid&&student===5&&direction===5};
 }
 const needs=[
- {id:'ordinateur',person:'Amel',need:'Amel veut préparer ses exposés à la maison. Elle doit acquérir un ordinateur dont elle pourra se servir régulièrement. Une boutique le vend pour 240 €.',solution:'achat',agent:'entreprise',nature:'bien',reaction:'Amel repart avec l’ordinateur : il lui appartient désormais.',why:'Il s’agit d’un bien : un objet matériel est vendu par une entreprise. La vente est marchande. Un prêt ou une simple utilisation ne donnerait pas la propriété de l’appareil.'},
- {id:'aide-devoirs',person:'Nassim',need:'Nassim veut mieux comprendre les consignes avant de faire ses devoirs. Une association financée par des dons propose un accompagnement gratuit, sans adhésion payante.',solution:'aide',agent:'association',nature:'non-marchand',reaction:'Nassim refait un exercice avec un bénévole, sans payer.',why:'L’association réalise une prestation : aucun objet n’est vendu. Le service est non marchand, car il est fourni gratuitement à l’élève et financé ici par des dons.'},
- {id:'impression',person:'Lou',need:'Lou veut imprimer un dossier déjà rédigé. Chez un imprimeur, la prestation coûte 0,20 € par page : elle paie pour faire imprimer son fichier.',solution:'impression',agent:'entreprise',nature:'marchand',reaction:'Lou paie l’imprimeur et récupère son dossier.',why:'Le paiement rémunère la prestation d’impression, fournie par une entreprise. C’est donc un service marchand, même si Lou repart avec des feuilles.'}
+ {id:'ordinateur',person:'Léa',need:'Léa veut préparer ses exposés à la maison. Elle doit acquérir un ordinateur dont elle pourra se servir régulièrement. Une boutique le vend pour 240 €.',agent:'entreprise',nature:'bien',reaction:'Léa repart avec l’ordinateur : il lui appartient désormais.',why:'La boutique est une entreprise privée non financière. Elle vend un objet matériel, l’ordinateur, à 240 € : c’est un bien marchand.',caption:'Léa repart avec son ordinateur.'},
+ {id:'aide-devoirs',person:'Nassim',need:'Nassim veut mieux comprendre les consignes avant de faire ses devoirs. Une association financée par des dons propose un accompagnement gratuit, sans adhésion payante.',agent:'association',nature:'non-marchand',reaction:'Nassim comprend mieux les consignes après avoir refait un exercice avec un bénévole, sans payer.',why:'L’association est ici une ISBLSM (institution sans but lucratif au service des ménages). Elle propose un accompagnement gratuit, financé par des dons : c’est un service non marchand.',caption:'Nassim a reçu une aide pour comprendre son exercice.'},
+ {id:'impression',person:'Lou',need:'Lou veut imprimer un dossier déjà rédigé. Chez un imprimeur, la prestation coûte 0,20 € par page : elle paie pour faire imprimer son fichier.',agent:'entreprise',nature:'marchand',reaction:'Lou paie l’imprimeur et récupère son dossier.',why:'L’imprimeur est une entreprise privée non financière. Le paiement rémunère la prestation d’impression : c’est un service marchand, même si Lou repart avec des feuilles.',caption:'Lou récupère son dossier imprimé.'}
 ];
 const category={
- solution:{label:'Quelle solution répond à ce besoin ?',choices:[['achat','Acheter un ordinateur'],['aide','Bénéficier d’une aide aux devoirs'],['impression','Faire imprimer son fichier']]},
- agent:{label:'Quel agent fournit le bien ou le service ?',choices:[['entreprise','Une entreprise non financière'],['association','Une association au service des ménages'],['administration','Une administration publique']]},
+ agent:{label:'Quel agent fournit le bien ou le service ?',choices:[['menage','Ménage'],['entreprise','Entreprise (privée) non financière'],['entreprise-financiere','Entreprise financière'],['administration','Administration publique'],['association','ISBLSM (association)'],['reste-du-monde','Reste du monde']]},
  nature:{label:'Quelle est la nature de l’offre ?',choices:[['bien','Un bien marchand'],['marchand','Un service marchand'],['non-marchand','Un service non marchand']]}
 };
 const mapItems=[['sortie','Sortie scolaire'],['foyer','Foyer des élèves'],['besoins','À chacun son besoin']];
@@ -50,11 +59,9 @@ const art={
    ['bureau-ordinateur','bureau-ordinateur',13],['billard','billard',20],['babyfoot','baby-foot',21],['jeux','jeux',22]
   ].map(([id,file,z])=>[id,[m005+'foyer-'+file+'.webp',z]]))
  },
- besoins:{
-  ordinateur:{base:m005+'besoin-ordinateur.webp',result:m005+'solution-ordinateur.webp',alt:'Une lycéenne devant un ordinateur endommagé.',resultAlt:'Un lycéen examine un ordinateur neuf avec un vendeur.'},
-  'aide-devoirs':{base:m005+'besoin-soutien-associatif.webp',alt:'Un lycéen bénéficie d’un accompagnement aux devoirs.'},
-  impression:{base:m005+'besoin-impression.webp',alt:'Une lycéenne reçoit des documents imprimés au comptoir.'}
- }
+ // Les nouvelles paires de scènes Atlas doivent être fournies ensemble :
+ // ordinateur, aide-devoirs, impression → {base, result, alt, resultAlt}.
+ besoins:{}
 };
 function getArt(){
  const incoming=window.EVFAB532_ART||{};
@@ -64,7 +71,19 @@ function getArt(){
  }));
  return {...art,...incoming,sortie:assets};
 }
+function getFoyerArt(){
+ const incoming=window.EVFAB532_ART?.foyer||{};
+ const base=incoming.base||art.foyer.base;
+ // Un nouveau fond doit être livré avec ses calques alignés ; ne pas superposer des cadres d’un autre plan.
+ const layers={...(base===art.foyer.base?art.foyer.layers:{})};
+ for(const [key,value] of Object.entries(incoming.layers||{})){
+  const id=key==='baby-foot'?'babyfoot':key;
+  if(foyer.some(x=>x.id===id)&&Array.isArray(value)&&typeof value[0]==='string'&&value[0]&&Number.isFinite(Number(value[1])))layers[id]=[value[0],Number(value[1])];
+ }
+ return {base,layers};
+}
 const elArt=(src,attr='',alt='')=>src?'<img '+attr+' loading="eager" src="'+esc(src)+'" alt="'+esc(alt)+'">':'';
+const needArt=entry=>entry&&typeof entry.base==='string'&&entry.base.length>0&&typeof entry.result==='string'&&entry.result.length>0&&entry.base!==entry.result?entry:null;
 const noArt=msg=>'<p class="f532-pending">'+esc(msg)+'</p>';
 const euro=n=>new Intl.NumberFormat('fr-FR').format(n)+' €';
 const rating=(name,n,type='star')=>{
@@ -76,15 +95,16 @@ function presenceOfOld(state){
  const p52=!!rounds&&typeof rounds==='object'&&Object.values(rounds).some(r=>r&&(r.before||r.after||(typeof r.draft==='string'&&r.draft.trim())||(Array.isArray(r.selected)&&r.selected.length)));
  const missions=state.fabriqueV53?.missions;
  const p53=!!missions&&typeof missions==='object'&&Object.values(missions).some(r=>r&&(r.confirmed||(Array.isArray(r.selected)&&r.selected.length)));
- return [p52?'V5.2':null,p53?'V5.3 ou V5.3.1':null].filter(Boolean).join(' et ');
+ const p532=Object.values(state.fabriqueV532?.missions||{}).some(r=>r&&(r.confirmed||(Array.isArray(r.selected)&&r.selected.length)||Object.values(r.answers||{}).some(a=>a&&Object.values(a).some(Boolean))));
+ return [p52?'V5.2':null,p53?'V5.3 ou V5.3.1':null,p532?'V5.3.2 publiée':null].filter(Boolean).join(' et ');
 }
 function mount(host,{state,save=()=>{}}){
  const graphics=getArt();
  const prior=presenceOfOld(state), note=prior?'<p class="f53-caution" data-f53-legacy><strong>Ancienne Fabrique ('+prior+') :</strong> les plans et brouillons enregistrés restent sur cet appareil, mais ils ne sont plus affichés ni repris dans les nouvelles missions.</p>':'';
- let active=state.fabriqueV532?.scenario;
+ let active=state.fabriquePost532?.scenario;
  if(!mapItems.some(([id])=>id===active))active=null;
- function rec(){return state.fabriqueV532??={scenario:null,missions:{}};}
- function mission(){return state.fabriqueV532?.missions?.[active]||{};}
+ function rec(){return state.fabriquePost532??={scenario:null,missions:{}};}
+ function mission(){return state.fabriquePost532?.missions?.[active]||{};}
  function edit(){const r=rec();r.missions??={};return r.missions[active]??={};}
  function choiceIDs(){const v=mission().selected;return Array.isArray(v)?v:[];}
  function map(focus=false){
@@ -100,9 +120,10 @@ function mount(host,{state,save=()=>{}}){
  const panel='<aside class="f53-observe" tabindex="-1"><h2>Les effets de ton choix</h2><figure data-f53-stage></figure><div data-f53-metrics></div><p data-f53-status role="status" aria-live="polite"></p></aside>';
  function budgetScreen(focus){
   const outing=active==='sortie', data=outing?sortie:foyer, selected=choiceIDs();
-  const options=data.map(o=>'<label class="f53-option"><input type="'+(outing?'radio':'checkbox')+'" name="f53-option" value="'+o.id+'" '+(selected.includes(o.id)?'checked':'')+'><span><strong>'+o.label+'</strong><small>'+euro(o.cost)+(outing?' / élève':'')+'</small><span>'+(outing?o.offer:o.effect)+'</span>'+(outing?rating('Satisfaction des élèves',o.eleves)+rating('Intérêt pédagogique',o.ped,'book'):'')+'</span></label>').join('');
-  const head=outing?'Ta classe a reçu quatre projets de sortie proposés par des élèves. Tous peuvent avoir lieu. À toi de retenir celui qui satisfait le plus de groupes sans dépasser 30 € par élève.':'Tu représentes les élèves au conseil de la vie lycéenne (CVL). Choisis comment équiper et décorer le foyer. La direction veut un espace facile à ranger et à faire vivre ; les élèves souhaitent surtout un lieu convivial.';
-  const criteria=outing?'<p class="f53-caution">Données fictives. Les étoiles et les livres sont des indices comparatifs, pas un sondage ni le nombre de groupes satisfaits.</p>':'<p class="f53-caution">Données fictives. Réussir : respecter les '+euro(budget)+' et obtenir au moins 4 étoiles sur 5 des deux côtés.</p><details class="f532-method"><summary>Comment les étoiles sont-elles calculées ?</summary><p>Sans aménagement : 0 étoile. Dès qu’un équipement est retenu, chaque groupe part à 1 étoile. Pour les élèves, seul le loisir le plus attractif compte (billard +4, baby-foot +3, jeux +2) ; le canapé apporte +1 pour le confort, dans la limite de 5. Pour la direction, bureau et rangement donnent chacun +1 ; garder au moins '+euro(reserve)+' pour d’autres besoins donne +2. L’aquarium n’apporte pas d’étoile. Les deux indices ne s’additionnent pas.</p></details>';
+  const option=o=>'<label class="f53-option"><input type="'+(outing?'radio':'checkbox')+'" name="f53-option" value="'+o.id+'" '+(selected.includes(o.id)?'checked':'')+'><span><strong>'+o.label+'</strong><small>'+euro(o.cost)+(outing?' / élève':'')+'</small><span>'+(outing?o.offer:o.effect)+'</span>'+(outing?rating('Satisfaction des élèves',o.eleves)+rating('Intérêt pédagogique',o.ped,'book'):'')+'</span></label>';
+  const options=outing?data.map(option).join(''):foyerGroups.map((label,i)=>'<section class="f53-foyer-group" aria-labelledby="f53-foyer-group-'+i+'"><h3 id="f53-foyer-group-'+i+'">'+label+'</h3>'+data.filter(o=>o.group===i).map(option).join('')+'</section>').join('');
+  const head=outing?'Ta classe a reçu quatre projets de sortie proposés par des élèves. Ton objectif : satisfaire le plus de groupes possible (élèves, parents, enseignants et direction), sans dépasser 30 € par élève. Les quatre projets respectent le plafond.':'Tu représentes les élèves au conseil de la vie lycéenne (CVL). Choisis comment équiper et décorer le foyer. Les élèves veulent un lieu convivial ; la direction souhaite un espace qui facilite le travail et laisse, si possible, une réserve pour d’autres besoins.';
+  const criteria=outing?'<p class="f53-caution">Données fictives. Les étoiles et les livres donnent des repères avant de choisir. Pour décider si l’objectif est atteint, observe ensuite la réaction des quatre groupes.</p>':'<p class="f53-caution">Données fictives. Réussir : respecter les '+euro(budget)+' et obtenir au moins 4 étoiles sur 5 des deux côtés.</p><details class="f532-method"><summary>Comment les étoiles sont-elles calculées ?</summary><p>Sans aménagement : 0 étoile. Avec un aménagement, chaque groupe part à 1 étoile, avec un maximum de 5.</p><ul><li><strong>Élèves :</strong> seul le meilleur choix de chaque famille compte : loisirs (billard +4, baby-foot +3, jeux +2), confort (canapé +2, aquarium ou fauteuils +1), décoration (une étoile dès qu’au moins un décor est choisi).</li><li><strong>Direction :</strong> +1 par équipement de travail et +2 si tu conserves au moins '+euro(reserve)+' en réserve.</li></ul><p>Les deux indices ne s’additionnent pas.</p></details>';
   body(outing?'Sortie scolaire':'Foyer des élèves',outing?'Choisir pour la classe':'Aménager avec le CVL',head,criteria+'<div class="f53-grid"><fieldset><legend>'+(outing?'Choisis un projet':'Compose ton aménagement')+'</legend>'+options+'<button class="f53-show-scene" type="button" data-f53-show-scene>Voir la scène et les indicateurs ↑</button></fieldset>'+panel+'</div>'+controls,focus);
   budgetUpdate();
  }
@@ -118,29 +139,31 @@ function mount(host,{state,save=()=>{}}){
    stage.innerHTML=o?'<div class="f53-out">'+(src?elArt(src,'data-f53-out="'+o.id+'"'):noArt('Scène de la sortie en attente du lot graphique Atlas M005.'))+'<strong>'+o.label+'</strong></div><figcaption>'+(pending?'Visuel du projet. Scène de la sortie réalisée en attente du lot graphique Atlas M005. ': '')+o.offer+'</figcaption>':'<p class="f53-stage-start">Choisis un projet pour l’observer.</p>';
    metrics.innerHTML=o?'<p class="f532-budget"><strong>'+euro(o.cost)+' / élève</strong> · plafond 30 €</p>'+rating('Satisfaction des élèves',o.eleves)+rating('Intérêt pédagogique',o.ped,'book'):'';
    status.textContent=o?(o.cost===30?'Plafond atteint exactement. La sortie est réalisable.':'Sortie réalisable. Il reste '+euro(30-o.cost)+' sous le plafond, par élève.'):'';
-   if(o)report='<h2>'+(o.success?'Réussite complète':'La sortie est retenue')+'</h2><p>Dans cette simulation, la sortie a lieu. Voici les réactions :</p><dl class="f532-reactions">'+actors.map((a,i)=>'<div><dt>'+a+'</dt><dd>'+o.reactions[i]+'</dd></div>').join('')+'</dl><p><strong>Ce à quoi tu renonces :</strong> '+o.regret+'</p>';
+   if(o)report='<h2>Les réactions à la sortie</h2><p>La sortie a lieu : le coût par élève respecte le plafond de 30 €.</p><dl class="f532-reactions">'+actors.map((a,i)=>'<div><dt>'+a+'</dt><dd>'+o.reactions[i]+'</dd></div>').join('')+'</dl><p class="f532-outing-verdict" data-f532-verdict data-ok="'+o.success+'"><strong>Verdict : '+(o.success?'objectif atteint':'objectif non atteint')+'.</strong> '+(o.satisfied===1?'Un groupe sur 4 est satisfait.':o.satisfied+' groupes sur 4 sont satisfaits.')+'</p><p><strong>Ce à quoi tu renonces :</strong> '+o.regret+'</p><div class="f53-actions"><button type="button" data-f532-sortie-retry>Réessayer la sortie</button></div>';
   }else{
-   const f=calcFoyer(ids),a=graphics.foyer;
+   const f=calcFoyer(ids),a=getFoyerArt();
    valid=f.valid;confirm.textContent='Valider l’aménagement';
-   const layer=x=>a?.layers?.[x.id];const visible=f.items.filter(layer).sort((x,y)=>layer(x)[1]-layer(y)[1]);
-   stage.innerHTML=a?.base?'<div class="f53-room">'+elArt(a.base,'data-f53-base')+visible.map(x=>elArt(layer(x)[0],'data-f53-layer="'+x.id+'" style="z-index:'+Number(layer(x)[1])+'"')).join('')+'</div>':noArt('Plan et calques du foyer en attente du lot graphique Atlas M005.');
-   if(f.items.length)stage.innerHTML+='<figcaption>'+(f.left<0?'Aperçu hors budget : ':'Équipements sélectionnés : ')+f.items.map(x=>x.label).join(', ')+'.</figcaption>';
+   const layer=x=>a.layers[x.id];const visible=f.items.filter(layer).sort((x,y)=>layer(x)[1]-layer(y)[1]);
+   const missing=f.items.filter(x=>!layer(x));
+   stage.innerHTML='<div class="f53-room">'+elArt(a.base,'data-f53-base','Plan du foyer des élèves.')+visible.map(x=>elArt(layer(x)[0],'data-f53-layer="'+x.id+'" style="z-index:'+Number(layer(x)[1])+'"')).join('')+'</div>';
+   stage.innerHTML+='<figcaption>'+(f.items.length?(f.left<0?'Aperçu hors budget : ':'Équipements sélectionnés : ')+f.items.map(x=>x.label).join(', ')+'.':'Le foyer avant ton aménagement.')+'</figcaption>';
+   if(missing.length)stage.innerHTML+=noArt('Non représenté dans cet aperçu : '+missing.map(x=>x.label).join(', ')+'. Le coût et les étoiles tiennent compte de tous tes choix.');
    metrics.innerHTML='<p class="f532-budget"><strong>'+euro(f.cost)+' / '+euro(budget)+'</strong> · '+(f.left>=0?euro(f.left)+' disponibles':euro(-f.left)+' de dépassement')+'</p>'+rating('Satisfaction des élèves',f.student)+rating('Satisfaction de la direction',f.direction);
-   status.textContent=f.left<0?'L’aménagement dépasse le budget de '+euro(-f.left)+'.':!f.items.length?'Sélectionne un équipement.':f.win?'Les deux indices atteignent quatre étoiles ou plus.':'Le choix respecte le budget. Au moins un groupe est sous quatre étoiles.';
-   const omitted=foyer.filter(o=>!ids.includes(o.id)).sort((a,b)=>b.leisure-a.leisure);
-   const alt=omitted.find(o=>calcFoyer([...ids,o.id]).left<0)||omitted[0];
-   const regret=alt?(calcFoyer([...ids,alt.id]).left<0?'Ajouter « '+alt.label+' » ferait dépasser le budget. Pour le retenir, il faut renoncer à un équipement déjà choisi.':'Tu laisses de côté « '+alt.label+' ». Ajouter cet équipement utiliserait '+euro(alt.cost)+' de la réserve ; celle-ci peut servir à d’autres besoins.'): 'Tous les équipements ont été retenus.';
-   report='<h2>'+(f.win?'Aménagement équilibré':'Aménagement possible, objectif partiellement atteint')+'</h2><p><strong>Élèves :</strong> '+(f.student>=4?'les loisirs et le confort répondent bien à leurs attentes.':'il manque un loisir suffisamment attractif ou du confort.')+' <strong>Direction :</strong> '+(f.direction>=4?'le plan couvre un besoin d’organisation et/ou préserve une réserve suffisante.':'le bureau, le rangement ou la réserve ne suffisent pas à atteindre l’objectif.')+'</p><p><strong>Ce à quoi tu renonces :</strong> '+regret+'</p><p><strong>Budget disponible après aménagement :</strong> '+euro(f.left)+'.</p>';
+   status.textContent=f.left<0?'L’aménagement dépasse le budget de '+euro(-f.left)+'.':!f.items.length?'Sélectionne un équipement.':'Le choix respecte le budget. Compare les deux indices avant de valider.';
+   const verdict=f.perfect?'Réussite complète : 5/5 pour les deux groupes':f.win?'Objectif atteint : les deux groupes sont satisfaits':'Objectif non atteint : au moins un groupe est sous 4/5';
+   const nextStudent=f.student>=4?'Les aménagements choisis répondent à leurs attentes.':'Renforce les loisirs, le confort ou l’ambiance, sans multiplier des achats qui apportent les mêmes étoiles.';
+   const nextDirection=f.direction>=4?'Le plan répond à ses attentes.':'Vérifie l’équipement de travail et la réserve restante.';
+   report='<h2 data-f53-foyer-verdict="'+(f.perfect?'perfect':f.win?'success':'partial')+'">'+verdict+'</h2><p><strong>Élèves : '+f.student+'/5.</strong> '+nextStudent+'</p><p><strong>Direction : '+f.direction+'/5.</strong> '+nextDirection+'</p><p><strong>Réserve restante : '+euro(f.left)+'.</strong> '+(f.reserveBonus?'Elle garde de la marge pour d’autres besoins.':'Ajouter du matériel maintenant réduit la marge pour la suite.')+'</p><div class="f53-actions"><button type="button" data-f53-retry-foyer>Nouvelle tentative</button></div>';
   }
   confirm.disabled=!valid;feedback.hidden=!valid||!mission().confirmed;feedback.innerHTML=feedback.hidden?'':report;
  }
  function currentNeed(){return needs.find(n=>n.id===mission().case)||needs[0];}
  function needScreen(focus){
   const n=currentNeed(),a=mission().answers?.[n.id]||{};
-  const artwork=graphics.besoins?.[n.id];
+  const artwork=needArt(graphics.besoins?.[n.id]);
   const options=Object.entries(category).map(([field,m])=>'<label class="f532-select">'+m.label+'<select data-f532-field="'+field+'"><option value="">Choisis une réponse</option>'+m.choices.map(([id,label])=>'<option value="'+id+'" '+(a[field]===id?'selected':'')+'>'+label+'</option>').join('')+'</select></label>').join('');
   const menu='<nav class="f532-tabs" aria-label="Choisir une personne">'+needs.map(x=>'<button type="button" data-f532-case="'+x.id+'" '+(x===n?'aria-current="true"':'')+'>'+x.person+'</button>').join('')+'</nav>';
-  body('À chacun son besoin','Besoins, agents, biens et services','Trois lycéens ont un besoin concret. Pour chacun, associe une solution, l’agent qui la fournit et la nature de l’offre.',menu+'<section class="f532-case"><div><h2>'+n.person+'</h2><p>'+n.need+'</p>'+options+'</div>'+(artwork?'<figure>'+elArt(typeof artwork==='string'?artwork:artwork.base||artwork.result,'data-f532-need-art',artwork.alt)+'</figure>':'<aside>'+noArt('Scène d’Atlas M005 en attente. Le cas et sa correction sont disponibles.')+'</aside>')+'</section>'+controls,focus);
+  body('À chacun son besoin','Besoins, agents, biens et services','Pour chaque situation, identifie l’agent qui fournit le bien ou le service, puis précise la nature de son offre.',menu+'<section class="f532-case"><div><h2>'+n.person+'</h2><p>'+n.need+'</p>'+options+'</div>'+(artwork?'<figure>'+elArt(artwork.base,'data-f532-need-art',artwork.alt||'Situation de départ : '+n.person+'.')+'</figure>':'<aside>'+noArt('Illustrations de ce cas en attente du nouveau lot Atlas. Tu peux résoudre le cas à partir du texte.')+'</aside>')+'</section>'+controls,focus);
   needUpdate();
  }
  function needUpdate(){
@@ -149,9 +172,9 @@ function mount(host,{state,save=()=>{}}){
   b.disabled=!ready;b.textContent='Vérifier mes réponses';f.hidden=!ready||!a.checked;
   if(f.hidden){f.innerHTML='';return;}
   const ok=ks.filter(k=>a[k]===n[k]).length;
-  f.innerHTML='<h2>'+ok+' / 3 réponses justes</h2><p><strong>Ce qui se passe :</strong> '+n.reaction+'</p><p>'+n.why+'</p><ul>'+ks.map(k=>'<li>'+(a[k]===n[k]?'✓ Exact : ':'À revoir : ')+category[k].choices.find(([id])=>id===n[k])[1]+'.</li>').join('')+'</ul>';
-  const maybe=graphics.besoins?.[n.id]?.result;
-  if(maybe)f.innerHTML+='<figure class="f532-result-example">'+elArt(maybe,'class="f532-result-art"',graphics.besoins[n.id].resultAlt)+'<figcaption>Autre scène illustrative : un achat d’ordinateur en magasin.</figcaption></figure>';
+  f.innerHTML='<h2>'+ok+' / '+ks.length+' réponses justes</h2><p><strong>Ce qui se passe :</strong> '+n.reaction+'</p><p>'+n.why+'</p><ul>'+ks.map(k=>'<li>'+(a[k]===n[k]?'✓ Exact : ':'À revoir : ')+category[k].choices.find(([id])=>id===n[k])[1]+'.</li>').join('')+'</ul>';
+  const artwork=needArt(graphics.besoins?.[n.id]);
+  if(artwork)f.innerHTML+='<figure class="f532-result-example">'+elArt(artwork.result,'class="f532-result-art" data-f532-need-result',artwork.resultAlt||n.caption)+'<figcaption>'+n.caption+'</figcaption></figure>';
  }
  function draw(focus=false){if(active==='besoins')needScreen(focus);else if(active)budgetScreen(focus);else map(focus);}
  host.addEventListener('change',ev=>{
@@ -168,6 +191,12 @@ function mount(host,{state,save=()=>{}}){
   else if(active==='besoins'&&b.dataset.f532Case&&needs.some(n=>n.id===b.dataset.f532Case)){edit().case=b.dataset.f532Case;save();needScreen();host.querySelector('[data-f532-case="'+b.dataset.f532Case+'"]')?.focus();}
   else if(b.hasAttribute('data-f53-show-scene')){const p=host.querySelector('.f53-observe');p.focus({preventScroll:true});p.scrollIntoView({block:'start'});}
   else if(b.hasAttribute('data-f53-map')){active=rec().scenario=null;save();map(true);}
+  else if(active==='foyer'&&b.hasAttribute('data-f53-retry-foyer')){
+   const r=edit();r.selected=[];r.confirmed=false;save();budgetScreen(true);
+  }
+  else if(active==='sortie'&&b.hasAttribute('data-f532-sortie-retry')){
+   const r=edit();r.selected=[];r.confirmed=false;save();budgetScreen();host.querySelector('input[name="f53-option"]')?.focus();
+  }
   else if(b.hasAttribute('data-f53-confirm')&&!b.disabled){
    if(active==='besoins'){edit().answers[currentNeed().id].checked=true;save();needUpdate();}
    else {edit().confirmed=true;save();budgetUpdate();}
