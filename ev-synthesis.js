@@ -185,6 +185,7 @@
         ${body}
         ${current.takeaway?`<footer class="evs-takeaway"><span>${pict(current.icon)}</span><div><strong>${texts(current.takeaway.title)}</strong><p>${texts(current.takeaway.text)}</p></div></footer>`:''}
         </section></section>`;
+      if(variants===sharedC3) STMGProgress.confirmReading(root.querySelector(".evs-panel"),3,current.id);
       const tabs = [...root.querySelectorAll('[data-evs-tab]')];
       tabs.forEach((tab,i)=>{
         tab.addEventListener('click',()=>setTab(tab.dataset.evsTab,true));

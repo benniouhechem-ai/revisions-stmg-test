@@ -239,7 +239,7 @@ function mount(root, options={}){
   buttons.forEach((b,j)=>{b.setAttribute('aria-selected',String(j===selected));b.tabIndex=j===selected?0:-1;});
   panel.setAttribute('aria-labelledby',id+'-t'+selected);
   panel.className='c03ls-panel tab-'+key[selected];
-  if(selected===0)panel.innerHTML=essential(i,notions);
+  if(selected===0){panel.innerHTML=essential(i,notions); STMGProgress.confirmReading(panel,3,"lesson"+i);}
   if(selected===1){
     panel.innerHTML=practice(i);
     panel.querySelector('[data-replay]').addEventListener('click',e=>animate(e.currentTarget));

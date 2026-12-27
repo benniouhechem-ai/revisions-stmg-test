@@ -47,13 +47,14 @@
     if (Object.hasOwn(c3Labels,n)) write({chapter:3,view:'module',n,target:typeof c3target==='string'?c3target:undefined});
   }
   function select(n) {
+    if (![1,2,3].includes(n)) return;
     if (n===1 && window.EV5) { window.EV5.open(); return; }
     if (n===3) { openC03(); return; }
     const c = catalog[n-1];
     if (!c) return;
     selectedNumber = n;
-    const old = chapterById(c.id);
-    route = {...route,screen:old?'chapter':'preview',chapterId:old?c.id:null,activity:null};
+    if (!chapterById(c.id)) return;
+    route = {...route,screen:'chapter',group:'bases',chapterId:c.id,activity:null};
     render();
   }
   function resume() {

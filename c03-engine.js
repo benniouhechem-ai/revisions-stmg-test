@@ -2,7 +2,7 @@
 const C3=c03.eleve.activites, C3R=c03.corrections, C3P=c03.passeport.rubriques, e3=esc41;
 const C3key='eco-c03-pilot-v1';let c3state={};try{c3state=JSON.parse(localStorage.getItem(C3key)||'{}')||{}}catch{};
 let c3mod=0,c3target=null;const c3all=C3.flatMap(a=>[a,...(a.questions||[])]), c3map=new Map(c3all.map(a=>[a.id,a]));
-function c3save(){try{localStorage.setItem(C3key,JSON.stringify(c3state))}catch{}}
+function c3save(){try{localStorage.setItem(C3key,JSON.stringify(c3state));STMGProgress.record(3)}catch{}}
 function c3rec(id){return c3state[id]||(c3state[id]={})}
 function openC03(m=0,target=null){c3mod=m;c3target=target;state.v4Last='eco-3';save();route={...route,screen:'c03',chapterId:null,activity:null};render();if(target)document.getElementById(target)?.scrollIntoView({block:'start'});}
 const c3p=t=>`<p>${e3(t)}</p>`;const c3list=a=>`<ul>${a.map(t=>`<li>${e3(t)}</li>`).join('')}</ul>`;

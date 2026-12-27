@@ -1,6 +1,15 @@
-const v4nav=[['home','Accueil','⌂'],['chapters','Programme','▤'],['progress','Passeport','▣'],['reason','Raisonner','↗'],['cases','BAC','◎']];let selectedNumber=1;
-function goV4(screen){route={...route,screen,chapterId:null,activity:null};render();}
-function bottomNavHTML(){if(route.screen==='c01v5'){bottomNav.innerHTML='';return;}bottomNav.innerHTML=v4nav.map(([id,label,symbol])=>`<button class="bottom-item ${route.screen===id||(['chapter','preview','testmenu','engine','c03','c01v5'].includes(route.screen)&&id==='chapters')?'active':''}" data-v4-nav="${id}"><span class="nav-symbol" aria-hidden="true">${symbol}</span><span>${label}</span></button>`).join('');bottomNav.querySelectorAll('[data-v4-nav]').forEach(b=>b.onclick=()=>goV4(b.dataset.v4Nav));}
+let selectedNumber=1;
+function goV4(screen){
+  if(STMG.views.includes(screen)) return STMG.navigate(screen);
+  if(!['progress','reason','cases','profile','preview'].includes(screen)) return;
+  route={...route,screen,chapterId:null,activity:null};render();
+}
+function bottomNavHTML(){
+  const tabs=[['home','Explorer','◎'],['space','Mon espace','⌂'],['avatar','Mon avatar','♙']];
+  const active=['progress','space'].includes(route.screen)?'space':route.screen==='avatar'?'avatar':'home';
+  bottomNav.innerHTML=tabs.map(([id,label,symbol])=>`<button class="bottom-item ${active===id?'active':''}" ${active===id?'aria-current="page"':''} data-v4-nav="${id}"><span class="nav-symbol" aria-hidden="true">${symbol}</span><span>${label}</span></button>`).join('');
+  bottomNav.querySelectorAll('button').forEach(b=>b.onclick=()=>STMG.navigate(b.dataset.v4Nav));
+}
 function v4head(k,t,d){return `${topBar(t,'V5.3.2',false)}<section class="screen v4-screen"><div class="editor-heading"><div class="edition-kicker">${k}</div><h1>${t}</h1><p>${d}</p></div>`;}
 function homeScreen(){
   const last=window.EV51Route?.session();
