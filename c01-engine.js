@@ -23,7 +23,7 @@
  let rec={}, canSave=true;
  try { const saved=JSON.parse(localStorage.getItem(KEY)||'{}'); if(saved&&typeof saved==='object'&&!Array.isArray(saved))rec=saved; }catch{}
  const own=key=>rec[key]??={};
- const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(rec));}catch{canSave=false;const alert=document.querySelector('[data-e5-save-status]');if(alert)alert.hidden=false;}};
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(rec));STMGProgress.record(1);}catch{canSave=false;const alert=document.querySelector('[data-e5-save-status]');if(alert)alert.hidden=false;}};
  let canonical;
  const content=()=>{const c=window.EV5Content;if(!c)return null;return canonical??={...c,...Object.fromEntries(['lecons','syntheses','cartes','questions'].map(key=>[key,c[key].map(item=>({...item,id:item.id.replace(/^c01-/, 'C01-')}))]))};};
  const legacyQuiz=()=>((window.EV5Content?.quizLegacy)||[]).map(q=>({...q,id:q.id.replace(/^c01-/, 'C01-')}));
@@ -189,7 +189,7 @@
    if(v==='comprendre'||v==='retenir'){
     const svc=window.EVC01Prod002;
     const initial=typeof current.target==='string'&&['besoins','agents','arbitrages'].includes(current.target)?current.target:current.target?svc.fromLegacyLesson(Number(String(current.target).split('-').at(-1))):rec.cours53Dernier;
-    svc.mount(mount,{kind:v,initial,completed:completedSections(),
+    svc.mount(mount,{kind:v,initial,completed:completedSections().filter(id=>rec.cours53Consulte?.[id]===true),
       onVisit:e=>{if(e.kind==='comprendre'&&rec.cours53Dernier!==e.section){rec.cours53Dernier=e.section;save();}},
       onComplete:e=>{
        own('cours53Consulte')[e.kind==='retenir'?'retenir':e.section]=true;
