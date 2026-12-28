@@ -1,0 +1,57 @@
+body.st-active #app:has(.course9) {max-width:1180px}
+.course9 {--accent:#924622;--pale:#fff0df;text-align:left;overflow-wrap:anywhere;line-height:1.55}
+.course9.tone5 {--accent:#215494;--pale:#e2eeff}
+.course9.tone6 {--accent:#673f86;--pale:#f1e7fa}
+.course9 header {text-align:center;margin-bottom:24px}
+.course9 header small {margin-top:14px;color:var(--accent);font-weight:bold;letter-spacing:.04em}
+.course9 .m9box,.m9hero,.m9layout aside {background:white;border:1px solid #d5e0dc;border-radius:22px;box-shadow:0 6px 24px #172e4810;margin:16px auto;padding:clamp(14px,3vw,30px)}
+.course9 .m9box {max-width:840px}
+.course9 .m9box h2 {margin-top:0;font-size:clamp(20px,3vw,26px);color:var(--accent)}
+.course9 :is(button[data-nine],a,header button) {display:inline-flex;justify-content:center;align-items:center;min-height:44px;background:var(--accent);color:white;padding:10px 16px;border-radius:14px;font-weight:700;margin:4px;max-width:calc(100% - 8px);text-decoration:none}
+.course9 :is(button,a,summary):hover {filter:brightness(.91)}
+.course9 :is(button,select,a,textarea,summary):focus-visible {outline:3px solid #15569e;outline-offset:3px}
+.course9 button[data-nine]:disabled {color:#364764;background:#e3eaf1;cursor:default}
+.course9 details {border-top:1px solid #cbd9df;padding:8px 0}
+.course9 summary {padding:10px 0;cursor:pointer;font-weight:700;min-height:44px}
+.course9 progress {display:block;width:100%;accent-color:var(--accent);margin-top:10px}
+.m9nav,.m9hero,.m9layout {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:center}
+.m9nav {max-width:840px;margin:auto;gap:6px}
+.m9nav button[data-nine] {min-height:65px;background:var(--pale);color:var(--accent);border:1px solid var(--accent)}
+.m9nav button:nth-child(5) {background:var(--accent);color:white;grid-column:1/-1}
+.m9hero img,.m9scene img {display:block;width:100%;aspect-ratio:3/2;object-fit:contain;border-radius:16px}
+.course9 :is(.m9tabs,[data-save9]) {text-align:center}
+.course9 .m9box label {display:block;margin:10px 0;padding:12px;background:var(--pale);border-radius:12px}
+.course9 :is(textarea,select) {max-width:100%;font:inherit;border:1px solid #586f85;border-radius:10px;background:white;color:#132f48;padding:9px;min-height:44px}
+.course9 textarea {display:block;width:100%;margin-top:8px}
+.course9 figure {margin:14px 0}
+.course9 figcaption {font-weight:700;margin-bottom:8px}
+.course9 table {width:100%;border-collapse:collapse;font-size:clamp(13px,1.5vw,16px)}
+.course9 :is(td,th) {padding:6px;border:1px solid #c4d2da;text-align:left;overflow-wrap:anywhere;white-space:normal}
+.course9 th {background:var(--pale);color:#152f46}
+.course9 meter {display:block;width:100%;min-width:0}
+.m9layout {align-items:start}
+.m9layout aside {position:sticky;top:10px;margin:18px 0;padding:12px;max-height:calc(100svh - 120px);overflow:auto}
+.m9layout .workshop {width:100%;min-width:0}
+.m9scene {position:relative}
+.m9scene button {position:absolute;transform:translate(-50%,-50%);border:2px solid white;background:#102441;color:white;min-width:44px;border-radius:100%;font-weight:700}
+.m9zones {display:flex;flex-wrap:wrap;gap:6px;margin-block:12px}
+.m9zones button {background:var(--pale);border-radius:12px;color:var(--accent);padding:8px;font-weight:700}
+.m9thumb {width:105px;border-radius:12px;vertical-align:middle}
+.m9sprite {width:54px;height:54px;object-fit:contain;vertical-align:middle}
+.m9layout .stations>div,.m9layout .comparison>div {padding:8px}
+.m9layout .stations button {padding:6px}
+.m9layout .stations p {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.m9layout .comparison select {width:100%}
+.m9layout .workshop label:has(input[type=checkbox]) {display:grid;grid-template-columns:auto 1fr}
+.m9layout .workshop label:has(textarea) {display:block}
+@media(max-width:1000px){
+ .m9layout {display:block}
+ .m9layout aside {position:static;max-height:none;overflow:visible}
+ .m9scene button {display:none}
+}
+@media(max-width:630px){
+ .m9hero,.m9nav {grid-template-columns:minmax(0,1fr)}
+ .m9nav button[data-nine] {min-height:50px}
+ .course9 :is(td,th) {padding:3px}
+ .course9 .m9box label {padding:8px}
+}

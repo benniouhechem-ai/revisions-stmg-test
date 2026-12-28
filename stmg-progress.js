@@ -4,12 +4,14 @@ const STMGProgress = (() => {
     'Montre','Lunettes','Carnet de notes','Smartphone','Tablette numérique','Mallette professionnelle'];
   const common = ['comprendre','retenir','memoriser','tester','raisonner','evaluer'];
   const modules = {1:[...common,'fabrique'],2:['cours','memoriser','tester','dossier'],3:common};
+  for(const n of [4,5,6]) modules[n]=[...common,'immersion'];
   const key = n => 'stmg-modules-v2-eco-'+n;
   const object = x => x && typeof x==='object' && !Array.isArray(x);
   const choice = (i,len) => Number.isInteger(i) && i>=0 && i<len;
   const all = (values,test) => values.length>0 && values.every(test);
 
   function evidence(n,s,reads) {
+    if(n>=4) return Course9.evidence(n,s);
     const read = id => reads.includes(id);
     if(n===2) {
       const ch=chapterById('eco-2'), row=s[ch.id];
@@ -60,7 +62,7 @@ const STMGProgress = (() => {
   function sync(n,activity=false,reading=null) {
     if(!Object.hasOwn(modules,n)) return {status:'future'};
     try {
-      const s=JSON.parse(localStorage.getItem([null,EV5.key,KEY,C3key][n])??'{}');
+      const s=JSON.parse(localStorage.getItem(n>=4?Course9.key(n):[null,EV5.key,KEY,C3key][n])??'{}');
       const raw=localStorage.getItem(key(n));
       const log=raw===null?{reads:[],done:[],historical:[]}:JSON.parse(raw);
       if(!object(s)||!object(log)||![log.reads,log.done,log.historical].every(Array.isArray))
@@ -81,8 +83,8 @@ const STMGProgress = (() => {
       log.done=completed;
       const encoded=JSON.stringify(log);
       if(encoded!==raw) localStorage.setItem(key(n),encoded);
-      const review=Object.values(s.ev424?.practice?.memoriser?.cards||{}).filter(c=>c?.seen===true&&c.status==='review').length;
-      return {status:'available',n,done,total,percent:100*done/total,review,award:log.award,reads:log.reads};
+      const review=n>=4?Object.values(s.cards||{}).filter(x=>x==='review').length:Object.values(s.ev424?.practice?.memoriser?.cards||{}).filter(c=>c?.seen===true&&c.status==='review').length;
+      return {status:'available',n,done,total,completed,percent:100*done/total,review,award:log.award,reads:log.reads};
     } catch { return {status:'unknown'}; }
   }
   const read=n=>sync(n);
@@ -99,6 +101,6 @@ const STMGProgress = (() => {
     button.onclick=()=>update(sync(n,true,id));
     root.append(button);
   }
-  [1,2,3].forEach(read);
+  [1,2,3,4,5,6].forEach(read);
   return Object.freeze({version:2,read,eligible,aggregate,confirmReading,record:n=>sync(n,true)});
 })();

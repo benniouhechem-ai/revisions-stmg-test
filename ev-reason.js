@@ -187,7 +187,7 @@
     const problem=()=>`<section class="evr-problem" aria-labelledby="evr-problem-label"><h3 id="evr-problem-label">Problématique</h3><p>${esc(lesson.problem)}</p></section>`;
     const preview=()=>`<section class="evr-method" aria-label="Méthode AEI"><h3>Méthode AEI</h3><ol>${range.map(i=>`<li>${badge(i)}<strong>${labels[i]}</strong></li>`).join('')}</ol></section>`;
     const form=()=>`<div class="evr-grid">${dossier()}<form class="evr-form">${preview()}
-      ${range.map(i=>`<div class="evr-field evr-tone-${i}"><label for="evr-field-${i}">${badge(i)}<span><strong>${labels[i]}</strong><br><span id="evr-instr-${i}">${prompts[i]}</span></span></label><textarea rows="${[3,8,5][i]}" id="evr-field-${i}" aria-describedby="evr-instr-${i}" data-evr-text="${i}">${esc(rec.text[i])}</textarea>${dictation(i)}</div>`).join('')}
+      ${range.map(i=>`<div class="evr-field evr-tone-${i}"><label for="evr-field-${i}">${badge(i)}<span><strong>${labels[i]}</strong><br><span id="evr-instr-${i}">${esc(lesson.hints?.[i]||prompts[i])}</span></span></label><textarea rows="${[3,8,5][i]}" id="evr-field-${i}" aria-describedby="evr-instr-${i}" data-evr-text="${i}">${esc(rec.text[i])}</textarea>${dictation(i)}</div>`).join('')}
       <p class="evr-message" role="status">Brouillon enregistré sur cet appareil.</p>
       <div class="evr-actions"><button type="button" class="evr-soft" data-evr="model">Voir la correction modèle</button><button type="button" class="evr-soft" data-evr="reset">Effacer mes réponses</button><button type="submit" class="evr-primary">Valider et passer à la correction →</button></div>
       <div hidden class="evr-confirm" role="group" aria-label="Confirmer l’effacement"><p>Effacer la rédaction et la grille de cette activité ?</p><button type="button" class="evr-soft" data-evr="cancel">Annuler</button> <button type="button" class="evr-primary" data-evr="erase">Oui, effacer</button></div>
@@ -201,6 +201,7 @@
       disposeVoice?.(); disposeVoice=null;
       root.innerHTML=`<section class="evr">${nav()}${rec.screen==='draft'?problem()+(data.documentFirst?'<p class="evr-note evr-read-first"><strong>1.</strong> Lis le contexte. <strong>2.</strong> Consulte le document et repère une preuve. <strong>3.</strong> Rédige avec la méthode AEI.</p>':'')+form():correction()}</section>`;
       const legacy=root.querySelector('.evr-top-actions');
+      if(data.attemptFirst) root.querySelector('[data-evr=model]')?.remove();
       if(typeof legacyOpen==='function'||open){
         legacy.innerHTML='<button type="button" class="evr-soft" data-evr="other">Autres entraînements</button>';
       }
@@ -226,8 +227,7 @@
         e.preventDefault();
         const parts=rec.text.map(t=>t.toLocaleLowerCase('fr').match(/[\p{L}\p{N}]+/gu)||[]);
         const missing=parts.findIndex((words,i)=>{
-          const letters=words.join('');
-          return letters.length<8 || new Set(letters).size<3 || new Set(words).size<2 ||
+          return !Workshops.hasTrace(rec.text[i]) ||
             parts.slice(0,i).some(other=>other.join(' ')===words.join(' '));
         });
         if(missing!==-1){

@@ -7,7 +7,7 @@
   const c3Labels = Object.freeze({1:'Comprendre', 2:'Retenir', 3:'Mémoriser', 4:'Tester', 5:'Archives d’entraînement', 6:'Raisonner', 7:'Archives de devoirs', 8:'Évaluer'});
   const num = (x, max) => Number.isSafeInteger(x) && x >= 0 ? Math.min(x, max) : 0;
   let cached = null;
-  const valid = s => s && ((s.chapter === 1 && Object.hasOwn(c1Labels,s.view)) ||
+  const valid = s => s && (([4,5,6].includes(s.chapter)&&s.view==='workshop') || (s.chapter === 1 && Object.hasOwn(c1Labels,s.view)) ||
     (s.chapter === 2 && Object.hasOwn(c2Labels,s.view)) ||
     (s.chapter === 3 && ['lesson','module','passport','circuit'].includes(s.view)));
   function session(){
@@ -47,6 +47,9 @@
     if (Object.hasOwn(c3Labels,n)) write({chapter:3,view:'module',n,target:typeof c3target==='string'?c3target:undefined});
   }
   function select(n) {
+    if([4,5,6].includes(n)){
+      return Course9.open(n,'home');
+    }
     if (![1,2,3].includes(n)) return;
     if (n===1 && window.EV5) { window.EV5.open(); return; }
     if (n===3) { openC03(); return; }
@@ -60,6 +63,7 @@
   function resume() {
     const s = session();
     if (!s) return;
+    if(s.view==='workshop') return Course9.open(s.chapter,s.part||'immersion');
     if (s.chapter===1) {
       (window.EV5?.resume || window.EV5?.open)?.(s.view,Math.max(1,num(s.lesson,5)),num(s.tab,3));
       return;
@@ -85,6 +89,7 @@
     openC03(Object.hasOwn(c3Labels,n)?n:0,typeof s.target==='string'?s.target:null);
   }
   function label(s) {
+    if(s.view==='workshop') return Course9.labels[s.part]||Workshops.names[s.chapter];
     if(s.chapter===1) return c1Labels[s.view]+(s.view==='lesson'?' '+Math.max(1,num(s.lesson,5)):'');
     if(s.chapter===2) return c2Labels[s.view];
     if(s.view==='lesson') return 'Mini-leçon et onglet en cours';
@@ -104,5 +109,5 @@
     const button=event.target.closest?.('.ec3-mode[data-mode]');
     if (button && route.screen==='c03') write({chapter:3,view:'circuit',mode:button.dataset.mode});
   },true);
-  window.EV51Route=Object.freeze({session,recordC1,recordLegacy,select,resume,label,aei});
+  window.EV51Route=Object.freeze({session,record9:(chapter,part)=>write({chapter,part,view:'workshop'}),recordC1,recordLegacy,select,resume,label,aei});
 })();

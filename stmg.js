@@ -56,7 +56,8 @@ const STMG = (() => {
     "Deux vélos différents présentés sur deux podiums de même importance."
   ]
 };
-  const views = ['home','premiere','terminale','economy','chapters','space','avatar'];
+  const subjects={sdgn:'Sciences de gestion et numérique',msgn:'Management, sciences de gestion et numérique',rhc:'Ressources humaines et communication',gf:'Gestion et finance',sig:"Systèmes d’information de gestion"};
+  const views = ['workshop','home','premiere','terminale','economy','chapters','space','avatar'];
   const destinations = {maison:'space','premiere-eco':'economy'};
   const target = (world,id) => id === 'maison' ? id : world+'-'+id;
   const back = (screen,text) => '<button class="st-back" data-st="'+screen+'">← '+text+'</button>';
@@ -73,7 +74,7 @@ const STMG = (() => {
         const [left,top,width,height] = rect.map(v=>100*v/887+'%');
         const box = 'left:'+left+';top:'+top+';width:'+width+';height:'+height;
         return img(file,'st-building',box)+
-          '<button class="st-pin" data-place="'+key+'" aria-disabled="'+!open+'" aria-label="'+name+' · '+status(open)+
+          '<button class="st-pin" data-place="'+key+'" aria-disabled="'+!open+'" aria-label="'+(subjects[id]||name)+' · '+status(open)+
           '" style="left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%;--accent:'+color+'">'+
           (id==='maison'?'':'<span class="st-flag">'+name+'</span>')+'</button>'+
           img(hover,'st-light',box)+img(focus,'st-focus',box);
@@ -107,24 +108,26 @@ const STMG = (() => {
     }
   };
   function illustration(n){
-    const art=artwork[n];
+    const art=artwork[n] || (Lessons009[n] && {src:'m009/'+Lessons009[n].art.scene,alt:Lessons009[n].art.alt});
     return art?'<img class="st-art" src="'+art.src+'" alt="'+art.alt+'">':'';
   }
   function capsule(n){
     const row=STMGProgress.read(n);
-    const action=['','data-ev5-open="passport"','data-c2-pass','data-ev-pass'][n];
+    if(row.status==='future') return '<button class="st-pill" title="'+catalog[n-1].title+'" disabled>Chap. '+n+'<strong>À venir</strong></button>';
+    const action=Lessons009[n]?'data-pass9="'+n+'"':['','data-ev5-open="passport"','data-c2-pass','data-ev-pass'][n];
     const value=row.status==='available'?row.percent.toLocaleString('fr-FR',{maximumFractionDigits:1})+' %':'Indisponible';
-    return '<button class="st-pill" '+action+' style="--pct:'+(row.percent||0)+'%">Chap. '+n+
+    return '<button class="st-pill" title="'+catalog[n-1].title+'" '+action+' style="--pct:'+(row.percent||0)+'%">Chap. '+n+
       '<strong>'+value+'</strong></button>';
   }
   function cards(group) {
     const [,numbers] = groups[group];
     return back('economy','Économie')+title(themeName(group))+'<div class="st-grid chapters">'+numbers.map(n =>
-      '<button data-v51-open="'+n+'" '+(n>3?'disabled':'')+'>'+illustration(n)+'<small>Chapitre '+n+' · '+status(n<=3)+'</small><b>'+
+      '<button data-v51-open="'+n+'" '+(n>6?'disabled':'')+'>'+illustration(n)+'<small>Chapitre '+n+' · '+status(n<=6)+'</small><b>'+
       catalog[n-1].title+'</b>'+gauge([n])+'</button>').join('')+'</div>';
   }
 
   function content(view) {
+    if (view === 'workshop') return Course9.page(route.group);
     if (view === 'home') return '<div class="st-cover"><div class="st-intro">'+
       title('Parcours <span>STMG</span>')+
       '<p>Sciences et technologies du management et de la gestion</p></div><div class="worlds">'+
@@ -135,19 +138,19 @@ const STMG = (() => {
     if (view === 'economy') return back('premiere','Première STMG')+title('Économie')+gauge(catalog.map(c=>c.number))+
       '<div class="st-grid">'+Object.entries(groups).map(([id,[,nums,file,alt]]) =>
         '<button data-group="'+id+'"><img class="st-art" src="atlas/m008/'+file+'" alt="'+alt+'"><b>'+themeName(id)+'</b><small>Chapitres '+
-        nums[0]+' à '+nums.at(-1)+(id==='bases'?' · Accessible':'')+'</small>'+gauge(nums)+'</button>').join('')+'</div>';
+        nums[0]+' à '+nums.at(-1)+(id==='bases'?' · Accessible':id==='revenus'?' · Accessible':'')+'</small>'+gauge(nums)+'</button>').join('')+'</div>';
     if (view === 'chapters') return cards(Object.hasOwn(groups,route.group)?route.group:'bases');
     if (view === 'avatar') return back('home','Explorer')+title('Mon avatar')+
-      '<section class="st-panel"><div data-avatar="premiere-eco" aria-hidden="true">♙</div><b>Économie · Première STMG</b><p>Équipements acquis · '+([1,2,3].map(n=>STMGProgress.read(n).award?.item).filter(Boolean).join(', ')||'Aucun')+'</p></section>';
+      '<section class="st-panel"><div data-avatar="premiere-eco" aria-hidden="true">♙</div><b>Économie · Première STMG</b><p>Équipements acquis · '+([1,2,3,4,5,6].map(n=>STMGProgress.read(n).award?.item).filter(Boolean).join(', ')||'Aucun')+'</p></section>';
     const session = EV51Route.session();
-    const priorities = [1,3].map(n => {
+    const priorities = [1,3,4,5,6].map(n => {
       const count = STMGProgress.read(n).review;
       return count ? '<p>Chapitre '+n+' · Cartes que tu as marquées à revoir ('+count+')</p>' : '';
     }).join('');
-    return back('home','Explorer')+title('Mon espace')+'<section class="st-panel"><h2>Économie · Première</h2>'+gauge([1,2,3])+
+    return back('home','Explorer')+title('Mon espace')+'<section class="st-panel st-space"><h2>Économie · Première</h2>'+gauge([1,2,3,4,5,6])+
       '<p>Tes résultats restent sur cet appareil. Ils ne sont pas synchronisés entre appareils.</p>'+priorities+
       (session?'<button data-v51-resume>Reprendre · Chapitre '+session.chapter+' · '+EV51Route.label(session)+'</button>':'')+
-      [1,2,3].map(capsule).join('')+
+      '<div class="st-passports">'+catalog.map(c=>capsule(c.number)).join('')+'</div>'+
       '<button data-st="progress">Tous mes passeports et résultats antérieurs</button></section>';
   }
 
@@ -173,6 +176,8 @@ const STMG = (() => {
     app.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>navigate(b.dataset.st));
     app.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>navigate('chapters',b.dataset.group));
     app.querySelector('[data-c2-pass]')?.addEventListener('click',()=>navigate('progress','c2'));
+    if(route.screen==='workshop') Course9.bind(app,route.group);
+    app.querySelectorAll('[data-pass9]').forEach(b=>b.onclick=()=>Course9.open(+b.dataset.pass9,'passport'));
     const info = app.querySelector('.st-info');
     let selected, touch;
     function describe(b) {

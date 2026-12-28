@@ -113,10 +113,13 @@ function mount(root,{data,state,save,open,target}){
  state.ev425??={};
  let a=state.ev425.assessment??=defaults();
  // Conserver les bilans existants. Une copie non remise doit fournir une trace.
- const ready=()=>a.consulted && new Set(a.trace?.toLowerCase().match(/[\p{L}\p{N}]+/gu)).size>=2 &&
-   a.trace.replace(/[^\p{L}\p{N}]/gu,'').length>=8;
+ const first=pack.items[0];
+ const ready=()=>a.questionViewed===first.id && Workshops.hasTrace(a.trace);
  if(a.submittedAt) a.completedBefore=true;
- if(!a.completedBefore&&!ready()) a.doneAt=null;
+ if(!a.completedBefore&&!ready()){
+  if(a.doneAt) a.needsTrace=true;
+  a.doneAt=null;
+ }
  let consultation=false, print=false;
  let printBusy=false;
  const persist=()=>save?.();
@@ -182,7 +185,7 @@ function mount(root,{data,state,save,open,target}){
   else if(a.phase==='bilan'&&sc.complete){shell(bilan(sc));}
   else{
    a.phase='devoir';
-   shell('<section class="evas-card evas-intro"><div class="evas-intro-main"><span class="evas-tag">Devoir de chapitre · Cas fictif</span><h3 tabindex="-1">'+e(pack.title)+'</h3><p>'+e(pack.chapterTitle||'Les échanges économiques • Première STMG')+'</p><div class="evas-kpis"><div><strong>'+max+' pts</strong><span>barème total</span></div><div><strong>'+e(pack.duration)+'</strong><span>durée conseillée</span></div><div><strong>'+pack.items.length+'</strong><span>questions progressives</span></div></div>'+durationNote+'<p>Place-toi dans les conditions d’un devoir : travaille seul, sans aide ni cours, sur le sujet imprimé ou sur ta copie personnelle. Ouvre le corrigé une fois ton devoir terminé.</p>'+links('sujet')+'<label>Consulte une question dans le sujet intégré puis saisis une réponse ou une étape de ton travail (deux mots distincts, huit lettres ou chiffres minimum).<textarea data-trace rows="3" maxlength="1500" style="display:block;width:100%;font:inherit">'+e(a.trace||'')+'</textarea></label><span role="status" data-consult></span><button type="button" class="evas-btn primary" data-do="done">J’ai terminé mon devoir</button></div><figure class="evas-preview"><img src="'+e(apercu)+'" alt="Aperçu de la première page du devoir" width="707" height="1000"><figcaption>Aperçu de la première page</figcaption></figure></section>'+(consultation?sheet('sujet'):''));
+   shell('<section class="evas-card evas-intro"><div class="evas-intro-main"><span class="evas-tag">Devoir de chapitre · Cas fictif</span><h3 tabindex="-1">'+e(pack.title)+'</h3><p>'+e(pack.chapterTitle||'Les échanges économiques • Première STMG')+'</p><div class="evas-kpis"><div><strong>'+max+' pts</strong><span>barème total</span></div><div><strong>'+e(pack.duration)+'</strong><span>durée conseillée</span></div><div><strong>'+pack.items.length+'</strong><span>questions progressives</span></div></div>'+durationNote+'<p>Place-toi dans les conditions d’un devoir : travaille seul, sans aide ni cours, sur le sujet imprimé ou sur ta copie personnelle. Ouvre le corrigé une fois ton devoir terminé.</p>'+(a.needsTrace?'<p>Tes points sont conservés. Une réponse à la première question est nécessaire pour reprendre la correction.</p>':'')+links('sujet')+'<label>Question 1 · '+e(first.title)+' — '+e(first.prompt)+'<br>Consulte cette question dans le sujet et saisis ta réponse ou une étape du calcul. Utilise deux mots distincts et huit lettres ou chiffres au minimum, sans remplissage répétitif. Ce contrôle ne juge pas la réponse.<textarea data-trace rows="3" maxlength="1500" style="display:block;width:100%;font:inherit">'+e(a.trace||'')+'</textarea></label><span role="status" data-consult></span><button type="button" class="evas-btn primary" data-do="done">J’ai terminé mon devoir</button></div><figure class="evas-preview"><img src="'+e(apercu)+'" alt="Aperçu de la première page du devoir" width="707" height="1000"><figcaption>Aperçu de la première page</figcaption></figure></section>'+(consultation?sheet('sujet'):''));
   }
   qsa('[data-step]').forEach(x=>x.onclick=()=>switchTo(x.dataset.step));
   const on=(cmd,fn)=>{const b=qs('[data-do="'+cmd+'"]');if(b)b.onclick=fn;};
@@ -210,7 +213,7 @@ function mount(root,{data,state,save,open,target}){
   const trace=qs('[data-trace]');
   if(trace){
    const refresh=()=>{
-    qs('[data-consult]').textContent=a.consulted?'Question consultée.':'Ouvre le sujet et fais défiler jusqu’à une question.';
+    qs('[data-consult]').textContent=a.questionViewed===first.id?(ready()?'Réponse saisie.':'Question consultée. Complète ta réponse sans répétitions.'):'Ouvre le sujet et fais défiler jusqu’à la question 1.';
     qs('[data-do="done"]').disabled=!a.doneAt&&!ready();
    };
    refresh();
@@ -220,19 +223,19 @@ function mount(root,{data,state,save,open,target}){
      qsa('[data-step]:not([data-step="devoir"])').forEach(b=>b.disabled=true);
     }
     refresh();persist();};
-   const question=qs('.evas-sheet-q');
-   if(question&&!a.consulted){
+   const question=qsa('.evas-sheet-q').find(q=>q.dataset.sheetId===String(first.id));
+   if(question&&a.questionViewed!==first.id){
     const attempt=a;
     const observer=new IntersectionObserver(entries=>{
      if(!root.contains(question)||a!==attempt){observer.disconnect();return;}
      if(entries.some(entry=>entry.intersectionRect.height>=32)&&!document.hidden){
-      observer.disconnect();a.consulted=true;refresh();persist();
+      observer.disconnect();a.questionViewed=first.id;refresh();persist();
      }
     },{threshold:[0,.1,.25,.5,1]});
-    qsa('.evas-sheet-q').forEach(q=>observer.observe(q));
+    observer.observe(question);
    }
   }
-  on('done',()=>{if(!a.doneAt&&!ready())return;a.doneAt??=new Date().toISOString();switchTo('correction');});
+  on('done',()=>{if(!a.doneAt&&!ready())return;delete a.needsTrace;a.doneAt??=new Date().toISOString();switchTo('correction');});
   on('edit',()=>{a.submittedAt=null;switchTo('auto');});
   on('save',()=>{if(!a.doneAt||(!a.completedBefore&&!ready())||!summary(state,data).allFilled)return;a.completedBefore=true;a.submittedAt=new Date().toISOString();a.version=pack.edition||'4.2.6';switchTo('bilan');});
   on('restart',()=>{
