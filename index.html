@@ -566,7 +566,7 @@ function progressScreen(){
 function profileScreen(){
   return `${topBar('Profil élève','Application installable hors connexion',false)}
   <section class="screen">
-    <section class="screen-title"><div><h1>À propos de l’application</h1><p>ÉduVision V5.3.2 : correctif post-audit, candidat M006.</p></div></section>
+    <section class="screen-title"><div><h1>À propos de l’application</h1><p>ÉduVision · CODEX-008.</p></div></section>
     <section class="panel"><h2>Fonctionnement</h2><ul class="recap-list"><li>Application de révision PWA installable sur téléphone.</li><li>Progression enregistrée uniquement sur l’appareil via localStorage.</li><li>Illustrations originales intégrées localement.</li><li>Deux chapitres déjà disponibles, extensibles sans changer le moteur.</li></ul></section>
     <section class="install-card"><h2>Installation</h2><p><strong>Android :</strong> Chrome → menu → Installer l’application.</p><p><strong>iPhone :</strong> Safari → Partager → Sur l’écran d’accueil.</p><p class="helper">Première ouverture avec Internet nécessaire pour mettre en cache les fichiers.</p></section>
   </section>`;
@@ -582,7 +582,7 @@ function render(){
   if(route.screen==='c01v5'&&window.EV5){window.EV5.render();bottomNavHTML();return;}
   const ch = route.chapterId ? chapterById(route.chapterId) : null;
   let html='';
-  if(exploring) html = '<main class="st-view"><strong>ÉduVision · STMG</strong>'+STMG.content(route.screen)+'</main>';
+  if(exploring) html = '<main class="st-view"><strong>ÉduVision</strong>'+STMG.content(route.screen)+'</main>';
   else if(route.screen==='chapter' && ch && !route.activity) html = chapterHub(ch);
   else if(route.screen==='chapter' && ch && route.activity==='cours') html = courseScreen(ch);
   else if(route.screen==='chapter' && ch && route.activity==='case') html = caseScreen(ch);
@@ -594,7 +594,7 @@ function render(){
   else if(route.screen==='testmenu') html = testMenu();
   else if(route.screen==='reason') html = reasonScreen();
   else if(route.screen==='cases') html = bacScreen();
-  else if(route.screen==='progress') html = STMG.back('space','Mon espace')+passportScreen();
+  else if(route.screen==='progress') html = STMG.back('space','Mon espace')+passportScreen(route.group==='c2');
   else html = profileScreen();
   app.innerHTML = html + (exploring?'':'<footer class="edition-footer inner-footer">Révisions BAC · Lycée Montaigne · Mulhouse</footer>');
   if(route.screen==="chapter" && ch?.id==="eco-2" && ["cours","case"].includes(route.activity))

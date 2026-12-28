@@ -17,7 +17,7 @@ const STMG = (() => {
   };
   const groups = {
   "bases": [
-    "Les fondamentaux de l’économie",
+    "Les fondements de l’économie",
     [
       1,
       2,
@@ -74,7 +74,8 @@ const STMG = (() => {
         const box = 'left:'+left+';top:'+top+';width:'+width+';height:'+height;
         return img(file,'st-building',box)+
           '<button class="st-pin" data-place="'+key+'" aria-disabled="'+!open+'" aria-label="'+name+' · '+status(open)+
-          '" style="left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%;--accent:'+color+'"></button>'+
+          '" style="left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%;--accent:'+color+'">'+
+          (id==='maison'?'':'<span class="st-flag">'+name+'</span>')+'</button>'+
           img(hover,'st-light',box)+img(focus,'st-focus',box);
       }).join('');
     return '<span class="st-map '+world+'" style="view-transition-name:'+world+'">'+layers+'</span>';
@@ -90,21 +91,50 @@ const STMG = (() => {
       '<strong>'+percent.toLocaleString('fr-FR',{maximumFractionDigits:1})+' %</strong></span><small>'+(numbers.length===1 ? done+' / '+total+' modules'+(rows[0].award?' · Gain · '+rows[0].award.item:'') : result.count+' / '+numbers.length+' chapitres accessibles')+'</small>';
   }
 
+  const themeName=id=>'Thème '+(Object.keys(groups).indexOf(id)+1)+' — '+groups[id][0];
+  const artwork={
+    "1": {
+      "src": "atlas/codex-008/eco-premiere-chapitre-01.webp",
+      "alt": "Un sablier, une carafe partiellement remplie et des pièces face aux biens répondant aux besoins."
+    },
+    "2": {
+      "src": "atlas/codex-008/eco-premiere-chapitre-02.webp",
+      "alt": "Une balance met en regard un panier de consommation et des moyens de production ainsi qu’une chaise."
+    },
+    "3": {
+      "src": "atlas/codex-008/eco-premiere-chapitre-03.webp",
+      "alt": "Deux flèches en sens opposés relient un colis et des pièces de monnaie."
+    }
+  };
+  function illustration(n){
+    const art=artwork[n];
+    return art?'<img class="st-art" src="'+art.src+'" alt="'+art.alt+'">':'';
+  }
+  function capsule(n){
+    const row=STMGProgress.read(n);
+    const action=['','data-ev5-open="passport"','data-c2-pass','data-ev-pass'][n];
+    const value=row.status==='available'?row.percent.toLocaleString('fr-FR',{maximumFractionDigits:1})+' %':'Indisponible';
+    return '<button class="st-pill" '+action+' style="--pct:'+(row.percent||0)+'%">Chap. '+n+
+      '<strong>'+value+'</strong></button>';
+  }
   function cards(group) {
-    const [label,numbers] = groups[group];
-    return back('economy','Économie')+title(label)+'<div class="st-grid chapters">'+numbers.map(n =>
-      '<button data-v51-open="'+n+'" '+(n>3?'disabled':'')+'><small>Chapitre '+n+' · '+status(n<=3)+'</small><b>'+
+    const [,numbers] = groups[group];
+    return back('economy','Économie')+title(themeName(group))+'<div class="st-grid chapters">'+numbers.map(n =>
+      '<button data-v51-open="'+n+'" '+(n>3?'disabled':'')+'>'+illustration(n)+'<small>Chapitre '+n+' · '+status(n<=3)+'</small><b>'+
       catalog[n-1].title+'</b>'+gauge([n])+'</button>').join('')+'</div>';
   }
 
   function content(view) {
-    if (view === 'home') return title('Choisis ton monde')+'<p>Deux parcours, un seul espace personnel.</p><div class="st-grid worlds">'+
-      Object.entries(worlds).map(([id,w]) => '<button data-st="'+id+'">'+map(id,true)+'<b>'+w.title+'</b><small>'+w.caption+' →</small></button>').join('')+'</div>';
-    if (Object.hasOwn(worlds,view)) return back('home','Deux mondes')+title(worlds[view].title)+map(view,false)+
+    if (view === 'home') return '<div class="st-cover"><div class="st-intro">'+
+      title('Parcours <span>STMG</span>')+
+      '<p>Sciences et technologies du management et de la gestion</p></div><div class="worlds">'+
+      Object.entries(worlds).map(([id,w]) => '<button data-st="'+id+'">'+map(id,true)+
+        '<b>'+w.title.replace(' STMG',' <small>STMG</small>')+'</b></button>').join('')+'</div></div>';
+    if (Object.hasOwn(worlds,view)) return back('home','Parcours STMG')+title(worlds[view].title)+map(view,false)+
       '<p class="st-info" role="status">Sélectionne un bâtiment pour découvrir son nom.</p>';
     if (view === 'economy') return back('premiere','Première STMG')+title('Économie')+gauge(catalog.map(c=>c.number))+
-      '<div class="st-grid">'+Object.entries(groups).map(([id,[label,nums,file,alt]]) =>
-        '<button data-group="'+id+'"><img class="st-art" src="atlas/m008/'+file+'" alt="'+alt+'"><b>'+label+'</b><small>Chapitres '+
+      '<div class="st-grid">'+Object.entries(groups).map(([id,[,nums,file,alt]]) =>
+        '<button data-group="'+id+'"><img class="st-art" src="atlas/m008/'+file+'" alt="'+alt+'"><b>'+themeName(id)+'</b><small>Chapitres '+
         nums[0]+' à '+nums.at(-1)+(id==='bases'?' · Accessible':'')+'</small>'+gauge(nums)+'</button>').join('')+'</div>';
     if (view === 'chapters') return cards(Object.hasOwn(groups,route.group)?route.group:'bases');
     if (view === 'avatar') return back('home','Explorer')+title('Mon avatar')+
@@ -114,11 +144,11 @@ const STMG = (() => {
       const count = STMGProgress.read(n).review;
       return count ? '<p>Chapitre '+n+' · Cartes que tu as marquées à revoir ('+count+')</p>' : '';
     }).join('');
-    return back('home','Explorer')+title('Maison de l’élève')+'<section class="st-panel"><h2>Économie · Première</h2>'+gauge([1,2,3])+
-      '<p>Seules les activités vérifiables sur cet appareil sont comptées. Les résultats figurent dans les passeports.</p>'+priorities+
+    return back('home','Explorer')+title('Mon espace')+'<section class="st-panel"><h2>Économie · Première</h2>'+gauge([1,2,3])+
+      '<p>Tes résultats restent sur cet appareil. Ils ne sont pas synchronisés entre appareils.</p>'+priorities+
       (session?'<button data-v51-resume>Reprendre · Chapitre '+session.chapter+' · '+EV51Route.label(session)+'</button>':'')+
-      '<button data-st="progress">Tous mes passeports et résultats antérieurs</button>'+
-      '<button data-ev5-open="passport">Passeport du chapitre 1</button><button data-ev-pass>Passeport du chapitre 3</button></section>';
+      [1,2,3].map(capsule).join('')+
+      '<button data-st="progress">Tous mes passeports et résultats antérieurs</button></section>';
   }
 
   function navigate(screen,group) {
@@ -142,6 +172,7 @@ const STMG = (() => {
   function bind() {
     app.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>navigate(b.dataset.st));
     app.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>navigate('chapters',b.dataset.group));
+    app.querySelector('[data-c2-pass]')?.addEventListener('click',()=>navigate('progress','c2'));
     const info = app.querySelector('.st-info');
     let selected, touch;
     function describe(b) {

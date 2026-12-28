@@ -112,6 +112,11 @@ function mount(root,{data,state,save,open,target}){
  const durationNote=pack.durationNote?'<p class="evas-duration-note">'+e(pack.durationNote)+'</p>':'';
  state.ev425??={};
  let a=state.ev425.assessment??=defaults();
+ // Conserver les bilans existants. Une copie non remise doit fournir une trace.
+ const ready=()=>a.consulted && new Set(a.trace?.toLowerCase().match(/[\p{L}\p{N}]+/gu)).size>=2 &&
+   a.trace.replace(/[^\p{L}\p{N}]/gu,'').length>=8;
+ if(a.submittedAt) a.completedBefore=true;
+ if(!a.completedBefore&&!ready()) a.doneAt=null;
  let consultation=false, print=false;
  let printBusy=false;
  const persist=()=>save?.();
@@ -177,7 +182,7 @@ function mount(root,{data,state,save,open,target}){
   else if(a.phase==='bilan'&&sc.complete){shell(bilan(sc));}
   else{
    a.phase='devoir';
-   shell('<section class="evas-card evas-intro"><div class="evas-intro-main"><span class="evas-tag">Devoir de chapitre · Cas fictif</span><h3 tabindex="-1">'+e(pack.title)+'</h3><p>'+e(pack.chapterTitle||'Les échanges économiques • Première STMG')+'</p><div class="evas-kpis"><div><strong>'+max+' pts</strong><span>barème total</span></div><div><strong>'+e(pack.duration)+'</strong><span>durée conseillée</span></div><div><strong>'+pack.items.length+'</strong><span>questions progressives</span></div></div>'+durationNote+'<p>Place-toi dans les conditions d’un devoir : travaille seul, sans aide ni cours, sur le sujet imprimé ou sur ta copie personnelle. Ouvre le corrigé une fois ton devoir terminé.</p>'+links('sujet')+'<button type="button" class="evas-btn primary" data-do="done">J’ai terminé mon devoir</button></div><figure class="evas-preview"><img src="'+e(apercu)+'" alt="Aperçu de la première page du devoir" width="707" height="1000"><figcaption>Aperçu de la première page</figcaption></figure></section>'+(consultation?sheet('sujet'):''));
+   shell('<section class="evas-card evas-intro"><div class="evas-intro-main"><span class="evas-tag">Devoir de chapitre · Cas fictif</span><h3 tabindex="-1">'+e(pack.title)+'</h3><p>'+e(pack.chapterTitle||'Les échanges économiques • Première STMG')+'</p><div class="evas-kpis"><div><strong>'+max+' pts</strong><span>barème total</span></div><div><strong>'+e(pack.duration)+'</strong><span>durée conseillée</span></div><div><strong>'+pack.items.length+'</strong><span>questions progressives</span></div></div>'+durationNote+'<p>Place-toi dans les conditions d’un devoir : travaille seul, sans aide ni cours, sur le sujet imprimé ou sur ta copie personnelle. Ouvre le corrigé une fois ton devoir terminé.</p>'+links('sujet')+'<label>Consulte une question dans le sujet intégré puis saisis une réponse ou une étape de ton travail (deux mots distincts, huit lettres ou chiffres minimum).<textarea data-trace rows="3" maxlength="1500" style="display:block;width:100%;font:inherit">'+e(a.trace||'')+'</textarea></label><span role="status" data-consult></span><button type="button" class="evas-btn primary" data-do="done">J’ai terminé mon devoir</button></div><figure class="evas-preview"><img src="'+e(apercu)+'" alt="Aperçu de la première page du devoir" width="707" height="1000"><figcaption>Aperçu de la première page</figcaption></figure></section>'+(consultation?sheet('sujet'):''));
   }
   qsa('[data-step]').forEach(x=>x.onclick=()=>switchTo(x.dataset.step));
   const on=(cmd,fn)=>{const b=qs('[data-do="'+cmd+'"]');if(b)b.onclick=fn;};
@@ -202,9 +207,34 @@ function mount(root,{data,state,save,open,target}){
     window.print();
    }catch{remove();}
   });
-  on('done',()=>{a.doneAt??=new Date().toISOString();switchTo('correction');});
+  const trace=qs('[data-trace]');
+  if(trace){
+   const refresh=()=>{
+    qs('[data-consult]').textContent=a.consulted?'Question consultée.':'Ouvre le sujet et fais défiler jusqu’à une question.';
+    qs('[data-do="done"]').disabled=!a.doneAt&&!ready();
+   };
+   refresh();
+   trace.oninput=()=>{a.trace=trace.value;
+    if(!a.completedBefore&&!ready()){
+     a.doneAt=null;
+     qsa('[data-step]:not([data-step="devoir"])').forEach(b=>b.disabled=true);
+    }
+    refresh();persist();};
+   const question=qs('.evas-sheet-q');
+   if(question&&!a.consulted){
+    const attempt=a;
+    const observer=new IntersectionObserver(entries=>{
+     if(!root.contains(question)||a!==attempt){observer.disconnect();return;}
+     if(entries.some(entry=>entry.intersectionRect.height>=32)&&!document.hidden){
+      observer.disconnect();a.consulted=true;refresh();persist();
+     }
+    },{threshold:[0,.1,.25,.5,1]});
+    qsa('.evas-sheet-q').forEach(q=>observer.observe(q));
+   }
+  }
+  on('done',()=>{if(!a.doneAt&&!ready())return;a.doneAt??=new Date().toISOString();switchTo('correction');});
   on('edit',()=>{a.submittedAt=null;switchTo('auto');});
-  on('save',()=>{if(!summary(state,data).allFilled)return;a.submittedAt=new Date().toISOString();a.version=pack.edition||'4.2.6';switchTo('bilan');});
+  on('save',()=>{if(!a.doneAt||(!a.completedBefore&&!ready())||!summary(state,data).allFilled)return;a.completedBefore=true;a.submittedAt=new Date().toISOString();a.version=pack.edition||'4.2.6';switchTo('bilan');});
   on('restart',()=>{
    if(!window.confirm('Enregistrer ce bilan dans l’historique puis commencer un nouveau devoir ?'))return;
    state.ev425.assessment=a={...defaults(),history:[...a.history,{total:sc.total,max:sc.max,submittedAt:sc.submittedAt,version:a.version||'4.2.6',items:sc.items}]};persist();render(true);

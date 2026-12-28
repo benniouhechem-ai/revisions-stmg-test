@@ -88,14 +88,14 @@
  };
  const navLinks=(items)=>items.map(([id,text])=>'<button type="button" class="evc01p-link" data-evc01p-action="'+id+'">'+text+'</button>').join('');
  const readNext=(id)=>'<div class="evc01p-reading-nav">'+(id==='besoins'?'':navLinks([[ids[ids.indexOf(id)-1],'← Ensemble précédent']]))+navLinks([[id==='arbitrages'?'retenir':ids[ids.indexOf(id)+1],id==='arbitrages'?'Passer à l’essentiel →':'Ensemble suivant →']])+'</div>';
- function mount(host,{kind='comprendre',initial='besoins',completed=[],onVisit=()=>{},onComplete=()=>{},onNavigate=()=>{}}={}){
+ function mount(host,{kind='comprendre',initial='besoins',previous=[],completed=[],onVisit=()=>{},onComplete=()=>{},onNavigate=()=>{}}={}){
   if(!host||typeof host.replaceChildren!=='function')return null;
   let section=ids.includes(initial)?initial:'besoins';
   let mode=kind==='retenir'?'retenir':'comprendre';
   let frame;
   const done=new Set(Array.isArray(completed)?completed:[]);
   const progress=()=>({kind:mode,section:mode==='retenir'?null:section,legacyLessons:mode==='retenir'?[]:oldBySection[section].slice(),legacySyntheses:mode==='retenir'?['c01-s01','c01-s02','c01-s03']:[]});
-  const completeButton=key=>'<button type="button" class="evc01p-link evc01p-complete" data-evc01p-action="complete" '+(done.has(key)?'disabled':'')+'>'+(done.has(key)?'✓ Lecture terminée':'Marquer comme lu')+'</button>';
+  const completeButton=key=>'<button type="button" class="evc01p-link evc01p-complete" data-evc01p-action="complete" '+(done.has(key)?'disabled':'')+'>'+(done.has(key)?'✓ Lecture terminée':previous.includes(key)?'Lu auparavant · Confirmer pour la progression actuelle':'Marquer comme lu')+'</button>';
   function paint(focus){
    const h=mode==='retenir';
    const index=ids.indexOf(section);

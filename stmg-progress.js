@@ -56,8 +56,7 @@ const STMGProgress = (() => {
       percent:sum('percent')/active.length};
   }
 
-  // Au démarrage, figer les preuves historiques sans gain. Seul un franchissement
-  // observé pendant une nouvelle activité peut ouvrir un droit.
+  // Un même journal sert aux acquis anciens et aux nouvelles activités.
   function sync(n,activity=false,reading=null) {
     if(!Object.hasOwn(modules,n)) return {status:'future'};
     try {
@@ -71,12 +70,14 @@ const STMGProgress = (() => {
       if([s.ev424,practice,practice?.memoriser?.cards,practice?.testerMixed,s.ev425,s.fabriquePost532,
           n===2?s['eco-2']:undefined].some(x=>x!==undefined && !object(x))) throw Error('Données illisibles');
       const proof=evidence(n,s,log.reads), total=modules[n].length;
-      const before=modules[n].filter(k=>log.done.includes(k)).length;
       const completed=modules[n].filter(k=>log.done.includes(k)||proof[k]);
       const done=completed.length;
       if(!activity || raw===null) log.historical.push(...completed.filter(k=>!log.done.includes(k)));
-      if(activity && raw!==null && !eligible(before,total) && eligible(done,total) && !log.award)
+      // Réessayer à chaque lecture en cas d’échec de la sauvegarde, sans
+      // remplacer un gain existant ni antidater son attribution.
+      if(!log.award && eligible(done,total))
         log.award={item:equipment[n],at:Date.now(),modules:completed.slice()};
+      if(log.award) delete log.pending;
       log.done=completed;
       const encoded=JSON.stringify(log);
       if(encoded!==raw) localStorage.setItem(key(n),encoded);

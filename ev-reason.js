@@ -224,9 +224,14 @@
       act('erase',()=>{rec.text=['','',''];rec.levels=['','',''];delete rec.validated;bag.selfAssessed=false;transit('draft');});
       root.querySelector('form')?.addEventListener('submit',e=>{
         e.preventDefault();
-        const missing=rec.text.findIndex(t=>!t.trim());
+        const parts=rec.text.map(t=>t.toLocaleLowerCase('fr').match(/[\p{L}\p{N}]+/gu)||[]);
+        const missing=parts.findIndex((words,i)=>{
+          const letters=words.join('');
+          return letters.length<8 || new Set(letters).size<3 || new Set(words).size<2 ||
+            parts.slice(0,i).some(other=>other.join(' ')===words.join(' '));
+        });
         if(missing!==-1){
-          root.querySelector('.evr-message').textContent='Complète les trois parties de ton argumentation avant de la valider.';
+          root.querySelector('.evr-message').textContent='Rédige trois parties différentes, avec au moins deux mots distincts et huit lettres ou chiffres par partie. Ce contrôle ne juge pas la qualité de ta réponse.';
           root.querySelector('#evr-field-'+missing).focus(); return;
         }
         rec.validated=true;transit('review');
