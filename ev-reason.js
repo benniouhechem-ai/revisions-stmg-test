@@ -182,7 +182,7 @@
     const nav=()=>`<header class="evr-top"><div><p>${esc(data.chapterLabel||'CHAPITRE 3 · LES ÉCHANGES ÉCONOMIQUES')}</p><h2 tabindex="-1">${rec.screen==='draft'?'Raisonner':'Comparer et améliorer'}</h2><span>${esc(lesson.title)}</span></div><div class="evr-top-actions"></div></header>`;
     const dossier=()=>`<aside class="evr-doc" aria-label="Dossier documentaire">
       <section><h3>Contexte</h3>${lesson.context.map(s=>`<p>${esc(s)}</p>`).join('')}</section>
-      <section class="evr-table"><h3>Document · ${esc(lesson.document.title)}</h3><div><table aria-label="${esc(lesson.document.title)}"><thead><tr>${lesson.document.headers.map(s=>`<th scope="col">${esc(s)}</th>`).join('')}</tr></thead><tbody>${lesson.document.rows.map(row=>`<tr><th scope="row">${esc(row[0])}</th>${row.slice(1).map(s=>`<td>${esc(s)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="evr-note">${esc(lesson.document.note)}</p></section>
+      ${lesson.documents ? lesson.documents.map((doc,i)=>`<article class="evr-table"><h3>${esc(doc.title)}</h3><p>${esc(doc.text)}</p>${doc.visual?.rows?lesson.renderChart(doc.visual):""}<p class="evr-note">Source · ${esc(doc.source)}</p></article>`).join('') : `<section class="evr-table"><h3>Document · ${esc(lesson.document.title)}</h3><div><table aria-label="${esc(lesson.document.title)}"><thead><tr>${lesson.document.headers.map(s=>`<th scope="col">${esc(s)}</th>`).join('')}</tr></thead><tbody>${lesson.document.rows.map(row=>`<tr><th scope="row">${esc(row[0])}</th>${row.slice(1).map(s=>`<td>${esc(s)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="evr-note">${esc(lesson.document.note)}</p></section>`}
     </aside>`;
     const problem=()=>`<section class="evr-problem" aria-labelledby="evr-problem-label"><h3 id="evr-problem-label">Problématique</h3><p>${esc(lesson.problem)}</p></section>`;
     const preview=()=>`<section class="evr-method" aria-label="Méthode AEI"><h3>Méthode AEI</h3><ol>${range.map(i=>`<li>${badge(i)}<strong>${labels[i]}</strong></li>`).join('')}</ol></section>`;
@@ -227,7 +227,7 @@
         e.preventDefault();
         const parts=rec.text.map(t=>t.toLocaleLowerCase('fr').match(/[\p{L}\p{N}]+/gu)||[]);
         const missing=parts.findIndex((words,i)=>{
-          return !Workshops.hasTrace(rec.text[i]) ||
+          return !(data.trace||Workshops.hasTrace)(rec.text[i]) ||
             parts.slice(0,i).some(other=>other.join(' ')===words.join(' '));
         });
         if(missing!==-1){

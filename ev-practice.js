@@ -74,7 +74,7 @@
     const active=kind==='memoriser';
     root.classList.add('ep-root');
     root.dataset.epKind=kind;
-    const head=(title,desc,eyebrow)=>'<header class="ep-header"><div><p class="ep-kicker">CHAPITRE '+esc(data.practiceConfig?.chapitre||'03')+' · '+esc(eyebrow)+'</p><h1>'+esc(title)+'</h1><p>'+esc(desc)+'</p></div><div class="ep-header-mark" aria-hidden="true">'+(active?'M':'T')+'</div></header>';
+    const head=(title,desc,eyebrow)=>practiceHeader(data,active,title,desc,eyebrow);
     const focus=(selector)=>root.querySelector(selector)?.focus({preventScroll:true});
     const cardSet=library(data,'flashcard');
     if(active) {
@@ -98,7 +98,7 @@
             const a=data.corrections?.[q.id]||{};
             const status=m.cards[q.id]?.status;
             const labelled=r.back?'Recto de la carte':'Verso de la carte';
-            return '<section class="ep-flash"><button type="button" class="ep-flip '+(r.back?'is-back':'')+'" data-ep="flip" aria-label="'+esc(labelled)+'" aria-describedby="ep-active-face" aria-pressed="'+r.back+'"><span class="ep-flip-inner"><span class="ep-face ep-front" '+(r.back?'aria-hidden="true"':'id="ep-active-face"')+'><span class="ep-chip">RECTO · QUESTION</span><strong>'+esc(q.question)+'</strong><span class="ep-flip-prompt">Retourner la carte <span aria-hidden="true">↻</span></span></span><span class="ep-face ep-back" '+(!r.back?'aria-hidden="true"':'id="ep-active-face"')+'><span class="ep-chip">VERSO · RÉPONSE</span><strong>'+esc(a.reponse)+'</strong>'+(a.correction?'<span class="ep-explain">'+esc(a.correction)+'</span>':'')+(a.exemple?'<span class="ep-example">'+esc(a.exemple)+'</span>':'')+'<span class="ep-flip-prompt">Revenir à la question <span aria-hidden="true">↻</span></span></span></span></button><div class="ep-actions ep-flash-actions"><button class="ep-btn mastered" data-ep="mastered" aria-pressed="'+(status==='mastered')+'" '+(!m.cards[q.id]?.seen?'disabled':'')+'>Je maîtrise</button> <button class="ep-btn review" data-ep="review-status" aria-pressed="'+(status==='review')+'" '+(!m.cards[q.id]?.seen?'disabled':'')+'>À revoir</button><button class="ep-btn primary" data-ep="next">'+(i+1===r.ids.length?'Voir le bilan':'Suivant')+' <span aria-hidden="true">→</span></button></div><p class="ep-tip">Le statut est ton estimation, après avoir consulté la réponse. Tu peux aussi avancer sans classer la carte.</p></section>';
+            return flash(q,a,r,m,status,i,labelled);
           })());
         if(focusTo)focus(focusTo);
       }
@@ -109,15 +109,7 @@
         if(action==='flip'){
           r.back=!r.back;
           const c=m.cards[id]??={}; if(r.back)c.seen=true;
-          b.classList.toggle('is-back',r.back);
-          b.setAttribute('aria-pressed',String(r.back));
-          b.setAttribute('aria-label',r.back?'Recto de la carte':'Verso de la carte');
-          b.querySelectorAll('.ep-face').forEach(face=>{
-            const visible=r.back===face.classList.contains('ep-back');
-            if(visible){face.id='ep-active-face';face.removeAttribute('aria-hidden');}
-            else {face.removeAttribute('id');face.setAttribute('aria-hidden','true');}
-          });
-          ['mastered','review-status'].forEach(x=>{root.querySelector('[data-ep="'+x+'"]').disabled=!c.seen;});
+          turn(root,b,r,c);
           save();return;
         }
         if(action==='mastered'||action==='review-status'){
@@ -163,7 +155,7 @@
         const expected=!!a&&n===correct(q,c);
         const selected=a?a.choice===n:r.selected===n;
         const wrong=!!a&&!a.ok&&selected;
-        return '<button type="button" class="ep-choice choice-'+n+(selected?' chosen':'')+(expected?' correct':'')+(wrong?' incorrect':'')+'" data-ep="choice" data-n="'+n+'" aria-pressed="'+selected+'" '+(a?'disabled':'')+'><span class="ep-letter" aria-hidden="true">'+chip+'</span><span>'+esc(text)+(expected?'<small>✓ Bonne réponse</small>':'')+(wrong?'<small>✕ Ta réponse</small>':'')+'</span></button>';
+        return option(text,n,chip,selected,expected,wrong,a);
       }).join('')+'</div>'+(a?'<aside class="ep-feedback '+(a.ok?'ok':'wrong')+'" tabindex="-1" data-ep-feedback><strong>'+(a.ok?'Bonne réponse':'Réponse incorrecte')+'</strong><p>'+esc(c?.correction)+'</p>'+(c?.reformulation?'<p><b>Phrase corrigée :</b> '+esc(c.reformulation)+'</p>':'')+'</aside>':'')+
       '<div class="ep-actions ep-quiz-nav"><button type="button" class="ep-btn" data-ep="prev" '+(i===0?'disabled':'')+'>← Précédent</button>'+(a?'<button type="button" class="ep-btn primary" data-ep="qnext">'+(i+1===r.ids.length?'Voir mon bilan':'Suivant')+' <span aria-hidden="true">→</span></button>':'<button type="button" class="ep-btn primary" data-ep="validate" '+(!Number.isInteger(r.selected)?'disabled':'')+'>Valider ma réponse</button>')+'</div></section>');
       if(focusTo) focus(focusTo);
@@ -223,5 +215,23 @@
     };
     save();view();
   }
-  window.EVPractice={mount,summary,draw};
+  const practiceHeader=(data,active,title,desc,eyebrow)=>'<header class="ep-header"><div><p class="ep-kicker">CHAPITRE '+esc(data.practiceConfig?.chapitre||'03')+' · '+esc(eyebrow)+'</p><h1>'+esc(title)+'</h1><p>'+esc(desc)+'</p></div><div class="ep-header-mark" aria-hidden="true">'+(active?'M':'T')+'</div></header>';
+  function flash(q,a,r,m,status,i,labelled){
+    return '<section class="ep-flash"><button type="button" class="ep-flip '+(r.back?'is-back':'')+'" data-ep="flip" aria-label="'+esc(labelled)+'" aria-describedby="ep-active-face" aria-pressed="'+r.back+'"><span class="ep-flip-inner"><span class="ep-face ep-front" '+(r.back?'aria-hidden="true"':'id="ep-active-face"')+'><span class="ep-chip">RECTO · QUESTION</span><strong>'+esc(q.question)+'</strong><span class="ep-flip-prompt">Retourner la carte <span aria-hidden="true">↻</span></span></span><span class="ep-face ep-back" '+(!r.back?'aria-hidden="true"':'id="ep-active-face"')+'><span class="ep-chip">VERSO · RÉPONSE</span><strong>'+esc(a.reponse)+'</strong>'+(a.correction?'<span class="ep-explain">'+esc(a.correction)+'</span>':'')+(a.exemple?'<span class="ep-example">'+esc(a.exemple)+'</span>':'')+'<span class="ep-flip-prompt">Revenir à la question <span aria-hidden="true">↻</span></span></span></span></button><div class="ep-actions ep-flash-actions"><button class="ep-btn mastered" data-ep="mastered" aria-pressed="'+(status==='mastered')+'" '+(!m.cards[q.id]?.seen?'disabled':'')+'>Je maîtrise</button> <button class="ep-btn review" data-ep="review-status" aria-pressed="'+(status==='review')+'" '+(!m.cards[q.id]?.seen?'disabled':'')+'>À revoir</button><button class="ep-btn primary" data-ep="next">'+(i+1===r.ids.length?'Voir le bilan':'Suivant')+' <span aria-hidden="true">→</span></button></div><p class="ep-tip">Le statut est ton estimation, après avoir consulté la réponse. Tu peux aussi avancer sans classer la carte.</p></section>';
+  }
+  function option(text,n,chip,selected,expected,wrong,a){
+    return '<button type="button" class="ep-choice choice-'+n+(selected?' chosen':'')+(expected?' correct':'')+(wrong?' incorrect':'')+'" data-ep="choice" data-n="'+n+'" aria-pressed="'+selected+'" '+(a?'disabled':'')+'><span class="ep-letter" aria-hidden="true">'+chip+'</span><span>'+esc(text)+(expected?'<small>✓ Bonne réponse</small>':'')+(wrong?'<small>✕ Ta réponse</small>':'')+'</span></button>';
+  }
+  function turn(root,b,r,c){
+          b.classList.toggle('is-back',r.back);
+          b.setAttribute('aria-pressed',String(r.back));
+          b.setAttribute('aria-label',r.back?'Recto de la carte':'Verso de la carte');
+          b.querySelectorAll('.ep-face').forEach(face=>{
+            const visible=r.back===face.classList.contains('ep-back');
+            if(visible){face.id='ep-active-face';face.removeAttribute('aria-hidden');}
+            else {face.removeAttribute('id');face.setAttribute('aria-hidden','true');}
+          });
+          ['mastered','review-status'].forEach(x=>{root.querySelector('[data-ep="'+x+'"]').disabled=!c.seen;});
+  }
+  window.EVPractice={turn,practiceHeader,flash,option,progress,mount,summary,draw};
 })();

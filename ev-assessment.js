@@ -146,11 +146,7 @@ function mount(root,{data,state,save,open,target}){
   const nom=kind==='sujet'?'le devoir':'le corrigé';
   return '<div class="evas-actions"><button type="button" class="evas-btn" data-do="read" aria-expanded="'+consultation+'">'+(consultation?'Masquer l’aperçu intégral':'Consulter '+nom)+'</button><a class="evas-btn" href="'+e(pdfs[kind])+'" download>Télécharger '+(kind==='sujet'?'le PDF':'le corrigé PDF')+'</a><button type="button" class="evas-btn" data-do="print" aria-expanded="'+print+'">Imprimer '+nom+'</button></div>'+(print?'<p class="evas-print-note">Si la boîte d’impression ne s’ouvre pas, ouvre le PDF et utilise son icône d’impression. <a href="'+e(pdfs[kind])+'" target="_blank" rel="noopener">Ouvrir de nouveau le PDF</a>.</p>':'');
  }
- const stepData=[['devoir','Mon devoir'],['correction','Ma correction'],['auto','Mon autoévaluation']];
- function shell(body){
-  const steps=stepData.map(([id,label],i)=>'<button type="button" class="evas-step'+(a.phase===id||a.phase==='bilan'&&id==='auto'?' active':'')+'" data-step="'+id+'" '+(a.phase===id||a.phase==='bilan'&&id==='auto'?'aria-current="step" ':'')+(!a.doneAt&&i?'disabled ':'')+'><span aria-hidden="true">'+(i+1)+'</span>'+label+'</button>').join('');
-  root.innerHTML='<section class="evas"><header class="evas-hero"><div><p>ÉDUVISION <span aria-hidden="true">/</span> CHAPITRE '+e(pack.chapterNumber||'03')+'</p><h2 tabindex="-1" class="evas-title">Évaluer</h2><p class="evas-topic">'+e(pack.chapterTitle||'Les échanges économiques')+'</p></div><div class="evas-hero-label">CONTRÔLE DE FIN DE CHAPITRE</div></header><nav class="evas-steps" aria-label="Étapes du devoir">'+steps+'</nav>'+body+'</section>';
- }
+ function shell(body){root.innerHTML=assessmentShell(pack,a,body);}
  function grad(sc){
   const graded=pack.items.map((q,i)=>{
    const items=q.criteria.map((c,j)=>{
@@ -263,5 +259,10 @@ function mount(root,{data,state,save,open,target}){
  render();
  if(consultation&&targetId){const h=qsa('[data-sheet-id]').find(el=>el.dataset.sheetId===targetId)?.querySelector('h4');h?.focus({preventScroll:true});h?.scrollIntoView({block:'start'});}
 }
-window.EVAssessment={mount,summary,model};
+function assessmentShell(pack,a,body){
+ const stepData=[['devoir','Mon devoir'],['correction','Ma correction'],['auto','Mon autoévaluation']];
+  const steps=stepData.map(([id,label],i)=>'<button type="button" class="evas-step'+(a.phase===id||a.phase==='bilan'&&id==='auto'?' active':'')+'" data-step="'+id+'" '+(a.phase===id||a.phase==='bilan'&&id==='auto'?'aria-current="step" ':'')+(!a.doneAt&&i?'disabled ':'')+'><span aria-hidden="true">'+(i+1)+'</span>'+label+'</button>').join('');
+  return '<section class="evas"><header class="evas-hero"><div><p>ÉDUVISION <span aria-hidden="true">/</span> CHAPITRE '+e(pack.chapterNumber||'03')+'</p><h2 tabindex="-1" class="evas-title">Évaluer</h2><p class="evas-topic">'+e(pack.chapterTitle||'Les échanges économiques')+'</p></div><div class="evas-hero-label">CONTRÔLE DE FIN DE CHAPITRE</div></header><nav class="evas-steps" aria-label="Étapes du devoir">'+steps+'</nav>'+body+'</section>';
+}
+window.EVAssessment={assessmentShell,mount,summary,model};
 })();
