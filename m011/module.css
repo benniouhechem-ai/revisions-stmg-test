@@ -1,0 +1,37 @@
+[data-course10] .evc01p-unit > * {min-width:0}
+.evc01p .manual11 {width:100%}
+.evc01p .manual11 {
+  max-width: 80ch;
+  margin: 1rem auto;
+  padding: clamp(14px,3vw,36px);
+  color: #172e47;
+  background: white;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+.evc01p .manual11 :is(p,li) {font-size: 1.05rem; line-height: 1.7; margin: .85em 0}
+.evc01p .manual11 h3 {color:#143962; font-size:1.35rem; margin:1.6em 0 .6em}
+.evc01p .manual11 h3:first-child {margin-top:0}
+.manual11 :is(blockquote,aside,details) {margin:1.4em 0; padding:1em; background:#edf6fb; border-left:4px solid #166382}
+.manual11 aside {background:#fff5e7; border-color:#a44f13}
+.manual11 summary {cursor:pointer;font-weight:bold}
+.manual11 a {color:#074e94;text-decoration:underline}
+.manual11 figure {margin:1em 0}
+.manual11 img {max-width:100%;height:auto;display:block}
+.scroll11 {overflow:auto}
+.manual11 table {width:100%;min-width:32rem;border-collapse:collapse;overflow-wrap:normal}
+.manual11 :is(th,td) {padding:.6em;border:1px solid #ccdae8;text-align:left}
+.manual11 th {background:#143962;color:white}
+.manual11 tr.even {background:#f2f7fc}
+[data-mind] iframe {display:block;width:100%;border:0;margin:12px 0}
+[data-mind] [aria-pressed=true] {background:#143962;color:white}
+.paper11 {display:none}
+@page atlas11 {size:A4 landscape;margin:0}
+@media print {
+  html body:has(img.paper11) nav.bottom-nav:has(#bottomNav) {display:none!important}
+  html:has(.paper11),body:has(.paper11) {margin:0!important;padding:0!important;height:auto!important;overflow:visible!important}
+  body:has(.paper11) *:has(.paper11) {display:contents!important}
+  body:has(.paper11) *:not(:has(.paper11),.paper11) {display:none!important}
+  body:has(.paper11) *::before,body:has(.paper11) *::after {content:none!important}
+  body img.paper11 {display:block!important;page:atlas11;width:296.8mm;height:209.8mm;max-width:none;object-fit:contain}
+}

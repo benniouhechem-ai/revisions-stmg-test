@@ -190,15 +190,19 @@ const Course9=(()=>{
       ${d.passport.remediation.map(r=>btn('lesson:'+d.comprendre.findIndex(l=>l.id===r.activityId),html(d.notions.find(x=>x.id===r.notionId)?.term))).join('')}</details></section>`;
   }
   function lesson(host,n,d,s){
-    const {mount,scene,tip}=EVC01Prod002;
-    const units=Neo10[n].comprendre.tabs;
+    const {mount}=EVC01Prod002;
+    const units=Neo11[n];
     const course={number:'0'+n,title:html(d.title),question:html(d.question),
       intro:units.map(l=>[l.id,html(l.label),html(l.objective),html(l.title)]),
       views:Object.fromEntries(units.map((l,i)=>[l.id,()=>{
-        const p=l.example;
-        return '<div class="atlas9">'+Atlas9[n].lessons[i]+'</div>'+
-          l.paragraphs.map(x=>scene('Notion',html(x.title),'<p>'+html(x.text)+'</p>')).join('')+
-          scene(html(p.title),html(p.context),'<p>'+html(p.explanation)+'</p>'+tip('À retenir',html(p.takeaway)));
+        const v=l.video;
+        const video=v?`<aside><h3>Vidéo facultative · ${html(v.source)}</h3>
+          <a href="${html(v.url)}" target="_blank" rel="noopener">${html(v.titre)} ↗
+          <img width="150" src="m011/${v.qrPng}" alt="QR code de la vidéo"></a>
+          <p>${html(v.usage)}</p><small>${html(v.connexion)}</small></aside>`:'';
+        const sources=l.sources?`<details><summary>Sources du chapitre</summary>${l.sources}</details>`:'';
+        return `<div class="atlas9">${Atlas9[n].lessons[i]}</div>
+          <article class="manual11">${l.html}${video}${sources}</article>`;
       }]))};
     mount(host,{course,initial:units[s.lesson||0]?.id,
       completed:units.filter(l=>hasRead(s,d.comprendre.find(u=>u.id===l.id),Legacy009[n].comprendre)).map(l=>l.id),
@@ -308,14 +312,32 @@ const Course9=(()=>{
       open(n,k==='simulation'?'immersion':k);
     });
     if(part==='retenir'){
-      const mind=Neo10[n].retenir.mindmap,image=Atlas9[n].image;
-      EVSynthesis.mount(host.querySelector('[data-mind]'),{syntheses:[{
-        id:d.chapter,type:'mind',heading:d.title,original:image,icon:'route',
-        center:{heading:mind.central,image:Atlas9[n].photo},
-        cards:mind.branches.map((b,i)=>({title:b.label,link:b.edge,points:b.leaves.map(pair=>pair.join(" · ")),
-          key:['choice','balance','gears','market'][i],color:['prune','cobalt','teal','gold'][i]})),
-        takeaway:{title:'À retenir',text:mind.key+' '+mind.crossLinks.map(c=>mind.branches.find(b=>b.id===c.from).label+' → '+mind.branches.find(b=>b.id===c.to).label+' · '+c.label).join(' — ')}
-      }]});
+      const panel=host.querySelector('[data-mind]');
+      panel.innerHTML=`
+        <button class="evc01p-link" data-view="a" aria-pressed="true">Synthèse visuelle</button>
+        <button class="evc01p-link" data-view="b" aria-pressed="false">Synthèse agrandie · A4</button>
+        <button class="evc01p-link" data-evs-print>Imprimer la synthèse</button>
+        <iframe title="Synthèse du chapitre 0${n}"></iframe>
+        <img class="paper11" src="m011/c0${n}.svg" alt="">`;
+      const frame=panel.querySelector('iframe');
+      // Le document autonome isole les styles Atlas et ses seuils de largeur.
+      frame.onload=()=>{
+        const page=frame.contentDocument.querySelector('.sheet');
+        if(!page)return;
+        new frame.contentWindow.ResizeObserver(()=>{
+          frame.style.height=Math.ceil(page.getBoundingClientRect().height)+24+'px';
+        }).observe(page);
+      };
+      const select=view=>{
+        panel.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
+        frame.src='m011/web/c0'+n+'-'+view+'.html';
+      };
+      panel.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>select(b.dataset.view));
+      panel.querySelector('[data-evs-print]').onclick=async()=>{
+        await panel.querySelector('.paper11').decode();
+        window.print();
+      };
+      select('a');
     }
     if(part==='comprendre')lesson(host.querySelector('[data-course10]'),n,d,s);
     host.querySelectorAll('[data-e5-self]').forEach(field=>field.onchange=()=>{
