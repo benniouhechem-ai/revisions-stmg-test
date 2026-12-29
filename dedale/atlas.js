@@ -1,0 +1,6 @@
+// node dedale/atlas.js : régénère ATLAS.md à partir du manifeste (atelier/ressources.js).
+const fs=require('fs'),path=require('path');
+const {manifeste}=require('./atelier/ressources.js');
+let t='# Dossier de transmission à Atlas — L’Atelier des possibles\n\n## Comment remplacer un dessin\n1. Dans `atelier/ressources.js`, ajouter `src:\'…\'` à la ressource (ou `srcEtats:{etat:\'…\'}` pour une image par état).\n2. Ne toucher ni au moteur, ni à l’état, ni à l’interface.\n3. Préférer des `data:` SVG : ils fonctionnent hors connexion sans autre changement. Des fichiers séparés devraient être ajoutés à la liste de `sw.js`, ce qui demande une autorisation.\n4. Aucun texte, bouton ou chiffre dans les images.\n\nLes dimensions sont des recommandations ; l’image est contenue dans son emplacement sans déformation (le décor est recadré).\nPour la scie, les éléments de classe `dz-spin` tournent quand elle est active (SVG intégré seulement).\n\n## Manifeste\n';
+for(const [id,r] of Object.entries(manifeste)) t+='\n### `'+id+'`\n- Fonction : '+r.fonction+'\n- Format attendu : '+r.format+'\n- Dimensions recommandées : '+r.taille+'\n- Transparence : '+r.transparence+'\n- Point d’ancrage : '+r.ancrage+'\n- Zone et déplacement : '+r.zone+'\n- États visuels : '+r.etats.join(', ')+'\n- Animation : '+r.anim+'\n';
+fs.writeFileSync(path.join(__dirname,'ATLAS.md'),t);
