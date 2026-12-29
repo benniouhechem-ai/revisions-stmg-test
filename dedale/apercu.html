@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aperçu DÉDALE-002 · L’Atelier des possibles</title>
+<style>body{margin:0;padding:10px;font:16px/1.4 system-ui,sans-serif;background:#f4f2ee;color:#14213a}h1{text-align:center;font-size:1.5rem;margin:6px}.avis{max-width:1180px;margin:8px auto;background:#fff3d6;border-radius:10px;padding:10px}</style></head>
+<body>
+<h1>L’Atelier des possibles</h1>
+<p class="avis">Version de test DÉDALE-002, séparée de l’application : rien n’est enregistré dans le Passeport économique.</p>
+<div id="atelier"></div>
+<script src="atelier/moteur.js"></script><script src="atelier/etat.js"></script><script src="atelier/dialogues.js"></script><script src="atelier/ressources.js"></script><script src="atelier/animations.js"></script><script src="atelier/ui.js"></script>
+<script>
+(function(){
+  const KEY='eduvision-dedale002-apercu';
+  let data={};
+  try{data=JSON.parse(localStorage.getItem(KEY))||{};}catch{}
+  const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(data));}catch{}};
+  DZ.ui.monter(document.getElementById('atelier'),{
+    saved:data.jeu,persist:j=>{data.jeu=j;keep();},
+    note:data.note||'',noter:t=>{data.note=t;keep();},
+    terminer:()=>'Version de test : aucune activité n’est validée ici.'
+  });
+})();
+</script>
+</body>
+</html>
