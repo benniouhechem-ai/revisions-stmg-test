@@ -1,8 +1,14 @@
 # DÉDALE-002 — L’Atelier des possibles (29/12/2026)
 
 ## État
-- Page de test déployée : `dedale/apercu.html`. Elle n’écrit rien dans le Passeport économique.
-- Intégration dans l’application : en attente d’autorisation (voir « Contrat de validation »).
+- Intégré à l’application (chapitre 4, « Simuler »).
+- Page de test : `dedale/apercu.html`. Elle n’écrit rien dans le Passeport économique.
+
+## Contrat de validation (adaptation autorisée par la Direction générale le 29/12/2026)
+L’activité est validée quand l’élève a : produit sans machine ni formation ; produit avec une machine ; produit une fois avec une quantité limitée par les panneaux ; rédigé sa justification. Réussir la commande n’est pas exigé. L’essai au labo n’existe plus. Les validations antérieures et les anciens essais sont conservés.
+
+## Après une modification des modules
+`python3 dedale/integrer.py`, puis changer le nom du cache dans `sw.js` (avec autorisation).
 
 ## Modules (`dedale/atelier/`)
 | Fichier | Rôle |
