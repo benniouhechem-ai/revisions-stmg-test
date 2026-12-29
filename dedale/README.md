@@ -41,3 +41,6 @@ Non testés : appareils réels, Safari, Firefox, lecteur d’écran, durée de j
 
 ## Retour arrière
 Annuler le commit de la mission (`git revert`), sans autre migration.
+
+## Mission suivante
+DÉDALE-002 remplace la conception et les conditions ci-dessus : voir `DEDALE-002.md`.
