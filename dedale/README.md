@@ -34,7 +34,7 @@ Comparaison ponctuelle avec `main` : C05 et C06 produisent le même affichage et
 Non testés : appareils réels, Safari, Firefox, lecteur d’écran, durée de jeu avec des élèves (10 à 15 minutes visées, non mesurées).
 
 ## Limites et points ouverts
-- `sw.js` (partagé) n’est pas modifié : tant que le nom du cache n’est pas changé, un appareil ayant déjà ouvert l’application garde l’ancienne simulation. Correctif proposé, à autoriser : `codex-010-v3` → `codex-010-v3-dedale-001`.
+- `sw.js` (partagé) : nom du cache passé à `codex-010-v3-dedale-001`, sur autorisation de la Direction générale (29/12/2026). Mise à jour testée en local depuis CODEX-010 : nouveau jeu reçu, sauvegarde conservée, fonctionnement hors connexion. À changer à chaque futur déploiement, avec autorisation.
 - Le pied de page affiche toujours « CODEX-010 » (hors périmètre).
 - La prévision du résultat avant lancement, présente dans l’ancienne version, est retirée : l’élève découvre le résultat en lançant le cycle.
 - Personnages et décors volontairement simples ; pas de son.
