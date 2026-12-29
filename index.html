@@ -576,13 +576,14 @@ function render(){
     route={...route,screen:'economy',chapterId:null,activity:null};
   if(['chapter','testmenu','c03','c01v5'].includes(route.screen)) route.group='bases';
   const exploring=STMG.views.includes(route.screen);
-  document.body.classList.toggle('st-active',exploring);
+  document.body.classList.toggle('st-active',exploring && route.screen!=='workshop');
   document.body.classList.toggle('c42-app',route.screen==='c03');
-  document.body.classList.toggle('e5-app',route.screen==='c01v5');
+  document.body.classList.toggle('e5-app',route.screen==='c01v5'||route.screen==='workshop');
   if(route.screen==='c01v5'&&window.EV5){window.EV5.render();bottomNavHTML();return;}
   const ch = route.chapterId ? chapterById(route.chapterId) : null;
   let html='';
-  if(exploring) html = '<main class="st-view"><strong>ÉduVision</strong>'+STMG.content(route.screen)+'</main>';
+  if(route.screen==='workshop') html=STMG.content(route.screen);
+  else if(exploring) html = '<main class="st-view"><strong>ÉduVision</strong>'+STMG.content(route.screen)+'</main>';
   else if(route.screen==='chapter' && ch && !route.activity) html = chapterHub(ch);
   else if(route.screen==='chapter' && ch && route.activity==='cours') html = courseScreen(ch);
   else if(route.screen==='chapter' && ch && route.activity==='case') html = caseScreen(ch);
@@ -642,7 +643,7 @@ function bindEvents(){
   }
 }
 </script><script src="v4-program.js"></script><script src="v4-ui.js?v=prod004"></script><script src="v41-data.js"></script><script src="v41-engine.js"></script><script src="c03-data.js"></script><script src="c03-engine.js"></script><script src="c03-challenges.js"></script><script src="c03-build.js"></script><script src="c03-story.js"></script><script src="c03-lessons.js"></script><script src="c03-circuit.js"></script><script src="ev-synthesis.js"></script><script src="ev-practice.js"></script><script src="ev-reason.js"></script><script src="ev-indicators.js"></script><script src="ev-assessment.js?v=traverse53"></script><script src="c03-showcase.js"></script><script src="c01-contenus.js"></script><script src="c01-evaluation.js?v=traverse53"></script><script src="c01-simulation.js"></script><script src="c01-art-m006.js"></script><script src="c01-fabrique53.js?v=post-audit-m006"></script><script src="c01-modules53.js?v=post-audit-m006"></script><script src="c01-engine.js?v=prod004"></script><script src="c01-routes.js"></script>
-<script src="m009/atlas.js"></script><script src="m009/data.js"></script><script src="m009-core.js"></script><script src="m009.js"></script><script src="m009/course.js"></script><script src="stmg-progress.js"></script><script src="stmg.js"></script><script>
+<script src="m009/neo10.js"></script><script src="m009/atlas.js"></script><script src="m009/data.js"></script><script src="m009-core.js"></script><script src="m009.js"></script><script src="m009/course.js"></script><script src="stmg-progress.js"></script><script src="stmg.js"></script><script>
 render();
 if('serviceWorker' in navigator && location.protocol !== 'file:') { let hadController=!!navigator.serviceWorker.controller, refreshing=false; navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController&&!refreshing){refreshing=true;location.reload();}hadController=true;}); navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update().catch(()=>{})).catch(()=>{}); }
 </script>

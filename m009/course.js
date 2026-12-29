@@ -4,12 +4,11 @@ const Course9=(()=>{
   const key=n=>'eduvision-course-v1-'+n;
   const html=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
   const fmt=x=>Number(x).toLocaleString('fr-FR');
-  const btn=(id,text,disabled=false)=>`<button data-nine="${id}" ${disabled?'disabled':''}>${text}</button>`;
-  const pdf=(n,k)=>`<a href="m009/C0${n}_${k}.pdf" target="_blank" rel="noopener">${k==='Corrige'?'Corrigé':k} · PDF ↗</a>`;
-  const sheet=(n,k)=>`<a href="m009/C0${n}_${k}.pdf" target="_blank" rel="noopener">Imprimer · PDF A4 ↗</a>
-    <a href="m009/C0${n}_${k}.pdf" download>Télécharger le PDF</a>`;
+  const btn=(id,text,disabled=false)=>`<button class="${part==='passport'?'evp-go':part==='evaluer'?'evas-btn':part==='retenir'?'evc01p-link':''}" data-nine="${id}" ${disabled?'disabled':''}>${text}</button>`;
+  const pdf=(n,k)=>`<a class="evas-btn" href="m009/C0${n}_${k}.pdf" target="_blank" rel="noopener">${k==='Corrige'?'Corrigé':k} · PDF ↗</a>`;
+  const sheet=(n,k)=>`<a class="evc01p-link" href="m009/C0${n}_${k}.pdf" target="_blank" rel="noopener">Imprimer · PDF A4 ↗</a>
+    <a class="evc01p-link" href="m009/C0${n}_${k}.pdf" download>Télécharger le PDF</a>`;
   const block=(title,body)=>`<section class="m9box ${part==='comprendre'?'evc01p-panel':part==='passport'?'evp-card':part==='evaluer'?'evas-card':''}"><h2>${title}</h2>${body}</section>`;
-  const paragraphs=rows=>rows.map(x=>`<h3>${html(x.title)}</h3><p>${html(x.text)}</p>`).join('');
   const shuf=xs=>{
     const a=xs.slice();
     for(let i=a.length-1;i>0;i--){
@@ -62,9 +61,16 @@ const Course9=(()=>{
     const current=proof(Lessons009[n],s);
     if(s.previous){
       const previous=proof(Legacy009[n],s.previous);
+      const prior=Legacy009[n].comprendre;
+      current.comprendre ||= Lessons009[n].comprendre.every(l=>hasRead(s,l,prior));
       for(const k of modules)current[k]=current[k]||previous[k];
     }
     return current;
+  }
+  function hasRead(s,l,prior=[]){
+    const old=prior.find(v=>v.id===l.id);
+    return s.readings?.[l.id]===true||l.jeu.options[s.games?.[l.id]]!==undefined||
+      old?.jeu.options[s.previous?.games?.[l.id]]!==undefined;
   }
   function proof(d,s){
     const a=s?.ev424?.reason?.drafts?.[d.chapter];
@@ -73,7 +79,7 @@ const Course9=(()=>{
       ['series','exams'].some(k=>k in s&&!Array.isArray(s[k]))||
       (s.exam&&(!object(s.exam.answers)||!object(s.exam.marks)))) throw Error('Format inconnu');
     return {
-      comprendre:d.comprendre.every(l=>l.jeu.options[s.games?.[l.id]]!==undefined),
+      comprendre:d.comprendre.every(l=>hasRead(s,l)),
       retenir:s.summary===true,
       memoriser:d.memoriser.every(c=>['seen','review','known'].includes(s.cards?.[c.id])),
       tester:s.series?.some(r=>r.items.length===10&&new Set(r.items.map(i=>i.index)).size===10&&r.items.every(i=>d.tester[i.index]?.options[i.answer]!==undefined)),
@@ -92,7 +98,6 @@ const Course9=(()=>{
     const max=Math.max(...v.rows.map(r=>Number(r[1])));
     return `<figure><figcaption>${html(v.title)}</figcaption><table><thead><tr>${v.headers.map(h=>'<th>'+html(h)+'</th>').join('')}</tr></thead><tbody>${v.rows.map(r=>'<tr>'+r.map((x,j)=>`<td>${typeof x==='number'?fmt(x):html(x)}${j===1&&v.kind==='bar'?`<meter min="0" max="${max}" value="${x}"></meter>`:''}</td>`).join('')+'</tr>').join('')}</tbody></table><small>${html(v.note)}</small></figure>`;
   }
-  const source=(d,id)=>html(d.sources.find(x=>x.id===id)?.title||id);
   function history(n,s){
     const old=s.previous;
     if(!old)return '';
@@ -110,75 +115,96 @@ const Course9=(()=>{
   }
   function dashboard(n,d,s,pass){
     const p=STMGProgress.read(n);
-    const progress=p.status==='unknown'?'Progression indisponible':`${p.done} / 7 activités · ${fmt(p.percent)} % ${p.award?' · '+p.award.item:''}<progress value="${p.done}" max="7"></progress>`;
+    const progress=p.status==='unknown'?'Progression indisponible':`${p.done} / 7 activités · ${fmt(p.percent)} % ${p.award?' · '+p.award.item:''}`;
+    const ui=EVChapterLayout;
+    const read=d.comprendre.filter(l=>hasRead(s,l,Legacy009[n].comprendre)).length;
+    if(!pass)return ui.landing({
+      number:'0'+n,title:html(d.title),intro:Neo10[n].home.introduction,
+      start:ui.btn(read?'Reprendre le cours':'Commencer le chapitre','comprendre',null,'e5-button e5-primary'),
+      meter:read+' / '+d.comprendre.length+' ensembles lus · sur cet appareil',
+      photo:Atlas9[n].photo,alt:Neo10[n].home.heroAlt,simulation:Neo10[n].home.simulation.title,
+      invitation:'Choisis une mission, observe les effets de tes décisions et ajuste tes choix.',
+      goal:d.retenir.title,goals:Neo10[n].home.cap.map(c=>c.text),
+      notes:['Étudier les notions du chapitre','Relier les notions clés',...ui.captions.slice(2)],
+      extra:'<button class="e5-button" data-st="space">Mon espace</button>'
+    })+`<details><summary>Repères et sources</summary>${d.prerequis.map(x=>'<p>'+html(x)+'</p>').join('')}
+      ${d.sources.map(x=>'<p>'+html(x.title)+' · '+html(x.scope)+' '+html(x.url)+'</p>').join('')}</details>`;
     const counts={
-      comprendre:[Object.keys(s.games).length,d.comprendre.length],
+      comprendre:[read,d.comprendre.length],
       memoriser:[Object.keys(s.cards).length,d.memoriser.length],
       tester:[s.run?.items.filter(t=>t.answer!=null).length||0,10],
       evaluer:[d.evaluer.questions.filter(q=>examTrace(s.exam.answers[q.id])).length,4]
     };
-    const list=`<div class="${pass?'evp-cards':'ev424-links'}">${modules.map((k,i)=>{
+    const metadata={
+      comprendre:['ensembles lus','Lecture explicite'],retenir:['fiche de synthèse lue','Une synthèse schématique'],
+      memoriser:['cartes vues','Consultation des cartes'],tester:['réponses traitées','Quiz autocorrigé'],
+      raisonner:['production comparée','Sans note automatique'],immersion:['simulation réalisée',d.concept],
+      evaluer:['questions renseignées','Points autoattribués']
+    };
+    const list='<div class="evp-cards">'+['comprendre','retenir','memoriser','tester','raisonner','immersion','evaluer'].map((k,i)=>{
       const done=p.completed?.includes(k),[v,max]=counts[k]||[0,1];
-      const name=k==='immersion'?d.concept:labels[k];
-      const status=done?'✓ Terminé':v?`${v} / ${max}`:'À découvrir';
-      return pass?`<button class="evp-module" data-nine="${k}" data-tone="${i}"><b class="evp-cardname">${name}</b>
-        <progress value="${done?max:v}" max="${max}" aria-label="${name}"></progress><small>${status}</small></button>`:
-        `<button class="ev424-link" data-nine="${k}"><span>${i+1}</span><div><strong>${name}</strong><small>${status}</small></div></button>`;
-    }).join('')}</div>`;
-    if(!pass) return `<section class="c42-home"><div class="c42-hero"><img class="c42-hero-img" src="${Atlas9[n].photo}" alt="${html(Atlas9[n].identity)}">
-      <div class="c42-hero-copy"><p class="c42-kicker"><span>CHAPITRE 0${n}</span> THÈME 2 · PREMIÈRE STMG</p>
-      <h1 tabindex="-1">${html(d.title)}</h1><p>${html(d.question)}</p>${btn('comprendre',Object.keys(s.games).length?'Reprendre la leçon':'Commencer le chapitre')}
-      <p class="identity9">${html(Atlas9[n].identity)}</p><div class="c42-hero-note">${progress}</div></div></div>
-      <section class="ev424-hub"><div><p class="c42-tag">À TON RYTHME</p><h2>Choisis ton activité</h2>${btn('passport','Mon passeport →')}</div>${list}</section></section>`+
-      block('Repères',d.prerequis.map(x=>'<p>'+html(x)+'</p>').join('')+'<details><summary>Notions</summary>'+d.notions.map(x=>'<p><b>'+html(x.term)+'</b> · '+html(x.definition)+'</p>').join('')+'</details><details><summary>Sources</summary>'+d.sources.map(x=>'<p>'+html(x.title)+' · '+html(x.scope)+' '+html(x.url)+'</p>').join('')+'</details>');
+      return ui.passportCard(k==='immersion'?'simulation':k,i,k==='immersion'?'Simuler':labels[k],
+        done?max:v,max,(done?max:v)+' / '+max+' '+metadata[k][0],metadata[k][1],done,v>0);
+    }).join('')+'</div>';
     const last=s.exams.at(-1),quiz=s.series.at(-1);
-    const indicator=(v,max,type)=>{
-      const level=EVIndicators.classify(v,max);
-      return `<span class="level9 ${level}">${EVIndicators.labels[type][level]}${level==='none'?'':' · '+fmt(v)+'/'+fmt(max)}</span>`;
-    };
-    const topic=id=>{
-      const items=quiz?.items.filter(t=>d.tester[t.index].notionIds.includes(id))||[];
-      return [items.filter(t=>t.answer===d.tester[t.index].answerIndex).length,items.length];
-    };
-    const priorities=d.passport.remediation.filter(r=>EVIndicators.classify(...topic(r.notionId))==='review');
-    const links=rows=>rows.map(r=>btn('lesson:'+d.comprendre.findIndex(l=>l.id===r.activityId),html(d.notions.find(x=>x.id===r.notionId)?.term))).join('');
-    return `<div class="evp" data-passport9><header class="evp-hero">
-      <div class="evp-passicon" aria-hidden="true"><svg viewBox="0 0 70 84" fill="none" stroke="currentColor" stroke-width="2.7"><rect x="3" y="3" width="64" height="78" rx="5"/><circle cx="35" cy="33" r="15"/><ellipse cx="35" cy="33" rx="7" ry="15"/><path d="M20 33h30M20 60h30"/></svg></div>
-      <div><p>CHAPITRE 0${n} · SUIVI SUR CET APPAREIL</p><h1>Mon passeport économique</h1><h2>${html(d.title)}</h2></div>
-      <div class="evp-grade"><b>★ Ma note autoévaluée</b><strong>${last?fmt(last.total):'—'} /20</strong><span>Non vérifiée par un enseignant</span></div></header>${block('Mon parcours',progress+list+'<p>Les activités réalisées comptent à parts égales. Les notes ne déterminent pas le gain.</p>')}
-      ${block('Mes résultats',s.series.map((r,i)=>`<p>Quiz ${i+1} · ${r.score}/10 au premier passage</p>`).join('')+
-        s.exams.map((x,i)=>`<details><summary>Devoir ${i+1} · ${fmt(x.total)}/20 en autoévaluation</summary>${rubric(d,x,true)}</details>`).join('')+
-        (!s.series.length&&!s.exams.length?'Aucun bilan enregistré.':'')+`<p>Cartes à revoir · ${Object.values(s.cards).filter(x=>x==='review').length}</p>`)}
-      ${history(n,s)}
-      ${priorities.length?block('Mes priorités · dernier quiz',links(priorities)):''}
-      ${block('Mes connaissances · dernier quiz',d.notions.map(t=>{
-        const linked=d.memoriser.filter(c=>c.notionIds.includes(t.id));
-        const count=status=>linked.filter(c=>s.cards[c.id]===status).length;
-        return `<details><summary>${html(t.term)} ${indicator(...topic(t.id),'observed')} · ${linked.length?count('known')+'/'+linked.length+' cartes maîtrisées · '+count('review')+' à revoir':'Définition'}</summary>${html(t.definition)}</details>`;
-      }).join(''))}
-      ${block('Mes capacités · dernier devoir',d.capacites.map(c=>{
-        const target=d.passport.capaciteRemediation.find(r=>r.capaciteId===c.id);
-        const criteria=d.evaluer.questions.flatMap(q=>q.criteria.filter(v=>v.capaciteIds.includes(c.id)));
-        return `<details><summary>${html(c.text)} ${indicator(last&&criteria.reduce((v,t)=>v+last.marks[t.id],0),criteria.reduce((v,t)=>v+t.points,0),'scored')}</summary>
-          ${criteria.map(t=>`<p>${html(t.text)} ${last?fmt(last.marks[t.id])+'/'+t.points:''}</p>`).join('')}
-          ${target?btn(target.module==='Raisonner'?'raisonner':'lesson:'+d.comprendre.findIndex(l=>l.id===target.activityId),'Retravailler cette capacité'):''}</details>`;
-      }).join(''))}
-      ${block('Réviser une notion',links(d.passport.remediation))}</div>`;
+    const declared=s.declarations||{};
+    const priorities=[];
+    const rows=(entries,kind)=>entries.map(t=>{
+      const notion=kind==='notion',field=notion?'notionIds':'capaciteIds';
+      const attempts=quiz?.items.filter(v=>d.tester[v.index][field]?.includes(t.id))||[];
+      const criteria=d.evaluer.questions.flatMap(q=>q.criteria.filter(v=>v[field]?.includes(t.id)));
+      const points=(value,max,source)=>({value,max,source,level:EVIndicators.classify(value,max)});
+      const observed=attempts.length?points(attempts.filter(v=>v.answer===d.tester[v.index].answerIndex).length,attempts.length,'Dernier quiz'):null;
+      const assessed=last&&criteria.length?points(criteria.reduce((v,c)=>v+last.marks[c.id],0),criteria.reduce((v,c)=>v+c.points,0),'Devoir'):null;
+      const level=['yes','doing','review'][declared[t.id]]||'none';
+      const target=notion?d.passport.remediation.find(r=>r.notionId===t.id):d.passport.capaciteRemediation.find(r=>r.capaciteId===t.id);
+      const lessonIndex=d.comprendre.findIndex(l=>l.id===target?.activityId);
+      const dest=target?.module==='Raisonner'?'raisonner':lessonIndex>=0?'lesson:'+lessonIndex:'comprendre';
+      const title=t.term||t.text;
+      const linked=d.memoriser.filter(c=>c.notionIds.includes(t.id));
+      const count=status=>linked.filter(c=>s.cards[c.id]===status).length;
+      const detail=notion?`<p>${html(t.definition)}</p>${linked.length?`<p>${count('known')}/${linked.length} cartes maîtrisées · ${count('review')} à revoir</p>`:''}`:
+        criteria.map(c=>`<p>${html(c.text)} ${last?fmt(last.marks[c.id])+'/'+c.points:''}</p>`).join('');
+      if([level,observed?.level,assessed?.level].some(v=>v==='review'||v==='doing'))priorities.push(btn(dest,html(title)));
+      return ui.passportItem({id:t.id,observed,assessed,declared:level,bySource:observed?[observed]:[]},
+        title,declared,btn(dest,dest==='raisonner'?'Revoir dans Raisonner':'Réviser dans Comprendre'),detail);
+    }).join('');
+    const groups=ui.passportGroup('notion','Mes connaissances',rows(d.notions,'notion'))+
+      ui.passportGroup('capacite','Mes capacités',rows(d.capacites,'capacite'));
+    return ui.passportHeader('0'+n,d.title,last?.total)+`<section class="evp-card" data-passport9>
+      <h2>Mon parcours dans le chapitre</h2>${list}
+      <details class="evp-history"><summary>Historique des résultats</summary>
+      ${d.comprendre.filter(l=>s.games[l.id]!=null).map(l=>`<details><summary>Version précédente · ${html(l.title)}</summary><p>${html(l.jeu.prompt)}</p><p>Ma réponse · ${html(l.jeu.options[s.games[l.id]])}</p></details>`).join('')}
+      ${s.series.map((r,i)=>`<p>Quiz ${i+1} · ${r.score}/10 au premier passage</p>`).join('')}
+      ${s.exams.map((x,i)=>`<details><summary>Devoir ${i+1} · ${fmt(x.total)}/20 en autoévaluation</summary>${rubric(d,x,true)}</details>`).join('')}
+      ${!s.series.length&&!s.exams.length?'Aucun bilan enregistré.':''}${history(n,s)}</details></section>
+      ${ui.passportLegend()}<div class="evp-grid">${groups}</div>
+      <div class="evp-grid"><section class="evp-card evp-review"><h2>Mes priorités de révision</h2>
+      ${priorities.join('')||'Pas encore de difficulté repérée.'}</section>
+      <section class="evp-card evp-bilan"><h2>Mon bilan</h2><div class="evp-bilan-grid"><p>${progress}</p>
+      ${p.status==='unknown'?'':ui.passportGauge(Math.round(p.percent))}</div>
+      <p>Les activités réalisées comptent à parts égales. Les notes ne déterminent pas le gain.</p>
+      ${btn('memoriser','Cartes à revoir · '+Object.values(s.cards).filter(x=>x==='review').length)}
+      <button data-st="space" class="e5-button">Mon espace</button></section></div>
+      <details class="evp-card evp-extra"><summary>Réviser une notion</summary>
+      ${d.passport.remediation.map(r=>btn('lesson:'+d.comprendre.findIndex(l=>l.id===r.activityId),html(d.notions.find(x=>x.id===r.notionId)?.term))).join('')}</details></section>`;
   }
-  function lesson(n,d,s){
-    const i=s.lesson||0,l=d.comprendre[i],p=l.pratique,g=l.jeu,v=s.games[l.id];
-    const intro= `<div class="evc01p"><div class="evc01p-hero"><p class="evc01p-kicker">COMPRENDRE · ${Object.keys(s.games).length} sur ${d.comprendre.length} mini-leçons avec réponse</p><h2>${html(l.title)}</h2><p>${html(l.objective)}</p><p>La coche indique une réponse au mini-jeu, sans mesurer ta maîtrise.</p></div><div class="m9tabs">`+d.comprendre.map((x,j)=>btn('lesson:'+j,(s.games[x.id]!=null?'✓ ':'')+(j+1)+' · '+html(x.title),i===j)).join('')+'</div>';
-    const names=['L’essentiel','En pratique','Deviens expert','À toi de jouer'];
-    const panes=[
-      block('L’essentiel',`<div class="atlas9">${Atlas9[n].lessons[i]}</div>`+paragraphs(l.essentiel)),
-      block('En pratique','<p>'+html(p.context)+'</p>'+p.steps.map(x=>'<details><summary>'+html(x.action)+'</summary>'+html(x.result)+'</details>').join('')+'<p>'+html(p.takeaway)+'</p>'),
-      block('Deviens expert',paragraphs(l.expert)),block('À toi de jouer','<p>'+html(g.prompt)+'</p>'+g.options.map((x,j)=>btn('game:'+j,html(x))).join('')+
-      (v!=null?`<p role="status">${v===g.answerIndex?'Exact':'À revoir'} · ${html(g.feedback)}</p>${i<3?btn('lesson:'+(i+1),'Leçon suivante →'):btn('home','Retour au parcours')}`:''))
-    ];
-    const active=s.pane||0;
-    return intro+`<div role="tablist" aria-label="Étapes de la leçon" class="steps9">
-      ${names.map((name,j)=>`<button role="tab" id="step9-${j}" data-pane="${j}" aria-selected="${j===active}" tabindex="${j===active?0:-1}" aria-controls="panel9">${name}</button>`).join('')}</div>
-      <div role="tabpanel" tabindex="0" id="panel9" aria-labelledby="step9-${active}">${panes[active]}</div>`;
+  function lesson(host,n,d,s){
+    const {mount,scene,tip}=EVC01Prod002;
+    const units=Neo10[n].comprendre.tabs;
+    const course={number:'0'+n,title:html(d.title),question:html(d.question),
+      intro:units.map(l=>[l.id,html(l.label),html(l.objective),html(l.title)]),
+      views:Object.fromEntries(units.map((l,i)=>[l.id,()=>{
+        const p=l.example;
+        return '<div class="atlas9">'+Atlas9[n].lessons[i]+'</div>'+
+          l.paragraphs.map(x=>scene('Notion',html(x.title),'<p>'+html(x.text)+'</p>')).join('')+
+          scene(html(p.title),html(p.context),'<p>'+html(p.explanation)+'</p>'+tip('À retenir',html(p.takeaway)));
+      }]))};
+    mount(host,{course,initial:units[s.lesson||0]?.id,
+      completed:units.filter(l=>hasRead(s,d.comprendre.find(u=>u.id===l.id),Legacy009[n].comprendre)).map(l=>l.id),
+      onVisit:({section})=>{s.lesson=units.findIndex(l=>l.id===section);save(n);},
+      onComplete:({section})=>{(s.readings??={})[section]=true;save(n);},
+      onNavigate:k=>open(n,k)});
   }
   function practice(n,d,s,kind){
     const cards=kind==='memoriser';
@@ -236,9 +262,12 @@ const Course9=(()=>{
       if(x.solution&&x.correcting&&!x.submitted) return block('Ma correction',pdf(n,'Corrige')+rubric(d,x,true,true)+btn('grade','Passer à l’autoévaluation'));
       if(x.submitted) return block('Mon autoévaluation · '+fmt(x.total)+'/20',pdf(n,'Corrige')+rubric(d,x,true)+btn('again','Nouveau devoir · conserver le bilan'));
       if(x.correcting) return block('Comparer et s’autoévaluer',pdf(n,'Corrige')+rubric(d,x,false)+btn('submit','Enregistrer mon bilan',!graded(e,x)));
-      return block(e.title,html(e.duration)+' · 20 points<p>Consulte les documents et réponds aux quatre questions. Compare ensuite ta copie au corrigé et attribue les points critère par critère.</p>'+`<a class="preview9" href="m009/C0${n}_Sujet.pdf" target="_blank" rel="noopener"><img src="m009/C0${n}_Sujet.webp" alt="Aperçu de la première page du sujet · ouvrir le PDF"></a>`+sheet(n,'Sujet')+btn('read','Consulter le sujet'))+
-        (x.started?block('Situation',e.contextLines.map(l=>'<p>'+html(l)+'</p>').join(''))+
-          e.documents.map(v=>block(v.id+' · '+html(v.title),v.lines.map(l=>'<p>'+html(l)+'</p>').join('')+chart(v.visual)+'<small>'+source(d,v.sourceId)+'</small>')).join('')+
+      const pack={...Neo10[n].evaluer,tag:'Devoir de chapitre · Économie',photo:Atlas9[n].photoExam,alt:e.title,
+        originNote:'Les sources sont précisées dans les documents.', separateQuestions:true};
+      const intro=EVAssessment.assessmentIntro(pack,e.total,'<p class="evas-duration-note">'+html(pack.durationNote)+'</p>','m009/C0'+n+'_Sujet.webp',{},
+        EVAssessment.assessmentActions('sujet',{sujet:'m009/C0'+n+'_Sujet.pdf'},!!x.started,false)+
+        '<button class="evas-btn primary" data-do="done">J’ai terminé mon devoir</button>');
+      return intro+(x.started?EVAssessment.assessmentSheet(pack,'sujet',{sujet:'m009/C0'+n+'_Sujet.pdf'},'')+
           block('Ma copie','<p>Réponds aux quatre questions avant de consulter le corrigé. Les contrôles de saisie ne jugent pas le fond.</p>'+
           e.questions.map(q=>`<label>${q.id} · ${q.points} points · ${q.docIds.join(', ')}<br>${html(q.prompt)}<textarea data-copy="${q.id}" rows="5">${html(x.answers[q.id])}</textarea></label>`).join('')+btn('correct','Passer à la correction',!ready(e,x))+'<p data-hint role="status"></p>'):'');
     };
@@ -259,23 +288,46 @@ const Course9=(()=>{
   function page(n){
     const d=Lessons009[n],s=load(n);
     const screens={home:()=>dashboard(n,d,s,false),passport:()=>dashboard(n,d,s,true),
-      comprendre:()=>lesson(n,d,s)+'</div>',retenir:()=>`<section class="atlas9">${Atlas9[n].summary}</section>` +block('Fiche de révision',`<div class="tiles9">${d.retenir.sections.map(x=>`<article><h3>${html(x.title)}</h3><p>${html(x.text)}</p></article>`).join('')}</div>
-        <p class="key9">${html(d.retenir.key)}</p>`+sheet(n,'Retenir')+btn('summary',s.summary?'✓ Fiche lue':'Marquer comme lu',s.summary)),
+      comprendre:()=>'<div data-course10></div>',
+      retenir:()=>'<div data-mind></div>'+sheet(n,'Retenir')+btn('summary',s.summary?'✓ Fiche lue':'Marquer comme lu',s.summary),
       memoriser:()=>practice(n,d,s,'memoriser'),tester:()=>practice(n,d,s,'tester'),immersion:()=>Workshops.page(n),
       raisonner:()=>'<div data-reason9></div>',evaluer:()=>exam(n,d,s)};
-    return `<div class="course9 tone${n}${part==='immersion'?'':' restored9'}">${part==='immersion'?`<header><button class="st-back" data-group="revenus">← Thème 2</button>
-      ${btn('home','Chapitre '+n)}
-      <small>Économie · Chapitre ${n}</small><h1 tabindex="-1">${d.concept}</h1></header>`:
-      `<div class="c42-header"><strong class="c42-brand">ÉduVision</strong><span class="c42-head-label">CHAPITRE 0${n}</span>
-      <span class="c42-head-title">${html(d.title)}</span><button class="c42-head-button" data-jump="passport">Passeport</button></div>
-      <nav class="nav9"><button class="st-back" data-group="revenus">← Tous les chapitres</button>
-      ${part!=='home'?btn('home','Chapitre '+n):''}${part==='passport'?'<button data-st="space">Mon espace</button>':''}
-      <details><summary>Choisir une rubrique</summary><div>${Object.keys(labels).map(k=>`<button data-jump="${k}" ${part===k?'aria-current="page"':''}>${labels[k]}</button>`).join('')}</div></details></nav>`}
+    const local=['immersion','raisonner','tester','memoriser'].includes(part);
+    const inner=`<div data-chapter-body class="${local?'course9 tone'+n+(part==='immersion'?'':' restored9'):''}">
       <p role="status" data-save9>${s.broken?'Sauvegarde illisible, données conservées.':''}</p>
-      ${screens[part]()}${part!=='home'?btn('home','← Retour au chapitre'):''}</div>`;
+      ${part==='immersion'?'<header><h1>'+html(d.concept)+'</h1></header>':''}
+      ${screens[part]()}</div>`;
+    return EVChapterLayout.shell('0'+n,d.title,part==='immersion'?'simulation':part,inner);
   }
   function bind(root,n){
-    const host=root.querySelector('.course9'),d=Lessons009[n],s=load(n),x=s.exam;
+    const host=root.querySelector('[data-chapter-body]'),d=Lessons009[n],s=load(n),x=s.exam;
+    root.querySelectorAll('[data-e5]').forEach(b=>b.onclick=()=>{
+      const k=b.dataset.e5;
+      if(k==='site-home')return STMG.navigate('home');
+      if(k==='site-program')return STMG.navigate('chapters','revenus');
+      open(n,k==='simulation'?'immersion':k);
+    });
+    if(part==='retenir'){
+      const mind=Neo10[n].retenir.mindmap,image=Atlas9[n].image;
+      EVSynthesis.mount(host.querySelector('[data-mind]'),{syntheses:[{
+        id:d.chapter,type:'mind',heading:d.title,original:image,icon:'route',
+        center:{heading:mind.central,image:Atlas9[n].photo},
+        cards:mind.branches.map((b,i)=>({title:b.label,link:b.edge,points:b.leaves.map(pair=>pair.join(" · ")),
+          key:['choice','balance','gears','market'][i],color:['prune','cobalt','teal','gold'][i]})),
+        takeaway:{title:'À retenir',text:mind.key+' '+mind.crossLinks.map(c=>mind.branches.find(b=>b.id===c.from).label+' → '+mind.branches.find(b=>b.id===c.to).label+' · '+c.label).join(' — ')}
+      }]});
+    }
+    if(part==='comprendre')lesson(host.querySelector('[data-course10]'),n,d,s);
+    host.querySelectorAll('[data-e5-self]').forEach(field=>field.onchange=()=>{
+      const key=field.dataset.e5Self;
+      (s.declarations??={})[key]=field.value;
+      save(n);render();
+      const next=app.querySelector('[data-e5-self="'+CSS.escape(key)+'"]');
+      next.closest('details').open=true;next.focus();
+    });
+    host.querySelectorAll('[data-doc-jump]').forEach(b=>b.onclick=()=>{
+      [...host.querySelectorAll('[data-dossier]')].find(x=>x.dataset.dossier===b.dataset.docJump)?.querySelector('h4')?.focus();
+    });
     if(part==='immersion') Workshops.bind(host,n,()=>{s.missionDone=true;save(n);});
     if(part==='raisonner') reason(host.querySelector('[data-reason9]'),n,d,s);
     function refresh(){
@@ -284,6 +336,18 @@ const Course9=(()=>{
         b.disabled=!ready(d.evaluer,x);
         host.querySelector('[data-hint]').textContent=b.disabled?'Consulte la première question et donne quatre réponses distinctes, sans répétitions de remplissage.':'Copie prête à comparer.';
       }
+    }
+    const read=host.querySelector('[data-do=read]');
+    if(read){
+      read.dataset.nine='read';
+      host.querySelector('[data-do=print]').onclick=()=>window.open('m009/C0'+n+'_Sujet.pdf','_blank','noopener');
+      host.querySelector('[data-do=done]').onclick=()=>{
+        if(!x.started){x.started=true;save(n);render();}
+        const field=[...app.querySelectorAll('[data-copy]')].find(t=>!examTrace(t.value));
+        const correct=app.querySelector('[data-nine=correct]');
+        if(!field&&!correct.disabled)correct.click();
+        else (field||app.querySelector('[data-copy]')).focus();
+      };
     }
     const first=host.querySelector('[data-copy]');
     if(first){
@@ -301,7 +365,6 @@ const Course9=(()=>{
       if(t.value==='') delete x.marks[t.dataset.mark]; else x.marks[t.dataset.mark]=Number(t.value);
       save(n);host.querySelector('[data-nine=submit]').disabled=!graded(d.evaluer,x);
     });
-    host.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>open(n,b.dataset.jump));
     host.querySelectorAll('.evas-step').forEach(b=>{
       const step=b.dataset.step;
       b.disabled=step==='devoir'?!!x.submitted:!x.correcting||!!x.submitted;
@@ -309,18 +372,6 @@ const Course9=(()=>{
         if(step==='devoir'){x.correcting=false;x.solution=false;}
         else x.solution=step==='correction';
         save(n);render();
-      };
-    });
-    host.querySelectorAll('[data-pane]').forEach(b=>{
-      const select=i=>{
-        s.pane=i;save(n);render();
-        app.querySelector('[data-pane="'+i+'"]').focus();
-      };
-      b.onclick=()=>select(Number(b.dataset.pane));
-      b.onkeydown=e=>{
-        const i=Number(b.dataset.pane);
-        const next={ArrowLeft:(i+3)%4,ArrowRight:(i+1)%4,Home:0,End:3}[e.key];
-        if(next!=null){e.preventDefault();select(next);}
       };
     });
     const commands={flip:'flip',mastered:'known','review-status':'review',next:'next'};
@@ -340,8 +391,7 @@ const Course9=(()=>{
           a.download='C0'+n+'-archives.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);return;
         }
         case 'restart':s.position=0;s.flipped=false;s.reviewOnly=false;break;
-        case 'lesson':s.pane=0;s.lesson=j<0?0:j;save(n);return open(n,'comprendre');
-        case 'game':s.games[d.comprendre[s.lesson||0].id]=j;break;
+        case 'lesson':s.lesson=j<0?0:j;save(n);return open(n,'comprendre');
         case 'summary':s.summary=true;break;
         case 'filter':s.reviewOnly=!s.reviewOnly;s.position=0;s.flipped=false;break;
         case 'flip':
@@ -366,7 +416,7 @@ const Course9=(()=>{
           break;
         case 'advance':if(run.feedback) delete run.feedback;else run.pos++;break;
         case 'retry':run.items.find(item=>item.index===j).retry=Number(choice);break;
-        case 'read':x.started=true;break;
+        case 'read':x.started=!x.started;break;
         case 'correct':if(!ready(d.evaluer,x))return;x.correcting=true;x.solution=true;break;
         case 'grade':x.solution=false;break;
         case 'submit':
@@ -378,11 +428,12 @@ const Course9=(()=>{
       save(n);
       const y=scrollY;
       render();
+      if(cmd==='read')app.querySelector(x.started?'.evas-sheet h3':'[data-do=read]')?.focus();
       if(part==='memoriser'||part==='tester'){
         const target=app.querySelector('.ep-feedback')||app.querySelector('.ep-flip,.ep-quiz h2,.ep-root summary,.ep-root [data-nine=start],.ep-root [data-nine=filter]');
         target?.focus();
       }
-      if(['game','summary','retry'].includes(cmd)){
+      if(['summary','retry'].includes(cmd)){
         scrollTo(0,y);
         app.querySelector('[data-nine="'+b.dataset.nine+'"]')?.focus({preventScroll:true});
       }

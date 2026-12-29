@@ -87,28 +87,30 @@
     tip('La rareté impose un arbitrage','Une ressource est rare lorsque la quantité disponible ne suffit pas à tous les usages souhaités, même si elle est gratuite. Les deux usages sont concurrents : un litre donné à un groupe de plants n’est plus disponible pour l’autre. Choisir une répartition en fonction de la priorité, c’est faire un arbitrage. Le budget, le temps, l’espace ou l’information peuvent aussi limiter les choix.'))
  };
  const navLinks=(items)=>items.map(([id,text])=>'<button type="button" class="evc01p-link" data-evc01p-action="'+id+'">'+text+'</button>').join('');
- const readNext=(id)=>'<div class="evc01p-reading-nav">'+(id==='besoins'?'':navLinks([[ids[ids.indexOf(id)-1],'← Ensemble précédent']]))+navLinks([[id==='arbitrages'?'retenir':ids[ids.indexOf(id)+1],id==='arbitrages'?'Passer à l’essentiel →':'Ensemble suivant →']])+'</div>';
- function mount(host,{kind='comprendre',initial='besoins',previous=[],completed=[],onVisit=()=>{},onComplete=()=>{},onNavigate=()=>{}}={}){
+ const readNext=(id,items=ids)=>'<div class="evc01p-reading-nav">'+(id===items[0]?'':navLinks([[items[items.indexOf(id)-1],'← Ensemble précédent']]))+navLinks([[id===items.at(-1)?'retenir':items[items.indexOf(id)+1],id===items.at(-1)?'Passer à l’essentiel →':'Ensemble suivant →']])+'</div>';
+ function mount(host,{course,kind='comprendre',initial='besoins',previous=[],completed=[],onVisit=()=>{},onComplete=()=>{},onNavigate=()=>{}}={}){
   if(!host||typeof host.replaceChildren!=='function')return null;
-  let section=ids.includes(initial)?initial:'besoins';
+  const units=course?.intro||intro,keys=units.map(row=>row[0]);
+  const number=course?.number||'01';
+  let section=keys.includes(initial)?initial:keys[0];
   let mode=kind==='retenir'?'retenir':'comprendre';
   let frame;
   const done=new Set(Array.isArray(completed)?completed:[]);
-  const progress=()=>({kind:mode,section:mode==='retenir'?null:section,legacyLessons:mode==='retenir'?[]:oldBySection[section].slice(),legacySyntheses:mode==='retenir'?['c01-s01','c01-s02','c01-s03']:[]});
+  const progress=()=>({kind:mode,section:mode==='retenir'?null:section,legacyLessons:mode==='retenir'?[]:(oldBySection[section]||[]).slice(),legacySyntheses:mode==='retenir'?['c01-s01','c01-s02','c01-s03']:[]});
   const completeButton=key=>'<button type="button" class="evc01p-link evc01p-complete" data-evc01p-action="complete" '+(done.has(key)?'disabled':'')+'>'+(done.has(key)?'✓ Lecture terminée':previous.includes(key)?'Lu auparavant · Confirmer pour la progression actuelle':'Marquer comme lu')+'</button>';
   function paint(focus){
    const h=mode==='retenir';
-   const index=ids.indexOf(section);
+   const index=keys.indexOf(section);
    frame=document.createElement('section');
    frame.className='evc01p '+(h?'evc01p-overview':'evc01p-understand');
-   frame.setAttribute('aria-label',h?'Retenir · Chapitre 1':'Comprendre · Chapitre 1');
+   frame.setAttribute('aria-label',h?'Retenir · Chapitre 1':'Comprendre · Chapitre '+number);
    frame.innerHTML=h?
     heading('RETENIR · CHAPITRE 01','L’économie, science de la rareté','Cinq notions pour comprendre pourquoi les agents doivent choisir.')+
     diagram()+
     '<div class="evc01p-reading-nav">'+navLinks([['comprendre','← Revenir à Comprendre'],['print','Imprimer la fiche A4']])+completeButton('retenir')+'</div>':
-    heading('COMPRENDRE · CHAPITRE 01','L’économie, science de la rareté','Trois ensembles pour relier les besoins, les agents et leurs décisions.')+
-    '<nav aria-label="Les trois ensembles" class="evc01p-tabs">'+intro.map(([id,title],i)=>'<button type="button" data-evc01p-action="'+id+'" '+(id===section?'aria-current="true"':'')+'><span class="evc01p-number">'+(i+1)+'</span><span>'+title+'</span></button>').join('')+'</nav>'+
-    '<section class="evc01p-unit" aria-labelledby="evc01p-unit-title"><header><p class="evc01p-kicker">ENSEMBLE '+(index+1)+' SUR 3</p><h2 id="evc01p-unit-title" tabindex="-1">'+intro[index][1]+'</h2><p>'+intro[index][2]+'</p></header>'+views[section]()+'<div class="evc01p-confirm">'+completeButton(section)+'</div>'+readNext(section)+'</section>';
+    heading('COMPRENDRE · CHAPITRE '+number,course?.title||'L’économie, science de la rareté',course?.question||'Trois ensembles pour relier les besoins, les agents et leurs décisions.')+
+    '<nav aria-label="Ensembles du cours" class="evc01p-tabs">'+units.map(([id,title],i)=>'<button type="button" data-evc01p-action="'+id+'" '+(id===section?'aria-current="true"':'')+'><span class="evc01p-number">'+(i+1)+'</span><span>'+title+'</span></button>').join('')+'</nav>'+
+    '<section class="evc01p-unit" aria-labelledby="evc01p-unit-title"><header><p class="evc01p-kicker">ENSEMBLE '+(index+1)+' SUR '+keys.length+'</p><h2 id="evc01p-unit-title" tabindex="-1">'+(units[index][3]||units[index][1])+'</h2><p>'+units[index][2]+'</p></header>'+(course?.views||views)[section]()+'<div class="evc01p-confirm">'+completeButton(section)+'</div>'+readNext(section,keys)+'</section>';
    host.replaceChildren(frame);
    frame.addEventListener('click',event=>{
     const button=event.target.closest('button[data-evc01p-action]');
@@ -120,7 +122,7 @@
      onComplete(progress());return;
     }
     if(dest==='print'){window.print();return;}
-    if(ids.includes(dest)){section=dest;paint(true);return;}
+    if(keys.includes(dest)){section=dest;paint(true);return;}
     if(dest==='comprendre'||dest==='retenir')onNavigate(dest,section);
    });
    onVisit(progress());
@@ -132,6 +134,6 @@
   paint(false);
   return Object.freeze({get section(){return section;},get kind(){return mode;}});
  }
- window.EVC01Prod002=Object.freeze({mount,fromLegacyLesson,completedSections,sectionCount:ids.length});
+ window.EVC01Prod002=Object.freeze({mount,scene,tip,fromLegacyLesson,completedSections,sectionCount:ids.length});
 })();
 

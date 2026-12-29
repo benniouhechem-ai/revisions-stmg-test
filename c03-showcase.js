@@ -50,19 +50,20 @@
   };
   function wrap(content){
     const active=current.view;
-    const navActive=['path','lesson','detail','circuit'].includes(active)?1:active==='resource'?6:active==='custom'?c3mod:0;
-    const buttons=numbers.map(n=>ctl(moduleLabels[n-1],'module',navIcons[n-1],'c42-rail-btn','data-mod="'+n+'" '+(navActive===n?'aria-current="page"':''))).join('');
+    const navActive=['path','lesson','detail'].includes(active)?1:active==='resource'?6:active==='custom'?c3mod:0;
+    const buttons=numbers.flatMap(n=>n===8?[0,8]:[n]).map(n=>n===0?
+      ctl('Simuler','circuit','city','c42-rail-btn',active==='circuit'?'aria-current="page"':''):ctl(moduleLabels[n-1],'module',navIcons[n-1],'c42-rail-btn','data-mod="'+n+'" '+(navActive===n?'aria-current="page"':''))).join('');
     return `<div class="c42-shell" data-c42-view="${active}">
       <header class="c42-header">${ctl('<strong>ÉduVision</strong>','site-home','chart','c42-brand')}
       <span class="c42-divider"></span><span class="c42-head-label">CHAPITRE 03</span><span class="c42-head-title">Les échanges économiques</span>
       <div class="c42-head-actions">${ctl('Progression','path','chart','c42-head-button')}${ctl('Passeport','site-progress','chart','c42-head-button')}</div></header>
       <aside class="c42-rail" aria-label="Modules du chapitre">
         <div class="c42-rail-poster"><img src="c03-art/hero.webp" alt=""><span>ÉCONOMIE<br><b>Première STMG</b></span></div>
-        <div class="c42-rail-items">${ctl('Accueil du chapitre','home','home','c42-rail-btn',active==='home'?'aria-current="page"':'')}
+        <div class="c42-rail-items">${ctl('Accueil','home','home','c42-rail-btn',active==='home'?'aria-current="page"':'')}
         ${buttons}${ctl('Passeport','passport','chart','c42-rail-btn',active==='passport'?'aria-current="page"':'')}</div>
         <div class="c42-campus">${paint('city')}<span>Lycée Montaigne<br><b>Mulhouse</b></span></div>
       </aside>
-      <main class="c42-stage" tabindex="-1"><details class="ev424-mobile"><summary>Choisir une rubrique</summary><div>${buttons}${ctl('Passeport','passport','chart','c42-rail-btn',active==='passport'?'aria-current="page"':'')}</div></details>${ctl("Tous les chapitres","site-program","route","c42-crumb")}${content}<footer class="c42-footer">ÉduVision · Économie <span>Chapitre pilote · V4.2.7</span> <span>Lycée Montaigne · Mulhouse</span></footer></main>
+      <main class="c42-stage" tabindex="-1"><details class="ev424-mobile"><summary>Choisir une rubrique</summary><div>${ctl('Accueil','home','home','c42-rail-btn')}${buttons}${ctl('Passeport','passport','chart','c42-rail-btn',active==='passport'?'aria-current="page"':'')}</div></details>${ctl("Tous les chapitres","site-program","route","c42-crumb")}${content}<footer class="c42-footer">ÉduVision · Économie <span>Chapitre pilote · V4.2.7</span> <span>Lycée Montaigne · Mulhouse</span></footer></main>
     </div>`;
   }
   function home(){

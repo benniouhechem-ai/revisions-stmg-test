@@ -85,3 +85,13 @@
 .evas-sheet [data-dossier]>h4{scroll-margin-top:1.2rem}
 .evas-sheet-doc>p{max-width:85ch;line-height:1.55}
 .evas-sheet-doc>.evas-tablewrap+.evas-tablewrap{margin-top:1rem}
+
+
+.evas .subject-photo {width:100%;object-fit:cover;object-position:center 20%;aspect-ratio:3/1;border-radius:12px}
+.evas .evas-steps .evas-step{overflow-wrap:normal;hyphens:none;word-break:normal}
+.evas .evas-card label{display:block;margin-block:1rem}
+.evas .evas-card textarea{display:block;width:100%;font:inherit;margin-top:.5rem}
+@media(max-width:500px){
+ .evas .evas-steps,.evas .evas-kpis{grid-template-columns:1fr}
+ .evas .evas-steps .evas-step{justify-content:flex-start}
+}

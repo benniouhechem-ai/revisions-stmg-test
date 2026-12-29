@@ -177,11 +177,11 @@
       saved.seen[current.id] = true;
       save();
       root.innerHTML = `<section class="evs-wrap ${classId}" data-evs-topic="${texts(current.id)}">
-        <header class="evs-header"><div class="evs-heading"><span class="evs-badge">${pict('route')} RETENIR</span><div><h1>L’essentiel du chapitre</h1><p>Trois synthèses pour retrouver les notions et leurs liens.</p></div></div>
+        <header class="evs-header"><div class="evs-heading"><span class="evs-badge">${pict('route')} RETENIR</span><div><h1>L’essentiel du chapitre</h1><p>${variants.length===1?texts(current.heading):'Trois synthèses pour retrouver les notions et leurs liens.'}</p></div></div>
         <button type="button" class="evs-print" data-evs-print>${pict('print')} Imprimer la synthèse</button></header>
-        <div class="evs-tabs" role="tablist" aria-label="Synthèses du chapitre">${variants.map((item,i)=>`<button id="evs-${uid}-tab-${i}" type="button" data-evs-tab="${texts(item.id)}" role="tab" aria-selected="${item===current}" tabindex="${item===current?0:-1}" aria-controls="evs-${uid}-panel">${pict(item.icon)}<span>${texts(item.title)}</span></button>`).join('')}</div>
-        <section class="evs-panel" id="evs-${uid}-panel" role="tabpanel" aria-labelledby="evs-${uid}-tab-${variants.indexOf(current)}" tabindex="0">
-        <div class="evs-panel-head"><p class="evs-kicker">SYNTHÈSE ${texts(current.number)} · ${texts(current.label)}</p><h2>${texts(current.heading)}</h2><p>${texts(current.intro)}</p></div>
+        ${variants.length>1?`<div class="evs-tabs" role="tablist" aria-label="Synthèses du chapitre">${variants.map((item,i)=>`<button id="evs-${uid}-tab-${i}" type="button" data-evs-tab="${texts(item.id)}" role="tab" aria-selected="${item===current}" tabindex="${item===current?0:-1}" aria-controls="evs-${uid}-panel">${pict(item.icon)}<span>${texts(item.title)}</span></button>`).join('')}</div>`:''}
+        <section class="evs-panel" id="evs-${uid}-panel" ${variants.length>1?`role="tabpanel" aria-labelledby="evs-${uid}-tab-${variants.indexOf(current)}"`:'aria-label="Carte mentale"'} tabindex="0">
+        ${current.original?`<a href="${texts(current.original)}" target="_blank" rel="noopener">Agrandir la carte mentale ↗</a>`:`<div class="evs-panel-head"><p class="evs-kicker">SYNTHÈSE ${texts(current.number)} · ${texts(current.label)}</p><h2>${texts(current.heading)}</h2><p>${texts(current.intro)}</p></div>`}
         ${body}
         ${current.takeaway?`<footer class="evs-takeaway"><span>${pict(current.icon)}</span><div><strong>${texts(current.takeaway.title)}</strong><p>${texts(current.takeaway.text)}</p></div></footer>`:''}
         </section></section>`;

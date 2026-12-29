@@ -43,3 +43,7 @@
 .evr-criterion select{width:100%;min-height:44px;padding:.3rem;border:1px solid #bcaadb;border-radius:.45rem;background:white;color:var(--evr-ink);font:inherit}
 @media(max-width:850px){.evr-grid{grid-template-columns:1fr}.evr-form{margin-top:.15rem}}
 @media(max-width:540px){.evr-top{flex-wrap:wrap}.evr-top-actions,.evr-actions button{width:100%}.evr-top-actions button{width:100%}.evr-method{flex-wrap:wrap}.evr-review-grid,.evr-criterion{grid-template-columns:1fr}.evr-review article,.evr-doc>section{padding:.7rem}.evr-table table{font-size:.77rem}.evr-table th,.evr-table td{padding:.4rem .24rem}.evr-method li{font-size:.78rem}}
+
+.evr-table>div:has(>table){max-width:100%;overflow-x:auto}
+.e5-shell .evr-table>div>table{table-layout:auto;min-width:350px}
+.e5-shell .evr-table>div>table :is(th,td){hyphens:none;word-break:normal;overflow-wrap:normal}

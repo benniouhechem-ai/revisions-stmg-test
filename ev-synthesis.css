@@ -224,3 +224,6 @@
  .evs-wrap .evs-function .evs-money-scene .evs-card-image{height:100%!important;max-height:none!important}
  .evs-price{font-size:7.7pt}
 }
+
+.evs-wrap .evs-badge{white-space:nowrap;flex-shrink:0}
+@media(max-width:500px){.evs-wrap .evs-heading{flex-wrap:wrap}}
