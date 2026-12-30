@@ -441,6 +441,7 @@
       echelle=k;
       plateau.style.transform='translate('+x+'px,'+y+'px) scale('+k+')';
       plateau.style.setProperty('--inv',(1/Math.max(k,.2)).toFixed(3));
+      plateau.style.setProperty('--cible',Math.ceil(44/Math.max(k,.001))+'px');
       fenetre.classList.toggle('loin',k<.45);
     }
     function pause(v){enPause=v;plateau.classList.toggle('pause',v);if(!v) demarrer();}
@@ -483,7 +484,7 @@
 .dz-anim{background-size:400% 100%}
 .dz-vide{position:absolute;border:5px dashed #14213a99;border-radius:50%;background:#ffffff44}
 .dz-ouvrier{width:128px;height:192px;background-size:700% 100%}
-.dz.dz .dz-prise{position:absolute;left:30px;top:6px;width:68px;height:180px;min-width:0;min-height:0;border:0;background:none;padding:0;pointer-events:auto;border-radius:30px}
+.dz.dz .dz-prise{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(68px,var(--cible,44px));height:max(180px,var(--cible,44px));min-width:0;min-height:0;border:0;background:none;padding:0;pointer-events:auto;border-radius:30px}
 .dz.dz .dz-prise[aria-pressed=true]{background:none}
 .dz-ouvrier.choisi{filter:drop-shadow(0 0 3px #f2b705) drop-shadow(0 0 4px #f2b705)}
 .dz-num{position:absolute;left:50%;top:6px;transform:translate(-50%,-100%) scale(calc(var(--inv)*.85));transform-origin:50% 100%;background:#14213a;color:#fff;border-radius:11px;font:700 14px/22px system-ui,sans-serif;padding:0 7px;white-space:nowrap}

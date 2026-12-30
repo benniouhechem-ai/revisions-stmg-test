@@ -5,9 +5,6 @@ body:has(.lecture14[open]){overflow:hidden}
 .lecture14 :is(button,a),.fiche14,[data-bd14]{background:#075756;color:white;border:1px solid #90ceca;border-radius:.7rem;min-height:44px;padding:.6rem .9rem;font:600 1rem system-ui;cursor:pointer}
 .lecture14 button:disabled{opacity:.55}
 .lecture14 :focus-visible,[data-bd14]:focus-visible,.fiche14:focus-visible{outline:3px solid #e7ad37}
-.vue14{overflow:auto;overscroll-behavior:contain}
-.vue14 img{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
-.vue14.native14 img{width:auto;height:auto;max-width:none;max-height:none;cursor:zoom-out}
 .fiche14,.fiche14 img{display:block;width:100%;margin-bottom:1rem}
 .fiche14{padding:0 0 .75rem;overflow:hidden}
 [data-bd14]{margin:1rem 0}
@@ -17,3 +14,32 @@ body:has(.lecture14[open]){overflow:hidden}
 .manual11 .scroll11{max-width:100%}
 .manual11 .large14 table{min-width:32rem}
 .manual11 .large14{font-size:.95rem}
+.vue14{overflow:auto;position:relative;touch-action:none;overscroll-behavior:contain;user-select:none;cursor:grab}
+.vue14:active{cursor:grabbing}
+.vue14 img{display:block;max-width:none;height:auto;margin-inline:auto}
+.lecture14 footer{gap:4px;padding:4px}
+.lecture14 footer :is(button,a){display:grid;place-items:center;min-width:44px;padding:4px;font-size:17px}
+.lecture14 footer button[hidden]{display:none}
+.lecture14 footer a{font-size:14px}
+.lecture14 footer button:nth-of-type(4){width:66px;font-size:14px}
+@media(max-width:440px) and (orientation:portrait){
+  .lecture14 footer{display:grid;grid-template-columns:repeat(2,44px 68px 44px);justify-content:space-evenly}
+  .lecture14 footer button:nth-of-type(3){grid-column:4}
+  .lecture14 footer button:last-of-type{grid-column:3}
+  .lecture14 footer a{grid-column:4/6}
+  .lecture14 header{padding:5px}
+  .lecture14 strong{flex:1}
+}
+@media(max-width:345px){
+  .lecture14 footer{grid-template-columns:repeat(2,44px 58px 44px);gap:2px}
+  .lecture14 footer button:nth-of-type(4){width:58px;font-size:13px}
+}
+@media(orientation:landscape) and (max-height:520px){
+  .lecture14[open]{grid-template-rows:minmax(0,1fr) auto;grid-template-columns:auto 1fr}
+  .lecture14 header{grid-row:2;padding:2px}
+  .lecture14 strong{display:none}
+  .lecture14 footer{padding:2px;gap:2px}
+  .vue14{grid-column:1/-1}
+}
+[data-chapter-body] .manual11 table :is(td,th),[data-chapter-body] .e5-eyebrow{font-size:14px}
+[data-chapter-body] :is(.manual11 a[download],[data-mind] a,[data-mind] button.evc01p-link,.e5-herobox summary){display:inline-flex;align-items:center;min-height:44px}

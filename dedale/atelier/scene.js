@@ -160,6 +160,7 @@
       echelle=k;
       plateau.style.transform='translate('+x+'px,'+y+'px) scale('+k+')';
       plateau.style.setProperty('--inv',(1/Math.max(k,.2)).toFixed(3));
+      plateau.style.setProperty('--cible',Math.ceil(44/Math.max(k,.001))+'px');
       fenetre.classList.toggle('loin',k<.45);
     }
     function pause(v){enPause=v;plateau.classList.toggle('pause',v);if(!v) demarrer();}

@@ -217,7 +217,7 @@ const Course9=(()=>{
           <img width="150" src="m011/${v.qrPng}" alt="QR code de la vidéo"></a>
           <p>${html(v.usage)}</p><small>${html(v.connexion)}</small></aside>`:'';
         const sources=l.sources?`<details><summary>Sources du chapitre</summary>${l.sources.replaceAll('<a ', '<a target="_blank" rel="noopener" ')}</details>`:'';
-        return `<div class="atlas9">${Atlas9[n].lessons[i]}</div>
+        return `<div class="atlas9">${(n===4&&i===2)||(n===5&&i===3)?'':Atlas9[n].lessons[i]}</div>
           <article class="manual11"><a href="m014/cours/C0${n}-cours.pdf" download>Télécharger le cours (PDF)</a>${contenu14(l.html)}${video}${sources}</article>`;
       }]))};
     mount(host,{course,initial:units[s.lesson||0]?.id,
@@ -283,7 +283,7 @@ const Course9=(()=>{
       if(x.submitted) return block('Mon autoévaluation · '+fmt(x.total)+'/20',pdf(n,'Corrige')+rubric(d,x,true)+btn('again','Nouveau devoir · conserver le bilan'));
       if(x.correcting) return block('Comparer et s’autoévaluer',pdf(n,'Corrige')+rubric(d,x,false)+btn('submit','Enregistrer mon bilan',!graded(e,x)));
       const pack={...Neo10[n].evaluer,tag:'Devoir de chapitre · Économie',photo:Atlas9[n].photoExam,alt:e.title,
-        originNote:'Les sources sont précisées dans les documents.', separateQuestions:true};
+        originNote:'Les sources sont précisées dans les documents.', items:Neo10[n].evaluer.items.map(q=>({...q,title:'Documents · '+q.group,group:q.group.split(',').pop().trim()})),separateQuestions:false};
       const intro=EVAssessment.assessmentIntro(pack,e.total,'<p class="evas-duration-note">'+html(pack.durationNote)+'</p>','m009/C0'+n+'_Sujet.webp',{},
         EVAssessment.assessmentActions('sujet',{sujet:'m009/C0'+n+'_Sujet.pdf'},!!x.started,false)+
         '<button class="evas-btn primary" data-do="done">J’ai terminé mon devoir</button>');
