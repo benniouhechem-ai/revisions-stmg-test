@@ -358,7 +358,7 @@ const Neo10={
     },
     "evaluer": {
       "id": "C04-M009-EVAL",
-      "title": "Éval. C04 — Céram’Alsace, une production à réorganiser",
+      "title": "Céram’Alsace : une production à réorganiser",
       "chapterTitle": "La combinaison des facteurs de production",
       "edition": "M009-CORRECTIF-01",
       "duration": "60 minutes",
@@ -1125,23 +1125,23 @@ const Neo10={
       "cap": [
         {
           "id": "c01",
-          "text": "Repérer production et consommations intermédiaires, calculer une VA simple (capacité explicite BO thème II)."
+          "text": "Repérer production et consommations intermédiaires, calculer une VA simple."
         },
         {
           "id": "c02",
-          "text": "Expliquer pourquoi une production non marchande contribue à la richesse ; calculer une VA à partir de coûts (objectif didactique II.2)."
+          "text": "Expliquer pourquoi une production non marchande contribue à la richesse ; calculer une VA à partir de coûts."
         },
         {
           "id": "c03",
-          "text": "Construire un PIB simplifié sans double comptage, expliquer le rôle de la statistique nationale (objectif didactique II.2)."
+          "text": "Construire un PIB simplifié sans double comptage, expliquer le rôle de la statistique nationale."
         },
         {
           "id": "c04",
-          "text": "Calculer et interpréter un PIB par habitant et distinguer valeur, volume et croissance à partir de données (objectif didactique II.2)."
+          "text": "Calculer et interpréter un PIB par habitant et distinguer valeur, volume et croissance à partir de données."
         },
         {
           "id": "c05",
-          "text": "Choisir et commenter des indicateurs complémentaires ; formuler une conclusion nuancée (objectif didactique II.2)."
+          "text": "Choisir et commenter des indicateurs complémentaires ; formuler une conclusion nuancée."
         }
       ],
       "simulation": {
@@ -1662,7 +1662,7 @@ const Neo10={
           "id": "e01",
           "group": "d1",
           "title": "Question 1",
-          "skill": "Repérer production et consommations intermédiaires, calculer une VA simple (capacité explicite BO thème II).",
+          "skill": "Repérer production et consommations intermédiaires, calculer une VA simple.",
           "topic": "Consommations intermédiaires (CI) · Valeur ajoutée brute (VA)",
           "lesson": 1,
           "tags": [
@@ -1755,7 +1755,7 @@ const Neo10={
           "id": "e02",
           "group": "d3",
           "title": "Question 2",
-          "skill": "Calculer et interpréter un PIB par habitant et distinguer valeur, volume et croissance à partir de données (objectif didactique II.2).",
+          "skill": "Calculer et interpréter un PIB par habitant et distinguer valeur, volume et croissance à partir de données.",
           "topic": "PIB en valeur · PIB en volume · Croissance économique",
           "lesson": 4,
           "tags": [
@@ -1873,7 +1873,7 @@ const Neo10={
           "id": "e03",
           "group": "d1, d2",
           "title": "Question 3",
-          "skill": "Repérer production et consommations intermédiaires, calculer une VA simple (capacité explicite BO thème II). ; Expliquer pourquoi une production non marchande contribue à la richesse ; calculer une VA à partir de coûts (objectif didactique II.2). ; Construire un PIB simplifié sans double comptage, expliquer le rôle de la statistique nationale (objectif didactique II.2).",
+          "skill": "Repérer production et consommations intermédiaires, calculer une VA simple. ; Expliquer pourquoi une production non marchande contribue à la richesse ; calculer une VA à partir de coûts. ; Construire un PIB simplifié sans double comptage, expliquer le rôle de la statistique nationale.",
           "topic": "Valeur ajoutée brute (VA) · Production non marchande · Produit intérieur brut (PIB)",
           "lesson": 1,
           "tags": [
@@ -2062,7 +2062,7 @@ const Neo10={
           "id": "e04",
           "group": "d3, d4",
           "title": "Question 4",
-          "skill": "Calculer et interpréter un PIB par habitant et distinguer valeur, volume et croissance à partir de données (objectif didactique II.2). ; Choisir et commenter des indicateurs complémentaires ; formuler une conclusion nuancée (objectif didactique II.2).",
+          "skill": "Calculer et interpréter un PIB par habitant et distinguer valeur, volume et croissance à partir de données. ; Choisir et commenter des indicateurs complémentaires ; formuler une conclusion nuancée.",
           "topic": "PIB en volume · Croissance économique · IDH · Limites du PIB",
           "lesson": 4,
           "tags": [
@@ -2358,7 +2358,7 @@ const Neo10={
         },
         {
           "id": "P4",
-          "text": "Calculer et interpréter un revenu disponible dans un cas simple (application pédagogique)."
+          "text": "Calculer et interpréter un revenu disponible dans un cas simple."
         }
       ],
       "simulation": {
@@ -2718,7 +2718,7 @@ const Neo10={
       "durationNote": "Durée indicative : 60 minutes, sans limite ni pénalité.",
       "context": [
         "Le journal scolaire prépare un dossier sur les entreprises et les ménages d’un quartier. Sa rédaction s’intéresse notamment aux différentes origines des revenus. Une enseignante propose de comparer des données nationales avec un cas d’entreprise fictif. Les élèves disposent d’une publication issue de la comptabilité nationale française.",
-        "Elle concerne spécifiquement le secteur des sociétés financières, et non l’ensemble des entreprises. En parallèle, ils ont reçu un extrait de documents d’une société de réparation et vente fictive. Les deux documents n’emploient pas la même unité monétaire. Les journalistes doivent comparer des proportions, pas simplement des montants.",
+        "Elle concerne spécifiquement le secteur des sociétés financières, et non l’ensemble des entreprises. En parallèle, ils ont reçu un extrait de documents d’une société de réparation et vente fictive. Les deux documents n’emploient pas le même ordre de grandeur. Les journalistes doivent comparer des proportions, pas simplement des montants.",
         "La rédaction s’interroge aussi sur les ressources d’un quartier fictif. Trois foyers fournissent des renseignements sur les revenus reçus pendant un même mois. Ils ont des activités et des ressources différentes. Les prélèvements et les prestations sont consignés séparément. Le dossier ne cherche pas à reproduire le fonctionnement réel des impôts ou des prestations.",
         "Les données nationales sont authentiques ; l'entreprise et les foyers sont des cas construits. Les lecteurs souhaitent une analyse équilibrée qui ne juge pas les choix de vie. La composition des foyers n'est pas connue ; certaines conclusions devront donc être nuancées. En vous appuyant sur les documents, réalisez les calculs et proposez une analyse économique."
       ],
@@ -3101,7 +3101,7 @@ const Neo10={
           "id": "Q3",
           "group": "D3",
           "title": "Question 3",
-          "skill": "Calculer et interpréter un revenu disponible dans un cas simple (application pédagogique).",
+          "skill": "Calculer et interpréter un revenu disponible dans un cas simple.",
           "topic": "Revenus primaires · Prélèvements obligatoires · Revenus de transfert · Redistribution · Revenu disponible",
           "lesson": 1,
           "tags": [
@@ -3243,7 +3243,7 @@ const Neo10={
           "id": "Q4",
           "group": "D2, D3",
           "title": "Question 4",
-          "skill": "Distinguer l’origine des revenus. ; Expliquer le lien entre travail, qualifications, patrimoine et revenus, notamment mixtes. ; Calculer et interpréter un revenu disponible dans un cas simple (application pédagogique).",
+          "skill": "Distinguer l’origine des revenus. ; Expliquer le lien entre travail, qualifications, patrimoine et revenus, notamment mixtes. ; Calculer et interpréter un revenu disponible dans un cas simple.",
           "topic": "Partage de la valeur ajoutée · Revenus du travail · Revenus du capital ou du patrimoine · Revenu mixte · Revenus primaires · Prélèvements obligatoires · Revenus de transfert · Redistribution · Revenu disponible · Niveau de vie",
           "lesson": 2,
           "tags": [

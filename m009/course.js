@@ -6,8 +6,6 @@ const Course9=(()=>{
   const fmt=x=>Number(x).toLocaleString('fr-FR');
   const btn=(id,text,disabled=false)=>`<button class="${part==='passport'?'evp-go':part==='evaluer'?'evas-btn':part==='retenir'?'evc01p-link':''}" data-nine="${id}" ${disabled?'disabled':''}>${text}</button>`;
   const pdf=(n,k)=>`<a class="evas-btn" href="m009/C0${n}_${k}.pdf" target="_blank" rel="noopener">${k==='Corrige'?'Corrigé':k} · PDF ↗</a>`;
-  const sheet=(n,k)=>`<a class="evc01p-link" href="m009/C0${n}_${k}.pdf" target="_blank" rel="noopener">Imprimer · PDF A4 ↗</a>
-    <a class="evc01p-link" href="m009/C0${n}_${k}.pdf" download>Télécharger le PDF</a>`;
   const block=(title,body)=>`<section class="m9box ${part==='comprendre'?'evc01p-panel':part==='passport'?'evp-card':part==='evaluer'?'evas-card':''}"><h2>${title}</h2>${body}</section>`;
   const shuf=xs=>{
     const a=xs.slice();
@@ -121,6 +119,7 @@ const Course9=(()=>{
     if(!pass)return ui.landing({
       number:'0'+n,title:html(d.title),intro:Neo10[n].home.introduction,
       start:ui.btn(read?'Reprendre le cours':'Commencer le chapitre','comprendre',null,'e5-button e5-primary'),
+      bac:`<button data-bd14>Découvrir en BD · ${Lecteur14.titres[n]}</button>`,
       meter:read+' / '+d.comprendre.length+' ensembles lus · sur cet appareil',
       photo:Atlas9[n].photo,alt:Neo10[n].home.heroAlt,simulation:Neo10[n].home.simulation.title,
       invitation:'Choisis une mission, observe les effets de tes décisions et ajuste tes choix.',
@@ -128,7 +127,7 @@ const Course9=(()=>{
       notes:['Étudier les notions du chapitre','Relier les notions clés',...ui.captions.slice(2)],
       extra:'<button class="e5-button" data-st="space">Mon espace</button>'
     })+`<details><summary>Repères et sources</summary>${d.prerequis.map(x=>'<p>'+html(x)+'</p>').join('')}
-      ${d.sources.map(x=>'<p>'+html(x.title)+' · '+html(x.scope)+' '+html(x.url)+'</p>').join('')}</details>`;
+      ${d.sources.map(x=>'<p>'+html(x.title)+' · '+html(x.scope)+' '+( /^https?:/.test(x.url)?`<a href="${html(x.url)}" target="_blank" rel="noopener">Consulter la source ↗</a>`:html(x.url))+'</p>').join('')}</details>`;
     const counts={
       comprendre:[read,d.comprendre.length],
       memoriser:[Object.keys(s.cards).length,d.memoriser.length],
@@ -189,6 +188,23 @@ const Course9=(()=>{
       <details class="evp-card evp-extra"><summary>Réviser une notion</summary>
       ${d.passport.remediation.map(r=>btn('lesson:'+d.comprendre.findIndex(l=>l.id===r.activityId),html(d.notions.find(x=>x.id===r.notionId)?.term))).join('')}</details></section>`;
   }
+  function contenu14(source){
+    const t=document.createElement('template');
+    t.innerHTML=source;
+    t.content.querySelectorAll('img').forEach(img=>img.src='m011/'+img.getAttribute('src'));
+    t.content.querySelectorAll('table').forEach(table=>{
+      const wrap=document.createElement('div');
+      wrap.className='scroll11';
+      if(table.rows[0].cells.length>3){
+        wrap.classList.add('large14');
+        wrap.tabIndex=0;
+        wrap.textContent='Faites défiler le tableau horizontalement pour lire toutes les colonnes.';
+      }
+      table.replaceWith(wrap);
+      wrap.append(table);
+    });
+    return t.innerHTML;
+  }
   function lesson(host,n,d,s){
     const {mount}=EVC01Prod002;
     const units=Neo11[n];
@@ -200,9 +216,9 @@ const Course9=(()=>{
           <a href="${html(v.url)}" target="_blank" rel="noopener">${html(v.titre)} ↗
           <img width="150" src="m011/${v.qrPng}" alt="QR code de la vidéo"></a>
           <p>${html(v.usage)}</p><small>${html(v.connexion)}</small></aside>`:'';
-        const sources=l.sources?`<details><summary>Sources du chapitre</summary>${l.sources}</details>`:'';
+        const sources=l.sources?`<details><summary>Sources du chapitre</summary>${l.sources.replaceAll('<a ', '<a target="_blank" rel="noopener" ')}</details>`:'';
         return `<div class="atlas9">${Atlas9[n].lessons[i]}</div>
-          <article class="manual11">${l.html}${video}${sources}</article>`;
+          <article class="manual11"><a href="m014/cours/C0${n}-cours.pdf" download>Télécharger le cours (PDF)</a>${contenu14(l.html)}${video}${sources}</article>`;
       }]))};
     mount(host,{course,initial:units[s.lesson||0]?.id,
       completed:units.filter(l=>hasRead(s,d.comprendre.find(u=>u.id===l.id),Legacy009[n].comprendre)).map(l=>l.id),
@@ -293,7 +309,7 @@ const Course9=(()=>{
     const d=Lessons009[n],s=load(n);
     const screens={home:()=>dashboard(n,d,s,false),passport:()=>dashboard(n,d,s,true),
       comprendre:()=>'<div data-course10></div>',
-      retenir:()=>'<div data-mind></div>'+sheet(n,'Retenir')+btn('summary',s.summary?'✓ Fiche lue':'Marquer comme lu',s.summary),
+      retenir:()=>'<div data-mind></div>'+btn('summary',s.summary?'✓ Fiche lue':'Marquer comme lu',s.summary),
       memoriser:()=>practice(n,d,s,'memoriser'),tester:()=>practice(n,d,s,'tester'),immersion:()=>Workshops.page(n),
       raisonner:()=>'<div data-reason9></div>',evaluer:()=>exam(n,d,s)};
     const local=['immersion','raisonner','tester','memoriser'].includes(part);
@@ -301,7 +317,7 @@ const Course9=(()=>{
       <p role="status" data-save9>${s.broken?'Sauvegarde illisible, données conservées.':''}</p>
       ${part==='immersion'?'<header><h1>'+html(d.concept)+'</h1></header>':''}
       ${screens[part]()}</div>`;
-    return EVChapterLayout.shell('0'+n,d.title,part==='immersion'?'simulation':part,inner);
+    return EVChapterLayout.shell('0'+n,d.title,part==='immersion'?'simulation':part,inner).replace(' · CODEX-010','');
   }
   function bind(root,n){
     const host=root.querySelector('[data-chapter-body]'),d=Lessons009[n],s=load(n),x=s.exam;
@@ -311,34 +327,7 @@ const Course9=(()=>{
       if(k==='site-program')return STMG.navigate('chapters','revenus');
       open(n,k==='simulation'?'immersion':k);
     });
-    if(part==='retenir'){
-      const panel=host.querySelector('[data-mind]');
-      panel.innerHTML=`
-        <button class="evc01p-link" data-view="a" aria-pressed="true">Synthèse visuelle</button>
-        <button class="evc01p-link" data-view="b" aria-pressed="false">Synthèse agrandie · A4</button>
-        <button class="evc01p-link" data-evs-print>Imprimer la synthèse</button>
-        <iframe title="Synthèse du chapitre 0${n}"></iframe>
-        <img class="paper11" src="m011/c0${n}.svg" alt="">`;
-      const frame=panel.querySelector('iframe');
-      // Le document autonome isole les styles Atlas et ses seuils de largeur.
-      frame.onload=()=>{
-        const page=frame.contentDocument.querySelector('.sheet');
-        if(!page)return;
-        new frame.contentWindow.ResizeObserver(()=>{
-          frame.style.height=Math.ceil(page.getBoundingClientRect().height)+24+'px';
-        }).observe(page);
-      };
-      const select=view=>{
-        panel.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
-        frame.src='m011/web/c0'+n+'-'+view+'.html';
-      };
-      panel.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>select(b.dataset.view));
-      panel.querySelector('[data-evs-print]').onclick=async()=>{
-        await panel.querySelector('.paper11').decode();
-        window.print();
-      };
-      select('a');
-    }
+    Lecteur14.bind(host,n);
     if(part==='comprendre')lesson(host.querySelector('[data-course10]'),n,d,s);
     host.querySelectorAll('[data-e5-self]').forEach(field=>field.onchange=()=>{
       const key=field.dataset.e5Self;

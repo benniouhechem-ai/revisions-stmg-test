@@ -2784,7 +2784,7 @@ const Lessons009={
    "Progression sans score minimum, seuil 80% conservé selon mandat ; résultats et autoévaluation distincts ; ne pas considérer une saisie AEI comme une preuve de maîtrise"
   ],
   "evaluer": {
-   "title": "Éval. C04 — Céram’Alsace, une production à réorganiser",
+   "title": "Céram’Alsace : une production à réorganiser",
    "duration": "60 minutes indicatives, sans limite ni pénalité",
    "contextLines": [
     "Céram’Alsace est une entreprise fictive qui fabrique des pots pour les jardineries.",
@@ -3341,23 +3341,23 @@ const Lessons009={
   "capacites": [
    {
     "id": "c01",
-    "text": "Repérer production et consommations intermédiaires, calculer une VA simple (capacité explicite BO thème II)."
+    "text": "Repérer production et consommations intermédiaires, calculer une VA simple."
    },
    {
     "id": "c02",
-    "text": "Expliquer pourquoi une production non marchande contribue à la richesse ; calculer une VA à partir de coûts (objectif didactique II.2)."
+    "text": "Expliquer pourquoi une production non marchande contribue à la richesse ; calculer une VA à partir de coûts."
    },
    {
     "id": "c03",
-    "text": "Construire un PIB simplifié sans double comptage, expliquer le rôle de la statistique nationale (objectif didactique II.2)."
+    "text": "Construire un PIB simplifié sans double comptage, expliquer le rôle de la statistique nationale."
    },
    {
     "id": "c04",
-    "text": "Calculer et interpréter un PIB par habitant et distinguer valeur, volume et croissance à partir de données (objectif didactique II.2)."
+    "text": "Calculer et interpréter un PIB par habitant et distinguer valeur, volume et croissance à partir de données."
    },
    {
     "id": "c05",
-    "text": "Choisir et commenter des indicateurs complémentaires ; formuler une conclusion nuancée (objectif didactique II.2)."
+    "text": "Choisir et commenter des indicateurs complémentaires ; formuler une conclusion nuancée."
    }
   ],
   "prerequis": [
@@ -5326,7 +5326,7 @@ const Lessons009={
    },
    {
     "id": "P4",
-    "text": "Calculer et interpréter un revenu disponible dans un cas simple (application pédagogique)."
+    "text": "Calculer et interpréter un revenu disponible dans un cas simple."
    }
   ],
   "prerequis": [
@@ -6621,7 +6621,7 @@ const Lessons009={
     "Les élèves disposent d’une publication issue de la comptabilité nationale française.",
     "Elle concerne spécifiquement le secteur des sociétés financières, et non l’ensemble des entreprises.",
     "En parallèle, ils ont reçu un extrait de documents d’une société de réparation et vente fictive.",
-    "Les deux documents n’emploient pas la même unité monétaire.",
+    "Les deux documents n’emploient pas le même ordre de grandeur.",
     "Les journalistes doivent comparer des proportions, pas simplement des montants.",
     "La rédaction s’interroge aussi sur les ressources d’un quartier fictif.",
     "Trois foyers fournissent des renseignements sur les revenus reçus pendant un même mois.",
@@ -7295,7 +7295,7 @@ const Lessons009={
 const Legacy009={
  "4": {
   "evaluer": {
-   "title": "Éval. C04 — Céram’Alsace, une production à réorganiser",
+   "title": "Céram’Alsace : une production à réorganiser",
    "duration": "60 minutes indicatives, sans limite ni pénalité",
    "contextLines": [
     "Céram’Alsace est une entreprise fictive qui fabrique des pots pour les jardineries.",
