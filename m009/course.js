@@ -267,13 +267,26 @@ const Course9=(()=>{
       ${answered?`<aside class="ep-feedback ${ok?'ok':'wrong'}" tabindex="-1"><strong>${ok?'Bonne réponse':'Réponse incorrecte'}</strong>
       <p>${html(q.explanation)}</p></aside>${btn('advance',r.pos===9?'Bilan · '+r.score+'/10':'Question suivante →')}`:''}</section>`;
   }
+  function credits(d,q){
+    const detail=Credits16[d.chapter]?.[q.id];
+    // Les anciens devoirs conservent leur propre barème.
+    if(!detail||d!==Lessons009[Number(d.chapter.slice(1))])return '';
+    return `<details class="credits16">
+      <summary>Crédits partiels et conseils · ${html(q.id)}</summary>
+      ${detail.criteria.map((c,i)=>`<h4>${html(q.criteria[i].text)} · ${fmt(c.points)} pt</h4>
+        <ul>${c.partial.map(item=>`<li><strong>${fmt(item.points)} pt</strong> · ${html(item.label)}</li>`).join('')}</ul>`).join('')}
+      <h4>Conseil</h4><p>${html(detail.advice)}</p>
+      <h4>Réponses recevables</h4><p>${html(detail.acceptance)}</p>
+      <h4>Traitement des erreurs</h4><p>${html(detail.carryForward)}</p>
+    </details>`;
+  }
   function rubric(d,x,readonly,solution=false){
     return d.evaluer.questions.map(q=>`<h3>${q.id} · ${q.points} points</h3><p>${html(q.prompt)}</p>
       <p>Ma réponse · ${html(x.answers[q.id])}</p><p>Corrigé · ${html(q.answer)}</p>`+
       (solution?[]:q.criteria).map(c=>{
         const values=Array.from({length:1+4*c.points},(_,i)=>i/4);
         return `<label>${html(c.text)} ${readonly?fmt(x.marks[c.id]):`<select data-mark="${c.id}"><option value="">Choisir</option>${values.map(v=>`<option value="${v}" ${v===x.marks[c.id]?'selected':''}>${fmt(v)}</option>`).join('')}</select>`} / ${fmt(c.points)}</label>`;
-      }).join('')).join('');
+      }).join('')+credits(d,q)).join('');
   }
   function exam(n,d,s){
     const x=s.exam,e=d.evaluer;

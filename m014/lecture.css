@@ -43,3 +43,6 @@ body:has(.lecture14[open]){overflow:hidden}
 }
 [data-chapter-body] .manual11 table :is(td,th),[data-chapter-body] .e5-eyebrow{font-size:14px}
 [data-chapter-body] :is(.manual11 a[download],[data-mind] a,[data-mind] button.evc01p-link,.e5-herobox summary){display:inline-flex;align-items:center;min-height:44px}
+[data-chapter-body] .credits16{border-left:4px solid #166382;padding:.5rem 1rem;margin:1rem 0;background:#edf6fb;color:#102840;overflow-wrap:anywhere}
+.credits16 summary{min-height:44px;line-height:1.55;padding:.6rem 0;cursor:pointer;font-weight:bold}
+.credits16 li{line-height:1.55;margin:.6rem 0}

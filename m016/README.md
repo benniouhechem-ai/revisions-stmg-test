@@ -15,4 +15,4 @@ Le pourcentage indique le grossissement relatif à la vue ajustée. Un pincement
 
 ## Évaluations
 
-Dans m009/course.js, la dernière référence de chaque question désigne le dossier après lequel elle apparaît. L’ordre visuel varie selon les documents. Conserver les identifiants, les renvois et les points. Les compléments des corrigés Neoïs restent à intégrer après réception. Les PDF Atlas M016 remplacent leurs homologues, y compris la BD C05 au format A4 paysage. Conserver les cinq WebP de la BD et archiver l’original M014 dans la branche de référence.
+Dans m009/course.js, la dernière référence de chaque question désigne le dossier après lequel elle apparaît. L’ordre visuel varie selon les documents. Conserver les identifiants, les renvois et les points. Les compléments Neoïs de m016/credits.js sont affichés après tentative. Les douze annexes PDF suivent les corrections correspondantes. Les six images des fiches viennent du ZIP Atlas M016 séparé. Les PDF Atlas M016 remplacent leurs homologues, y compris la BD C05 au format A4 paysage. Conserver les cinq WebP de la BD et archiver l’original M014 dans la branche de référence.
