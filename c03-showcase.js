@@ -102,17 +102,19 @@
     const qa=q?.complete&&Number.isFinite(q.total), tp=t?.latest;
     const correction=Boolean(q?.doneAt||q?.submittedAt||['correction','auto','bilan'].includes(q?.phase));
     const badge=(txt,kind='none')=>`<span class="evp-badge" data-level="${kind}">${e3(txt)}</span>`;
+    const circuit=STMGProgress.read(3).completed?.includes('circuit')?1:0;
     const cards=[
       [1,count(),7,`${count()} / 7 mini-leçons consultées`,'',count()===7?'Parcours consulté':count()?'En cours':'À découvrir'],
       [2,viewed,3,`${viewed} / 3 synthèses consultées`,'',viewed===3?'Synthèses consultées':viewed?'En cours':'À découvrir'],
       [3,m?.seen||0,m?.total||15,`${m?.seen||0} / ${m?.total||15} cartes consultées`,`${m?.mastered||0} déclarées maîtrisées · ${m?.review||0} à revoir`,'Auto-suivi'],
       [4,t?.answered||0,10,tp?score(tp.correct)+' / 10 au dernier quiz':'Pas encore de score /10',t?.answered?`${t.answered} / 10 réponses dans la tentative affichée`:'Quiz court • corrigé automatiquement',tp?'Quiz terminé':t?.answered?'En cours':'À démarrer'],
       [6,r?.completed?1:0,1,r?.completed?'Production comparée au corrigé':r?.seen?'Atelier commencé':'Atelier à démarrer',r?.selfAssessed?'Autoévaluation renseignée':'Sans note automatique',r?.completed?'Production terminée':r?.seen?'En cours':'À faire'],
+      [0,circuit,1,circuit?'Simulation réalisée':'Simulation à réaliser','','Circuit économique'],
       [8,qa?1:0,1,qa?score(q.total)+' / 20 autoévalués':correction?'Correction ou grille en cours':'Devoir à réaliser',qa?'Déclaration de l’élève':q?.filled?`${q.filled} / ${q.count} éléments renseignés`:'Devoir de fin de chapitre',qa?'Autoévaluation terminée':correction?'En cours':'À réaliser']
     ];
-    // Each of the six modules contributes equally to progress. A score is never a completion weight.
-    const done=[count()/7,viewed/3,(m?.seen||0)/(m?.total||15),tp?1:(t?.answered||0)/10,r?.completed?1:0,qa?1:0];
-    const overall=Math.round(100*done.reduce((a,b)=>a+b,0)/6);
+    // Each of the seven modules contributes equally to progress. A score is never a completion weight.
+    const done=[count()/7,viewed/3,(m?.seen||0)/(m?.total||15),tp?1:(t?.answered||0)/10,r?.completed?1:0,circuit,qa?1:0];
+    const overall=Math.round(100*done.reduce((a,b)=>a+b,0)/done.length);
     const link=(text,n,target)=>ctl(e3(text),'module',null,'evp-go',`data-mod="${n}"${target?' data-target="'+e3(target)+'"':''}`);
     const indicators=window.EVIndicators;
     const dossier=indicators.passport({data:c03,state:c3state,attempt:tp,items:q?.items||[],assessment:q,declared:self});
@@ -180,9 +182,9 @@
       <div class="evp-passicon" aria-hidden="true"><svg viewBox="0 0 70 84" fill="none" stroke="currentColor" stroke-width="2.7"><rect x="3" y="3" width="64" height="78" rx="5"/><circle cx="35" cy="33" r="15"/><ellipse cx="35" cy="33" rx="7" ry="15"/><path d="M20 33h30M20 60h30"/></svg></div>
       <div><p>CHAPITRE 03 · SUIVI SUR CET APPAREIL</p><h1>Mon passeport économique</h1><h2>Les échanges économiques · Première STMG</h2><p>Apprends, entraîne-toi, évalue-toi et mesure tes progrès.</p></div>
       <div class="evp-grade"><b>★ Ma note autoévaluée</b><strong>${qa?score(q.total):'—'} /20</strong><span>Non vérifiée par un enseignant</span></div></header>
-      <section class="evp-card"><h2>Mon parcours dans le chapitre</h2><div class="evp-cards">${cards.map(([n,v,max,txt,sub,stateLabel],i)=>`<button type="button" class="evp-module" data-c42="module" data-mod="${n}" data-tone="${i}">
-        <span class="evp-cardname">${paint(navIcons[n-1])}<b>${moduleLabels[n-1]}</b></span><span>${e3(txt)}</span>${sub?`<small>${e3(sub)}</small>`:''}
-        <progress value="${Math.min(v,max)}" max="${max}" aria-label="Avancement ${moduleLabels[n-1]}"></progress>${badge(stateLabel,v===max?'yes':v?'doing':'none')}</button>`).join('')}</div>
+      <section class="evp-card"><h2>Mon parcours dans le chapitre</h2><div class="evp-cards">${cards.map(([n,v,max,txt,sub,stateLabel],i)=>`<button type="button" class="evp-module" data-c42="${n?'module':'circuit'}" data-mod="${n}" data-tone="${i}">
+        <span class="evp-cardname">${paint(n?navIcons[n-1]:'city')}<b>${n?moduleLabels[n-1]:'Simuler'}</b></span><span>${e3(txt)}</span>${sub?`<small>${e3(sub)}</small>`:''}
+        <progress value="${Math.min(v,max)}" max="${max}" aria-label="Avancement ${n?moduleLabels[n-1]:'Simuler'}"></progress>${badge(stateLabel,v===max?'yes':v?'doing':'none')}</button>`).join('')}</div>
         <details class="evp-history"><summary>Historique des résultats</summary><ul>${attempts+newEval+old+oldEval||'<li>Aucun résultat enregistré sur cet appareil.</li>'}</ul></details></section>
       <section class="evp-source-key" aria-label="Lecture des indices">
       <strong>Lire mes indices</strong><span>Quiz et activités : résultats autocorrigés · Devoir : points autoattribués · Déclaré : ton choix.</span>
@@ -191,11 +193,11 @@
       <div class="evp-grid">${groups}</div>
       <div class="evp-grid"><section class="evp-card evp-review"><h2>${paint('chart')}Mes priorités de révision</h2><p>La priorité va aux résultats sous 50 %. Les indices d’une même mini-leçon sont regroupés.</p>${review}</section>
       <section class="evp-card evp-bilan"><h2>${paint('flag')}Mon bilan</h2><div class="evp-bilan-grid"><ul>
-      <li>${done.filter(v=>v>=1).length} rubrique${done.filter(v=>v>=1).length===1?'':'s'} sur 6 au bout du parcours.</li>
+      <li>${done.filter(v=>v>=1).length} rubrique${done.filter(v=>v>=1).length===1?'':'s'} sur 7 au bout du parcours.</li>
       <li>${opts.length?`${opts.length} piste${opts.length>1?'s':''} de consolidation repérée${opts.length>1?'s':''}.`:'Aucune difficulté déduite sans résultat.'}</li>
       <li>${e3(nextSteps)}</li></ul>
       <div class="evp-gauge"><svg viewBox="0 0 136 78" role="img" aria-label="${overall} % d’avancement"><path d="M12 69a56 56 0 0 1 112 0" pathLength="100" stroke="#cad6e5"/><path d="M12 69a56 56 0 0 1 112 0" pathLength="100" stroke="#18834f" stroke-dasharray="${overall} 100" ${overall?'':'visibility="hidden"'}/><text x="68" y="65" text-anchor="middle">${overall} %</text></svg><strong>Avancement du parcours</strong></div>
-      </div><details><summary>Comment est calculée ma progression ?</summary><p>Moyenne de six avancements de même poids : mini-leçons, synthèses et cartes consultées ; quiz terminé ou tentatives en cours ; production AEI comparée au modèle ; grille du devoir entièrement validée. Les notes ne comptent pas dans cette jauge. Elle ne mesure pas la maîtrise.</p></details></section></div>
+      </div><details><summary>Comment est calculée ma progression ?</summary><p>Moyenne de sept avancements de même poids : mini-leçons, synthèses et cartes consultées ; quiz terminé ou tentatives en cours ; production AEI comparée au modèle ; simulation réalisée et grille du devoir entièrement validée. Les notes ne comptent pas dans cette jauge. Elle ne mesure pas la maîtrise.</p></details></section></div>
       <details class="evp-card evp-extra"><summary>Diagnostic initial, objectifs et suite du chapitre</summary>
       <h3>${e3(C3P[0].titre)}</h3>${Object.values(C3P[0].items).map(x=>c3p(x.eleve)).join('')}<button class="evp-go" type="button" data-c3-target="${C3P[0].diagnostic}">Faire le diagnostic →</button>
       <h3>${e3(C3P[1].titre)}</h3>${c3list(C3P[1].items.map(id=>rub.items[id].titre))}
@@ -273,7 +275,8 @@
         onNavigate:(v,n,opts)=>openView(v,n,0,opts?.mode,opts?.operation)
       });
     }else{
-      window.C03Circuit.mount(pane,{view:current.view,mode:current.mode,operation:current.operation,onComplete:(r)=>{c3rec(key)[r.activityId]=r;c3save()}});
+      window.C03Circuit.mount(pane,{view:current.view,mode:current.mode,operation:current.operation,
+        onBilan:()=>{c3rec(key).circuitDone=true;c3save();},onComplete:(r)=>{c3rec(key)[r.activityId]=r;c3save()}});
     }
   };
 })();

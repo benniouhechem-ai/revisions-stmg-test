@@ -2561,14 +2561,15 @@ const Lessons009={
    "visualBrief": "Décor immersif horizontal en coupe d'atelier contemporain, une seule scène réutilisée avec éléments transparents : 3 postes, salariés variés, découpeuse, panneaux bruts et pupitres, pictos de formation, informations et poste limitant non fondés sur la couleur seule. Graphismes sans textes ni nombres gravés. Animation sobre, non obligatoire ; mode réduction d'animation et alternatives clavier/tactiles. Associer demande, capacité, quantité et coût à des labels HTML. Ni machine fictivement autonome sans opérateur ni duplication des personnages C01 ou C03."
   },
   "raisonner": {
-   "context": "LumaPack est une entreprise fictive de conditionnement de boîtes en carton pour des commerces locaux. Un client exige des boîtes conformes à des dimensions précises. Deux relevés de production du même modèle ont été effectués à un mois d’intervalle. La responsable compare les résultats avant de décider si l’organisation suffit pour une nouvelle commande. Elle ne dispose d’aucune donnée de chiffre d’affaires ni de coût complet.",
+   "context": "« Comment avez-vous fait pour préparer autant de cartons ? » demande Inès pendant son stage chez LumaPack, un atelier qui conditionne des boîtes pour les commerces du quartier. Il y a un mois, elle avait vu les salariés interrompre régulièrement leur travail pour chercher les consignes ou régler les machines. Aujourd’hui, l’atelier paraît beaucoup plus fluide. La responsable, Mme Benali, lui montre deux relevés de production et le carnet d’équipe. Inès doit expliquer ce qui a changé à son professeur de stage. Situation et données fictives.",
    "documents": [
     {
-     "title": "Document 1 – Deux relevés de conditionnement",
-     "text": "Les essais portent sur le même modèle de boîte, avec les mêmes trois machines, la même équipe et 240 lots de carton disponibles dans chaque créneau. Les dimanches et heures supplémentaires sont exclus. Toutes les heures comptabilisées comprennent les arrêts pendant le créneau. Seules les boîtes conformes sont acceptées par le client. Relevés (avant → après) : 36 → 36 heures-personnes totales ; 162 → 207 boîtes fabriquées ; 18 → 9 boîtes rejetées au contrôle ; 9 → 4 heures-personnes d'arrêt.",
+     "title": "Document 1 – Le carnet de bord de l’atelier",
+     "text": "Mme Benali compare deux journées de travail consacrées au même modèle de boîte. L’équipe et les trois machines sont les mêmes. Les heures indiquées correspondent au temps de travail total de l’équipe, et seules les boîtes conformes aux attentes du client sont comptées dans la production utile. L’atelier a également reçu une nouvelle commande d’un commerce local, mais celle-ci n’est pas encore fabriquée.",
      "sourceId": "FIC04",
-     "visual": "Tableau comparatif avant/après, aucune productivité pré-calculée.",
-     "table": {
+     "visual": {
+      "kind": "table",
+      "title": "Production de l’équipe avant et après le changement d’organisation",
       "headers": [
        "Indicateur",
        "Avant",
@@ -2576,57 +2577,45 @@ const Lessons009={
       ],
       "rows": [
        [
-        "Heures-personnes totales",
+        "Temps total de travail (heures)",
         36,
         36
        ],
        [
-        "Boîtes fabriquées",
-        162,
-        207
+        "Boîtes conformes produites",
+        144,
+        198
        ],
        [
-        "Boîtes rejetées",
-        18,
-        9
-       ],
-       [
-        "Heures-personnes d’arrêt",
-        9,
-        4
+        "Productivité horaire (boîtes/heure)",
+        4,
+        5.5
        ]
-      ]
+      ],
+      "note": "Données fictives. Productivité horaire = nombre de boîtes conformes / heures de travail."
      }
     },
     {
-     "title": "Document 2 – Notes de la responsable d'atelier",
-     "text": "Avant, plusieurs salariés découvraient les références nécessaires en cours de fabrication. En cas de changement de série, les consignes étaient cherchées sur le terminal partagé. Depuis le dernier relevé, la fiche de fabrication est remise avant chaque série. Quatre opérateurs ont suivi une courte formation aux réglages de la machine. Les gabarits de contrôle sont les mêmes. Mme Benali note que la formation ne permet pas de mesurer séparément l'effet de chaque changement. Aucune machine n'a été ajoutée pour cet essai. Le service commercial signale que les commandes sont plus nombreuses cette semaine.",
-     "sourceId": "FIC04",
-     "visual": "Trois pictos légendés : fiche, réglage, contrôle ; aucun résultat chiffré ni gain annoncé."
-    },
-    {
-     "title": "Document 3 – Une demande à satisfaire",
-     "text": "Le prochain client demande 210 boîtes conformes dans un créneau de 36 heures-personnes. Les machines disponibles restent les trois machines utilisées lors du deuxième relevé. La quantité de carton prévue est suffisante pour 240 boîtes au maximum, à raison d'un lot par boîte. L’entreprise ne prévoit ni investissement supplémentaire ni heures supplémentaires sur ce créneau. La direction précise que les relevés montrent des résultats passés, pas une capacité maximale garantie. Un rendez-vous avec l'équipe est prévu avant l'engagement de la livraison.",
-     "sourceId": "FIC04",
-     "visual": "Encadré commande 210, 36 heures-personnes et 240 lots ; pas de solution."
+     "title": "Document 2 – Le témoignage de Mme Benali",
+     "text": "« Avant, nous devions parfois interrompre la fabrication pour chercher la bonne fiche ou demander à un collègue comment régler la machine. Depuis, nous préparons les fiches avant de commencer et quatre salariés ont appris à mieux effectuer les réglages. Nous n’avons pas acheté de machine supplémentaire. Le client retrouve le même modèle de boîte, avec les mêmes exigences de qualité. »",
+     "sourceId": "FIC04"
     }
    ],
-   "problem": "Les nouvelles pratiques ont-elles amélioré la productivité du travail ? Sont-elles suffisantes pour garantir la prochaine commande ?",
+   "problem": "Comment la formation et la nouvelle organisation peuvent-elles améliorer la productivité du travail chez LumaPack ?",
    "aei": {
-    "A": "Réponds clairement aux deux aspects de la problématique.",
-    "E": "Explique pourquoi les nouvelles pratiques peuvent modifier l’efficacité ; mobilise les facteurs de production et indique une limite.",
-    "I": "Calcule et compare deux productivités horaires à partir des boîtes conformes ; appuie ton raisonnement sur les observations, la commande et les contraintes."
+    "A": "Réponds en une phrase à la question.",
+    "E": "Explique le lien entre la formation, l’organisation du travail et la productivité.",
+    "I": "Appuie ton explication sur une comparaison chiffrée du document 1 et un fait du document 2."
    },
    "model": {
-    "A": "Les nouvelles pratiques semblent améliorer la productivité horaire, mais les résultats observés ne suffisent pas à assurer les 210 boîtes conformes.",
-    "E": "La formation accroît le capital humain, la fiche anticipée améliore l'information et l'organisation. Ces leviers sont complémentaires des machines ; ils peuvent réduire temps d'arrêt et défauts. À travail et équipements mesurés identiques, les résultats suggèrent une utilisation plus efficace des facteurs. Le rapport au travail ne calcule pas seul la PGF ; on ne connaît pas la contribution propre de chaque modification.",
-    "I": "Avant : 162−18 = 144 conformes, 144/36=4 boîtes/h. Après : 207−9=198 conformes, 198/36=5,5 boîtes/h. Gain = (5,5−4)/4×100=37,5 %. Temps d’arrêt 9→4 h-personnes et rejets 18→9 illustrent la progression observée. La commande exige 210 conformes : écart 210−198=12, soit productivité requise 210/36≈5,83 boîtes/h. 240 lots permettent matériellement 210, sans prouver que le niveau sera réalisé. Il faut vérifier ou améliorer l'organisation avant de s'engager."
+    "A": "La formation et la nouvelle organisation peuvent améliorer la productivité du travail chez LumaPack.",
+    "E": "La productivité du travail mesure la production obtenue par rapport au travail utilisé. En se formant, les salariés maîtrisent mieux les réglages. En préparant les consignes à l’avance, ils perdent moins de temps. L’équipe peut donc produire davantage pendant la même durée de travail, sans ajouter de machine.",
+    "I": "D’après le document 1, l’équipe réalise 144 boîtes conformes en 36 heures avant le changement, soit 4 boîtes par heure. Après, elle en réalise 198 en 36 heures, soit 5,5 boîtes par heure. Le document 2 précise que quatre salariés ont été formés et que les fiches sont désormais prêtes avant la fabrication. Ces changements sont cohérents avec l’amélioration observée."
    },
    "criteria": [
-    "A : affirmation précise sur la progression et réserve sur commande.",
-    "E : relier formation / information aux facteurs et à l'efficacité ; vérifier la causalité et ne pas assimiler au calcul PGF.",
-    "I : 144,198 ; 4 et 5,5 boîtes/h ; +37,5 % ; 12 boîtes manquantes ou cible 5,83/h ; au moins un fait de D2.",
-    "Après relecture : texte modifiable et sauvegardé, autoévaluation séparée et modèle non visible avant véritable tentative ; aucune notation automatique du raisonnement."
+    "J’affirme clairement que la formation et l’organisation peuvent améliorer la productivité.",
+    "J’explique comment les salariés utilisent mieux leur temps de travail, en reliant au moins un changement concret à la productivité.",
+    "Je compare 4 à 5,5 boîtes par heure (ou 144 à 198 boîtes pour 36 heures) et je relie au moins un fait du document 2 à mon explication."
    ]
   },
   "passport": {
@@ -4392,117 +4381,75 @@ const Lessons009={
    "visualBrief": "Un décor maître bureau de statisticien, quatre vignettes distinctes (producteurs/école), six objets cliquables (facture, grain, farine, dossier école, tampon, écran), trois vues statistiques en HTML/SVG accessible et responsive. Texte hors bitmap. Aucun logo Insee ou faux document officiel. Ne pas reproduire Fabrique des choix ou ville C03."
   },
   "raisonner": {
-   "context": "L’observatoire de la communauté de communes de Mont-Clair prépare un dossier à présenter lors d’une réunion publique consacrée aux perspectives du territoire. Ses élus veulent choisir un titre pour le tableau de bord économique : « Notre économie progresse : la qualité de vie de tous s’améliore ». Deux communes, Mont-Clair et Rives-Basses, disposent de données synthétiques sur l’année N. Le budget de publication est limité : la brochure ne peut présenter que trois indicateurs principaux, mais une note de méthode peut expliquer le choix. L’équipe doit examiner les séries sans confondre quantités, prix et revenus. Toutes les valeurs locales sont des hypothèses didactiques, non des statistiques d’une commune réelle. Rédige une note argumentée à destination de l’observatoire.",
+   "context": "Au journal du lycée, Lina et Adam préparent un article sur Mont-Clair. Adam propose comme titre : « L’économie va mieux, tout le monde vit mieux ! » Il vient de lire que la production du territoire a progressé. Lina n’est pas convaincue : sa tante lui a expliqué que son budget est devenu plus difficile à gérer. Pour trancher, les deux élèves consultent les chiffres de l’observatoire local. Ils veulent publier un titre juste, pas seulement un titre qui attire l’œil. Mont-Clair et toutes les données du dossier sont fictifs.",
    "documents": [
     {
-     "title": "D1 — Comptes économiques de Mont-Clair et Rives-Basses",
+     "title": "Document 1 – Le bilan économique de Mont-Clair",
+     "text": "L’observatoire présente le produit intérieur brut (PIB) du territoire. Cet indicateur mesure la richesse produite sur une période. Les montants en volume sont évalués aux prix de l’année précédente pour éviter de confondre une hausse de prix avec une hausse de la production. Une nouvelle plateforme logistique a ouvert cette année ; la commune a aussi rénové sa médiathèque.",
      "sourceId": "fiction",
-     "text": "Les économistes de l’observatoire ont estimé le PIB en valeur aux prix de N−1 et N. Ils ont calculé également le PIB de N aux prix de N−1 afin de neutraliser, dans ce modèle, les variations de prix. La population est mesurée en fin d’année N et supposée constante entre N−1 et N. Mont-Clair accueille une industrie de transformation et une plateforme logistique, tandis que Rives-Basses est principalement spécialisée dans les services et le commerce. Aucune conclusion sur la répartition des revenus ne figure dans ces comptes.",
      "visual": {
       "kind": "table",
-      "title": "Comptes locaux fictifs (PIB en M€, population en milliers d’habitants)",
+      "title": "PIB de Mont-Clair en volume (millions d’euros, aux mêmes prix)",
       "headers": [
-       "Territoire",
-       "PIB N−1 (prix N−1)",
-       "PIB N (prix courants)",
-       "PIB N (prix N−1)",
-       "Population N"
+       "Indicateur",
+       "Année précédente",
+       "Cette année"
       ],
       "rows": [
        [
-        "Mont-Clair",
+        "PIB en volume (M€)",
         500,
-        540,
-        515,
-        20
-       ],
-       [
-        "Rives-Basses",
-        400,
-        416,
-        404,
-        10
+        515
        ]
       ],
-      "note": "Hypothèses didactiques. Les PIB de N−1 et N aux prix de N−1 sont comparables pour calculer le taux de croissance réelle."
+      "note": "Données fictives, établies à des prix identiques pour les deux années. Croissance en volume : +3 %."
      }
     },
     {
-     "title": "D2 — Revenus réels moyens et disparité",
+     "title": "Document 2 – Le budget des habitants",
+     "text": "L’observatoire a également interrogé des ménages sur leur pouvoir d’achat, c’est-à-dire la quantité de biens et de services qu’ils peuvent acheter avec leurs revenus. Les résultats tiennent compte de la taille des foyers ; ils décrivent des moyennes, pas la situation de chaque personne. Certains ménages disent avoir réduit leurs loisirs pour régler les dépenses du quotidien.",
      "sourceId": "fiction",
-     "text": "Une enquête locale fictive fournit une évolution annuelle du pouvoir d’achat du revenu disponible par unité de consommation. Le calcul tient compte de la hausse des prix payés par les ménages et de la composition du foyer. À Mont-Clair, le recul moyen masque des situations diverses entre familles : le document présente séparément une estimation des variations pour les ménages les moins aisés et les plus aisés. À Rives-Basses, l’évolution moyenne est légèrement positive, mais de nombreuses familles signalent des difficultés de déplacement. L’enquête ne mesure pas directement les conditions de vie de chaque personne ; elle fournit des observations agrégées.",
      "visual": {
       "kind": "table",
-      "title": "Évolution du pouvoir d’achat du revenu disponible par UC, N/N−1 (%)",
+      "title": "Évolution du pouvoir d’achat par unité de consommation, sur un an",
       "headers": [
-       "Indicateur",
-       "Mont-Clair",
-       "Rives-Basses"
+       "Ménages",
+       "Évolution"
       ],
       "rows": [
        [
-        "Ensemble",
-        -1,
-        0.5
+        "En moyenne",
+        "−1 %"
        ],
        [
-        "20 % des ménages les plus modestes",
-        -2,
-        0
+        "Les 20 % les plus modestes",
+        "−2 %"
        ],
        [
-        "20 % des plus aisés",
-        1,
-        1.2
+        "Les 20 % les plus aisés",
+        "+1 %"
        ]
       ],
-      "note": "Données simulées : elles ne représentent aucune commune ni véritable enquête. Les catégories intermédiaires ne sont pas détaillées."
-     }
-    },
-    {
-     "title": "D3 — Deux dimensions sociales à comparer",
-     "sourceId": "fiction",
-     "text": "Le service de santé territorial comptabilise la part des habitants pouvant rejoindre un centre de soins en moins de trente minutes. Les deux communes ont aussi interrogé les jeunes sur la poursuite d’une formation après le bac. Ces indicateurs décrivent seulement deux aspects des conditions de vie : ils ne permettent pas de calculer l’IDH officiel, dont les composantes sont précisément définies par le PNUD. Les services de santé et l’accès à une formation dépendent de multiples facteurs, y compris les équipements collectifs et les transports. L’observatoire hésite entre présenter les statistiques de production ou consacrer une partie de la brochure à ces informations.",
-     "visual": {
-      "kind": "table",
-      "title": "Indicateurs sociaux locaux fictifs (année N, %)",
-      "headers": [
-       "Indicateur",
-       "Mont-Clair",
-       "Rives-Basses"
-      ],
-      "rows": [
-       [
-        "Habitants à moins de 30 min d’un centre de soins",
-        72,
-        88
-       ],
-       [
-        "Jeunes poursuivant une formation après le bac",
-        55,
-        64
-       ]
-      ],
-      "note": "Indicateurs locaux complémentaires ; ne pas les assimiler aux composantes exactes ni à une valeur officielle de l’IDH."
+      "note": "Enquête fictive. Les unités de consommation permettent de tenir compte de la taille et de la composition des ménages."
      }
     }
    ],
-   "problem": "L’observatoire peut-il choisir Mont-Clair comme exemple d’une amélioration des conditions de vie pour tous au seul motif que sa croissance est supérieure à celle de Rives-Basses ? Justifie ton choix de trois indicateurs pour la brochure.",
+   "problem": "La croissance économique suffit-elle à montrer que tous les habitants de Mont-Clair vivent mieux ?",
    "aei": {
-    "A": "Prends position : acceptes-tu, nuances-tu ou rejettes-tu le titre proposé ? Choisis trois indicateurs utiles.",
-    "E": "Explique pourquoi une mesure de la production en volume, une mesure des revenus réels et une dimension sociale n’apportent pas la même information. Distingue croissance, niveau de production et moyenne.",
-    "I": "Calcule la croissance en volume des deux communes à partir du D1 puis sélectionne au moins une donnée pertinente de D2 ou D3. Justifie le lien entre tes chiffres et l’affirmation."
+    "A": "Prends position en une phrase sur le titre proposé par Adam.",
+    "E": "Explique ce que le PIB et la croissance mesurent, puis ce qu’ils ne permettent pas de connaître.",
+    "I": "Utilise un chiffre de chaque document pour justifier ta réponse."
    },
    "model": {
-    "A": "Le titre est trop général. Je retiens un indicateur de production (croissance du PIB en volume), un indicateur de pouvoir d’achat par UC et un indicateur social (accès aux soins, par exemple).",
-    "E": "La croissance en volume mesure les quantités produites hors effet prix. Elle n’implique ni une hausse des ressources réelles de tous les ménages ni de bonnes conditions d’accès aux services. Les moyennes masquent des différences de situations. Le PIB/habitant mesure la production moyenne, pas le revenu de chacun.",
-    "I": "Mont-Clair : (515−500)/500 ×100 = +3 % ; Rives-Basses : (404−400)/400 ×100 = +1 %. Pourtant le pouvoir d’achat par UC de Mont-Clair baisse de 1 % en moyenne et de 2 % dans le groupe le plus modeste (D2). Son accès aux soins concerne 72 % des habitants contre 88 % à Rives-Basses (D3). On ne peut donc pas affirmer que tous les habitants voient leurs conditions de vie s'améliorer. Un titre prudent : « Croissance plus rapide à Mont-Clair, mais des conditions de vie à apprécier par d’autres indicateurs. »"
+    "A": "Non, la croissance économique ne suffit pas à montrer que tous les habitants de Mont-Clair vivent mieux.",
+    "E": "La croissance économique correspond à une hausse du PIB en volume : elle mesure l’augmentation de la production sans l’effet des prix. Mais le PIB ne montre pas comment la richesse est répartie ni comment évoluent les conditions de vie de chacun. Pour apprécier celles-ci, il faut aussi observer d’autres indicateurs, comme le pouvoir d’achat.",
+    "I": "Le document 1 montre une hausse du PIB en volume de 500 à 515 millions d’euros, soit +3 %. Pourtant, d’après le document 2, le pouvoir d’achat moyen par unité de consommation recule de 1 %, et celui des 20 % les plus modestes de 2 %, alors que celui des plus aisés augmente de 1 %. La hausse de la production ne suffit donc pas à affirmer que tous les habitants vivent mieux."
    },
    "criteria": [
-    "Réponse nuancée et choix argumenté de trois indicateurs (production, revenu réel, dimension sociale)",
-    "Explication des différences entre croissance, ressources réelles et conditions de vie, mention des limites des moyennes",
-    "Calcul des deux taux de croissance (3 % et 1 %) avec unités et référence D1",
-    "Donnée précise de D2 ou D3 correctement interprétée, reliée à l’affirmation ; conclusion sans généralisation"
+    "Je réponds clairement que la croissance ne suffit pas à prouver une amélioration des conditions de vie de tous.",
+    "Je distingue l’évolution de la production en volume de la répartition des richesses et du pouvoir d’achat.",
+    "J’utilise une donnée exacte du document 1 (+3 % ou 500 à 515 M€).",
+    "Je la confronte à une donnée précise du document 2 et j’explique pourquoi elle nuance le titre."
    ]
   },
   "evaluer": {
@@ -6492,123 +6439,62 @@ const Lessons009={
    "visualBrief": "Atlas : panorama et trois portraits originaux, calques génériques de pièces et flèches directionnelles, visuels de réaction non moralisateurs. Les graphiques sont rendus par code avec labels et valeurs, alternative tabulaire, pas de texte incrusté. Mobile : zones reliées à des boutons, zoom ou défilement sans geste imposé."
   },
   "raisonner": {
-   "context": "L’entreprise fictive Atelier des Rives fabrique des étagères pour des magasins. Ses commandes augmentent après l’arrivée de deux nouveaux clients. La direction prépare une réunion avec les représentants du personnel pour examiner les comptes de deux périodes de même durée. Le périmètre de l’activité et la méthode comptable restent identiques. Les représentants signalent des heures supplémentaires et souhaitent comprendre si les salariés occupent une place plus importante dans le partage de la richesse créée. La direction prévoit une réserve pour financer le remplacement d’un équipement et rappelle qu’une augmentation des ventes ne suffit pas à mesurer le partage de la VA. Le comptable publie trois documents. L’équipe ne dispose pas de données par salarié ni du résultat net. Vous devez préparer une courte argumentation avant la réunion en sélectionnant les faits réellement pertinents et en calculant si nécessaire. Tous les montants sont fictifs, exprimés en milliers d’euros par période.",
+   "context": "« On a fabriqué plus d’étagères, alors notre part de la richesse a forcément augmenté ! » lance Karim à la pause déjeuner de l’Atelier des Rives. Sa collègue, Eva, lui répond que les chiffres ne racontent peut-être pas toute l’histoire. L’entreprise a gagné deux clients et les rémunérations de l’équipe ont augmenté. Avant la réunion avec la direction, les deux salariés consultent le tableau préparé par le comptable. Leur objectif est de comprendre comment la richesse créée est partagée. Entreprise et données fictives.",
    "documents": [
     {
-     "title": "Document A — Deux périodes comparables : extraits des comptes",
-     "text": "Les deux périodes ont la même durée et concernent la seule activité de fabrication. Le comptable retient la valeur de production, non les encaissements des clients. Les consommations intermédiaires comprennent les panneaux, les produits de finition, l’énergie et les prestations utilisées. Les rémunérations des salariés incluent les cotisations sociales employeur. Les autres impôts sur la production sont présentés nets des subventions. Les montants sont en k€ et ne comportent pas d’écart d’arrondi. Le chiffre d’affaires n’est pas la base utilisée ici. Des commandes ont été livrées en fin de période, sans modifier la règle de calcul. Le détail des rémunérations individuelles n’est pas fourni. Les données sont inventées.",
+     "title": "Document 1 – Le tableau du comptable",
+     "text": "Le comptable compare deux périodes de même durée. La valeur ajoutée (VA) mesure la richesse créée par l’atelier. Les rémunérations totales comprennent les salaires et les cotisations sociales à la charge de l’employeur. Dans cet atelier, le reste de la valeur ajoutée correspond aux autres impôts sur la production nets de subventions et à l’excédent brut d’exploitation de l’entreprise.",
      "sourceId": "FIC",
      "visual": {
       "kind": "table",
-      "title": "Éléments d’exploitation — k€ par période",
+      "title": "Richesse créée et part des rémunérations",
       "headers": [
-       "Poste",
-       "N−1",
-       "N"
+       "Indicateur",
+       "Période précédente",
+       "Période actuelle"
       ],
       "rows": [
        [
-        "Production",
-        360,
-        405
+        "Valeur ajoutée (k€)",
+        240,
+        270
        ],
        [
-        "Consommations intermédiaires",
-        120,
-        135
-       ],
-       [
-        "Rémunérations salariés",
+        "Rémunérations totales (k€)",
         144,
         153
        ],
        [
-        "Autres impôts nets sur production",
-        12,
-        13.5
+        "Part des rémunérations dans la VA",
+        "60 %",
+        "56,7 %"
        ]
       ],
-      "note": "Montants fictifs ; ne pas calculer à partir des ventes encaissées."
+      "note": "Données fictives. k€ = milliers d’euros. Part = rémunérations / VA × 100 ; arrondie au dixième de point."
      }
     },
     {
-     "title": "Document B — Extraits du compte rendu de réunion",
-     "text": "Deux clients supplémentaires ont passé commande. Une partie des salariés a travaillé plus longtemps durant certaines semaines. La direction dispose seulement des rémunérations totales de l’atelier, et non d’un relevé des heures ou salaires par personne. Le prix des matériaux a été renégocié. Le nombre de salariés est resté stable. Le représentant du personnel souhaite comparer la place des rémunérations dans ce qui a été réellement créé. La direction souligne le besoin de renouveler une machine. L’équipement durable est utilisé plusieurs années, et son achat ne doit pas être assimilé à la consommation d’un panneau de bois. Aucun indice de prix permettant une comparaison en volume ne figure au dossier. Les propos sont fictifs et ne préjugent pas de la décision.",
-     "sourceId": "FIC",
-     "visual": {
-      "kind": "table",
-      "title": "Informations disponibles ou manquantes",
-      "headers": [
-       "Indicateur",
-       "Situation"
-      ],
-      "rows": [
-       [
-        "Périmètre et durée",
-        "Identiques"
-       ],
-       [
-        "Nombre de salariés",
-        "Stable"
-       ],
-       [
-        "Temps de travail individuel",
-        "Non fourni"
-       ],
-       [
-        "Résultat net et dividendes",
-        "Non fournis"
-       ]
-      ],
-      "note": "Contexte fictif ; aucun jugement sur les personnes."
-     }
-    },
-    {
-     "title": "Document C — Projet d’investissement et informations non disponibles",
-     "text": "Le projet de remplacement d'une machine est estimé à 36 k€. L’équipement actuel fonctionne encore mais les pannes se multiplient. L’achat n’a pas encore été réalisé. Les fonds disponibles au jour de la réunion ne sont pas indiqués. Des intérêts d’emprunt peuvent exister, sans montant fourni. La consommation de capital fixe n’est pas chiffrée dans ce dossier. Le résultat net et les dividendes ne sont pas publiés. Le projet peut faire l’objet d’un arbitrage ultérieur. Une hausse éventuelle de l’EBE ne prouve pas qu’un bénéfice de même montant a été réalisé. Les comparaisons portent seulement sur deux périodes de cet atelier fictif.",
-     "sourceId": "FIC",
-     "visual": {
-      "kind": "table",
-      "title": "Équipement durable — proposition",
-      "headers": [
-       "Élément",
-       "Donnée connue"
-      ],
-      "rows": [
-       [
-        "Projet",
-        36
-       ],
-       [
-        "Unité",
-        "k€"
-       ],
-       [
-        "Date",
-        "Non décidée"
-       ]
-      ],
-      "note": "Projet fictif, montant proposé et non dépense réalisée."
-     }
+     "title": "Document 2 – Les échanges avant la réunion",
+     "text": "L’atelier a reçu davantage de commandes. Certaines semaines, des salariés ont travaillé plus longtemps. L’effectif est resté stable. La direction envisage de remplacer une ancienne machine estimée à 36 000 €, qui fonctionne encore. Le comptable précise qu’il ne dispose pas du détail des rémunérations individuelles. La réunion portera d’abord sur la place des rémunérations dans la richesse créée.",
+     "sourceId": "FIC"
     }
    ],
-   "problem": "La progression de la richesse créée à l’Atelier des Rives s’accompagne-t-elle d’une hausse de la part des rémunérations salariales ?",
+   "problem": "La part des salariés dans la valeur ajoutée de l’Atelier des Rives a-t-elle augmenté ?",
    "aei": {
-    "A": "Prends position précisément sur une hausse de part, et non seulement de montant.",
-    "E": "Explique ce que mesure la VA, son partage et le rapport qui permet de comparer deux périodes.",
-    "I": "Sélectionne les données utiles du document A, calcule les deux VA et les deux parts ; précise une limite avec B ou C."
+    "A": "Réponds en une phrase, en distinguant montant et part des rémunérations.",
+    "E": "Explique comment la richesse créée est partagée et pourquoi une part peut diminuer même si le montant augmente.",
+    "I": "Compare les montants et les parts du document 1 pour illustrer ton explication."
    },
    "model": {
-    "A": "Non. La valeur ajoutée progresse et les rémunérations totales augmentent, mais leur part dans cette VA diminue.",
-    "E": "La VA est la production moins les consommations intermédiaires. Elle se répartit entre les rémunérations, les autres impôts nets sur production et l’EBE. La part des rémunérations se calcule en rapportant leur montant à la VA de la même période. Elle peut baisser malgré un montant en hausse si la VA augmente plus rapidement.",
-    "I": "Doc. A : VA N−1 = 360−120 = 240 k€ ; VA N = 405−135=270 k€ (+12,5 %). Rémunérations 144→153 k€ (+6,25 %), mais 144/240=60 % puis 153/270=56,7 %, soit −3,3 points environ. L’EBE passe de 84 à 103,5 k€ ; cela ne donne ni le bénéfice net ni les dividendes. Les documents B et C ne permettent pas de conclure sur le salaire individuel ou le financement réel du projet."
+    "A": "Non. Les rémunérations totales augmentent, mais leur part dans la valeur ajoutée diminue.",
+    "E": "La valeur ajoutée mesure la richesse créée : elle se partage notamment entre les rémunérations des salariés, l’excédent brut d’exploitation et les autres impôts sur la production nets de subventions. La part des rémunérations est leur montant rapporté à la valeur ajoutée. Si la valeur ajoutée augmente plus vite que les rémunérations, cette part diminue même si les rémunérations totales augmentent.",
+    "I": "Dans le document 1, la valeur ajoutée passe de 240 à 270 k€ et les rémunérations de 144 à 153 k€. Pourtant, leur part passe de 60 % (144 ÷ 240 × 100) à environ 56,7 % (153 ÷ 270 × 100), soit une baisse d’environ 3,3 points de pourcentage. Il s’agit du partage de la richesse totale, pas de l’évolution du salaire de chaque personne."
    },
    "criteria": [
-    "Affirmation explicite distinguant part et montant.",
-    "Explication VA, partage et formule d’une part.",
-    "Données A : deux VA et deux parts comparables en indiquant unités, arrondis et point de %.",
-    "Limite argumentée B ou C ; ne pas généraliser à chaque salarié.",
-    "Sauvegarde de la tentative, bouton de dictée facultatif pour chaque champ et saisie clavier ; modèle après tentative puis relecture ; aucune correction IA ni note de maîtrise automatique."
+    "Je distingue une hausse du montant total des rémunérations et une baisse de leur part.",
+    "J’explique le partage de la valeur ajoutée et pourquoi le montant et la part peuvent évoluer différemment.",
+    "Je compare les montants de rémunérations (144 et 153 k€) et les parts (60 % et 56,7 %).",
+    "J’interprète la diminution de la part sans conclure que chaque salaire a baissé."
    ]
   },
   "evaluer": {

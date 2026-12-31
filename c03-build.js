@@ -91,7 +91,9 @@
       paint(true,[i]);options.showMap?.();
     });
     panel.querySelectorAll('[data-build-remove]').forEach(btn=>btn.onclick=()=>{const i=+btn.dataset.buildRemove;draft=flows[i];flows.splice(i,1);feedback=null;explained='Flèche retirée. Tu peux modifier ses quatre propriétés puis la tracer à nouveau.';render();paint();panel.querySelector('[name=from]').focus();});
-    panel.querySelector('[data-build-check]').onclick=()=>{feedback=evaluate(flows,m.flows);explained='';if(feedback.correct){flows=m.flows.map(x=>({...x}));options.onComplete?.({activityId:'city-build-'+(step+1),status:'verified',kind:'city-build',completed:true,correct:flows.length,total:m.flows.length});}render();paint(feedback.correct);const msg=panel.querySelector('.c03build-feedback');msg.setAttribute('tabindex','-1');msg.focus({preventScroll:true});if(feedback.correct)options.showMap?.();};
+    panel.querySelector('[data-build-check]').onclick=()=>{feedback=evaluate(flows,m.flows);explained='';
+      if(flows.length===m.flows.length) options.onBilan?.();
+      if(feedback.correct){flows=m.flows.map(x=>({...x}));options.onComplete?.({activityId:'city-build-'+(step+1),status:'verified',kind:'city-build',completed:true,correct:flows.length,total:m.flows.length});}render();paint(feedback.correct);const msg=panel.querySelector('.c03build-feedback');msg.setAttribute('tabindex','-1');msg.focus({preventScroll:true});if(feedback.correct)options.showMap?.();};
     panel.querySelector('[data-build-map]')?.addEventListener('click',()=>options.showMap?.());
     panel.querySelector('[data-build-replay]')?.addEventListener('click',()=>{paint(true);options.showMap?.();});
     panel.querySelector('[data-build-reset]').onclick=()=>{reset();render();paint();panel.querySelector('[name=from]').focus();};

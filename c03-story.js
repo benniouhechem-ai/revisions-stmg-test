@@ -59,14 +59,17 @@
       ctx.draw({flows:point.flows,highlights:point.highlights,sequential:true,animate});
       if(focus)host.querySelector(focus)?.focus({preventScroll:true});
     }
+    const seen=new Set([0]);
     function advance(i,focus){
       index=i;render(true,focus);
+      seen.add(i);
+      if(i===data[scenario].steps.length-1 && seen.size===i+1) ctx.onBilan?.();
       if(data[scenario].steps[i].flows.length&&matchMedia('(max-width:730px)').matches)ctx.showMap?.({keepFocus:true});
       ctx.announce?.('Étape '+(index+1)+' : '+data[scenario].steps[index].title);
     }
     const change=e=>{
       if(!e.target.matches('[data-story-select]'))return;
-      scenario=Number(e.target.value);advance(0,'[data-story-select]');
+      seen.clear();scenario=Number(e.target.value);advance(0,'[data-story-select]');
     };
     const click=e=>{
       const b=e.target.closest('button');

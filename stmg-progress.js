@@ -3,7 +3,7 @@ const STMGProgress = (() => {
   const equipment = [null,'Chemise','Pantalon','Chaussures','Ceinture','Veste de costume',
     'Montre','Lunettes','Carnet de notes','Smartphone','Tablette numérique','Mallette professionnelle'];
   const common = ['comprendre','retenir','memoriser','tester','raisonner','evaluer'];
-  const modules = {1:[...common,'fabrique'],2:['cours','memoriser','tester','dossier'],3:common};
+  const modules = {1:[...common,'fabrique'],2:['cours','memoriser','tester','dossier'],3:[...common,'circuit']};
   for(const n of [4,5,6]) modules[n]=[...common,'immersion'];
   const key = n => 'stmg-modules-v2-eco-'+n;
   const object = x => x && typeof x==='object' && !Array.isArray(x);
@@ -38,9 +38,15 @@ const STMGProgress = (() => {
       const m=s.fabriquePost532?.missions, done=s.cours53Consulte;
       result.comprendre=['besoins','agents','arbitrages'].every(k=>done?.[k]===true);
       result.retenir=done?.retenir===true;
-      result.fabrique=['sortie','foyer'].every(k=>m?.[k]?.confirmed===true) &&
+      result.fabrique=['sortie','foyer'].some(k=>m?.[k]?.confirmed===true) ||
         all(EVFAB53.data.besoins,q=>m?.besoins?.answers?.[q.id]?.checked===true);
     } else {
+      const city=s['@c03-interface-422'];
+      result.circuit=city?.circuitDone===true || C03CityBuild.missions.some((mission,i)=>{
+        const id='city-build-'+(i+1), record=city?.[id];
+        return record?.activityId===id && record.completed===true &&
+          record.status==='verified' && record.total===mission.flows.length;
+      });
       result.comprendre=Array.from({length:7},(_,i)=>'lesson'+i).every(read);
       result.retenir=['echanges','circuit','monnaie'].every(read);
     }

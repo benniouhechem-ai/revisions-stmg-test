@@ -226,7 +226,7 @@
       controls.innerHTML='';
       const mod=mode==='build'?window.C03CityBuild:window.C03CityStory;
       draw();
-      if(mod?.mount)dispose=mod.mount(host,{agents,draw,announce,renderFlows,showMap,onComplete:options.onComplete});
+      if(mod?.mount)dispose=mod.mount(host,{agents,draw,announce,renderFlows,showMap,onBilan:options.onBilan,onComplete:options.onComplete});
       else host.textContent='Ce module n’est pas chargé.';
     }
     function play(animate){

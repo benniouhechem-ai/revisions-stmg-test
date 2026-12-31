@@ -35,3 +35,31 @@
   body:has(.paper11) *::before,body:has(.paper11) *::after {content:none!important}
   body img.paper11 {display:block!important;page:atlas11;width:296.8mm;height:209.8mm;max-width:none;object-fit:contain}
 }
+
+/* Ensembles C04 à C06 */
+[data-course10] .manual11 {
+  max-width:none;
+  margin:0;
+  padding:clamp(12px,2vw,24px);
+}
+[data-course10] .manual11 :is(p,li) {margin:.52em 0;line-height:1.55}
+.manual11 .lead17 {display:grid;align-items:center;gap:1rem;margin-block:.6rem}
+.manual11 .lead17 > * {min-width:0}
+.manual11 .lead17 .art9 {margin:0}
+.manual11 .lead17 .art9 img {height:clamp(84px,11vw,145px)}
+.manual11 strong {color:#143962}
+.manual11 :is(.formula17,.example17,figure) {
+  padding:.8rem 1rem;background:#e8f6f4;border-inline-start:4px solid #12726c;border-radius:6px;
+}
+.manual11 .example17 {background:#fff3dc;border-color:#a44f13}
+.manual11 figure {background:#f2f6fc;border-color:#315f94}
+.manual11 figure img {margin:auto}
+.manual11 figcaption {color:#22466c;font-weight:600;margin-top:.6rem}
+.manual11 tbody tr:nth-child(even) {background:#f1f6fc}
+.manual11 tbody td:first-child {font-weight:600;color:#143962}
+.manual11 .scroll11 {margin-block:.8rem}
+@media(min-width:850px) {
+  .manual11 .lead17 {grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+  .manual11 aside img {float:right;margin-inline-start:1rem;width:110px}
+  .manual11 aside {display:flow-root}
+}

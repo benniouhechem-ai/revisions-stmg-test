@@ -131,7 +131,8 @@
   const consulted=Number(completed.includes('retenir')), visited=completed.filter(id=>id!=='retenir').length;
   const quizDone=Number.isFinite(last?.correct), assessStarted=Boolean(assessment.doneAt||assessment.filled);
   const quizAnswered=quizDone?t.total:t.answered;
-  // Measure completion of the six routes, never average indications of knowledge.
+  const routes=[...modules,'simulation'];
+  const simulated=STMGProgress.read(1).completed?.includes('fabrique')?1:0;
   const cards=[
    [visited,total,visited+' / '+total+' ensembles lus','Lecture explicite'],
    [consulted,1,consulted+' / 1 fiche de synthèse lue','Une synthèse schématique'],
@@ -140,6 +141,7 @@
    [Number(reason.completed),1,reason.completed?'Production comparée au modèle':reason.seen?'Atelier commencé':'Production à rédiger','Sans note automatique'],
    [Number(assessment.complete),1,assessment.complete?'Grille entièrement validée':assessStarted?'Correction ou grille en cours':'Devoir de chapitre','Points autoattribués']
   ];
+  cards.push([simulated,1,simulated?'Simulation réalisée':'Simulation à réaliser','La Fabrique des choix']);
   const progress=cards.map(([value,max])=>Math.max(0,Math.min(1,value/Math.max(1,max))));
   const finished=progress.filter(p=>p===1).length;
   const pct=Math.round(progress.reduce((a,b)=>a+b,0)/cards.length*100);
@@ -164,7 +166,7 @@
   }
   const opts=[...collect].sort((a,b)=>b[1].severity-a[1].severity||Object.keys(sectionName).indexOf(a[0])-Object.keys(sectionName).indexOf(b[0]));
   const next=Object.keys(sectionName).find(k=>!completed.includes(k));
-  const nextModule=modules[progress.findIndex(i=>i<1)], nextAction=next?call('Lire '+sectionName[next],'comprendre',next):nextModule?call('Ouvrir '+views[nextModule][0],nextModule):call('Retour au quiz','tester');
+  const nextModule=routes[progress.findIndex(i=>i<1)], nextAction=next?call('Lire '+sectionName[next],'comprendre',next):nextModule?call('Ouvrir '+views[nextModule][0],nextModule):call('Retour au quiz','tester');
   const quizAction=quizDone&&last.correct<last.total?call('Revoir mes erreurs du dernier quiz','tester','review'):'';
   const review=(opts.length?opts.map(([key,g])=>{
    const q=[...g.refs.values()].sort((a,b)=>a.value/a.max-b.value/b.max)[0];
@@ -183,15 +185,15 @@
   }).join('');
   return passportHeader('01',TITLE,assessment.complete?assessment.total:null)+
    '<section class="evp-card"><h2>Mon parcours dans le chapitre</h2><div class="evp-cards">'+cards.map(([v,max,metric,sub],i)=>{
-    const module=modules[i], title=views[module][0], started=v>0||module==='raisonner'&&reason.seen||module==='evaluer'&&assessStarted;
+    const module=routes[i], title=views[module][0], started=v>0||module==='raisonner'&&reason.seen||module==='evaluer'&&assessStarted;
     const complete=progress[i]===1;
     return passportCard(module,i,title,v,max,metric,sub,complete,started);
    }).join('')+'</div><details class="evp-history"><summary>Historique des résultats</summary><ul>'+(history||'<li>Aucun résultat enregistré sur cet appareil.</li>')+'</ul>'+call('Voir les activités et scores historiques du chapitre 1','legacy')+'</details></section>'+
    passportLegend()+
    '<div class="evp-grid">'+groups+'</div><div class="evp-grid"><section class="evp-card evp-review"><h2>'+icon('tester')+'Mes priorités de révision</h2><p>Les difficultés repérées sont regroupées par leçon.</p>'+review+'</section>'+
-   '<section class="evp-card evp-bilan"><h2>'+icon('passport')+'Mon bilan</h2><div class="evp-bilan-grid"><ul><li>'+finished+' sur 6 rubriques terminées.</li><li>'+(opts.length?opts.length+' leçon'+(opts.length===1?'':'s')+' à revoir en priorité.':'Pas de difficulté signalée par les résultats disponibles.')+'</li></ul>'+
+   '<section class="evp-card evp-bilan"><h2>'+icon('passport')+'Mon bilan</h2><div class="evp-bilan-grid"><ul><li>'+finished+' sur 7 rubriques terminées.</li><li>'+(opts.length?opts.length+' leçon'+(opts.length===1?'':'s')+' à revoir en priorité.':'Pas de difficulté signalée par les résultats disponibles.')+'</li></ul>'+
    passportGauge(pct)+'</div>'+
-   '<details><summary>Comment est calculé mon avancement ?</summary><p>Moyenne à poids égal des six rubriques : ensembles lus, fiche lue, cartes vues, réponses traitées (ou quiz déjà terminé), production AEI comparée au modèle et grille du devoir entièrement validée. Les notes ne comptent pas dans cette jauge.</p></details>'+nextAction+'</section></div>'+
+   '<details><summary>Comment est calculé mon avancement ?</summary><p>Moyenne à poids égal des sept rubriques : ensembles lus, fiche lue, cartes vues, réponses traitées (ou quiz déjà terminé), production AEI comparée au modèle, simulation réalisée et grille du devoir entièrement validée. Les notes ne comptent pas dans cette jauge.</p></details>'+nextAction+'</section></div>'+
    '<details class="evp-card evp-extra"><summary>Diagnostic, prérequis, objectifs et prochaine étape</summary><h3>Diagnostic de départ</h3><p>Peux-tu distinguer ce que cherche un élève du moyen qu’il utilise pour y parvenir ? Le quiz te permet de vérifier tes premières réponses.</p>'+call('Ouvrir Tester','tester')+
    '<h3>Prérequis</h3><p>Savoir lire un prix, une quantité et une limite de budget.</p><h3>Objectifs</h3><p>Identifier un besoin et les agents concernés, distinguer biens et services et justifier un arbitrage sous contrainte.</p><h3>Prochaine étape</h3>'+nextAction+'</details></section>';
  }

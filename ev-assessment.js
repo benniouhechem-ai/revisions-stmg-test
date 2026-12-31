@@ -112,21 +112,15 @@ function mount(root,{data,state,save,open,target}){
  const durationNote=pack.durationNote?'<p class="evas-duration-note">'+e(pack.durationNote)+'</p>':'';
  state.ev425??={};
  let a=state.ev425.assessment??=defaults();
- // Conserver les bilans existants. Une copie non remise doit fournir une trace.
  const first=pack.items[0];
- const ready=()=>a.questionViewed===first.id && Workshops.hasTrace(a.trace);
  if(a.submittedAt) a.completedBefore=true;
- if(!a.completedBefore&&!ready()){
-  if(a.doneAt) a.needsTrace=true;
-  a.doneAt=null;
- }
  let consultation=false, print=false;
  let printBusy=false;
  const persist=()=>save?.();
  const max=totalOf(pack.items,q=>q.points);
  const qs=(s)=>root.querySelector(s);
  const qsa=(s)=>[...root.querySelectorAll(s)];
- function switchTo(phase){a.phase=phase;consultation=false;print=false;persist();render(true);}
+ function switchTo(phase){if(phase!=='devoir') a.doneAt??=new Date().toISOString();a.phase=phase;consultation=false;print=false;persist();render(true);}
  function criteria(q){return '<ul>'+q.criteria.map(c=>'<li><strong>'+fs(c.max)+' pt</strong> · '+e(c.label)+(c.partial?(pack.durationNote?'<br><strong>Crédit partiel :</strong> ':' ')+e(c.partial):'')+' 0 si absent ou faux.</li>').join('')+'</ul>';}
  function sheet(kind){return assessmentSheet(pack,kind,pdfs,durationNote,criteria);}
  function links(kind){return assessmentActions(kind,pdfs,consultation,print);}
@@ -165,7 +159,7 @@ function mount(root,{data,state,save,open,target}){
   else if(a.phase==='bilan'&&sc.complete){shell(bilan(sc));}
   else{
    a.phase='devoir';
-   shell(assessmentIntro(pack,max,durationNote,apercu,a,links('sujet')+'<label>Question 1 · '+e(first.title)+' — '+e(first.prompt)+'<br>Consulte cette question dans le sujet et saisis ta réponse ou une étape du calcul. Utilise deux mots distincts et huit lettres ou chiffres au minimum, sans remplissage répétitif. Ce contrôle ne juge pas la réponse.<textarea data-trace rows="3" maxlength="1500" style="display:block;width:100%;font:inherit">'+e(a.trace||'')+'</textarea></label><span role="status" data-consult></span><button type="button" class="evas-btn primary" data-do="done">J’ai terminé mon devoir</button>')+(consultation?sheet('sujet'):''));
+   shell(assessmentIntro(pack,max,durationNote,apercu,a,links('sujet')+'<label>Question 1 · '+e(first.title)+' — '+e(first.prompt)+'<br>Réponse facultative. Tu peux aussi travailler sur papier.<textarea data-trace rows="3" maxlength="1500" style="display:block;width:100%;font:inherit">'+e(a.trace||'')+'</textarea></label><button type="button" class="evas-btn primary" data-do="done">Consulter le corrigé</button>')+(consultation?sheet('sujet'):''));
   }
   qsa('[data-step]').forEach(x=>x.onclick=()=>switchTo(x.dataset.step));
   const on=(cmd,fn)=>{const b=qs('[data-do="'+cmd+'"]');if(b)b.onclick=fn;};
@@ -191,33 +185,10 @@ function mount(root,{data,state,save,open,target}){
    }catch{remove();}
   });
   const trace=qs('[data-trace]');
-  if(trace){
-   const refresh=()=>{
-    qs('[data-consult]').textContent=a.questionViewed===first.id?(ready()?'Réponse saisie.':'Question consultée. Complète ta réponse sans répétitions.'):'Ouvre le sujet et fais défiler jusqu’à la question 1.';
-    qs('[data-do="done"]').disabled=!a.doneAt&&!ready();
-   };
-   refresh();
-   trace.oninput=()=>{a.trace=trace.value;
-    if(!a.completedBefore&&!ready()){
-     a.doneAt=null;
-     qsa('[data-step]:not([data-step="devoir"])').forEach(b=>b.disabled=true);
-    }
-    refresh();persist();};
-   const question=qsa('.evas-sheet-q').find(q=>q.dataset.sheetId===String(first.id));
-   if(question&&a.questionViewed!==first.id){
-    const attempt=a;
-    const observer=new IntersectionObserver(entries=>{
-     if(!root.contains(question)||a!==attempt){observer.disconnect();return;}
-     if(entries.some(entry=>entry.intersectionRect.height>=32)&&!document.hidden){
-      observer.disconnect();a.questionViewed=first.id;refresh();persist();
-     }
-    },{threshold:[0,.1,.25,.5,1]});
-    observer.observe(question);
-   }
-  }
-  on('done',()=>{if(!a.doneAt&&!ready())return;delete a.needsTrace;a.doneAt??=new Date().toISOString();switchTo('correction');});
+  if(trace) trace.oninput=()=>{a.trace=trace.value;persist();};
+  on('done',()=>{delete a.needsTrace;a.doneAt??=new Date().toISOString();switchTo('correction');});
   on('edit',()=>{a.submittedAt=null;switchTo('auto');});
-  on('save',()=>{if(!a.doneAt||(!a.completedBefore&&!ready())||!summary(state,data).allFilled)return;a.completedBefore=true;a.submittedAt=new Date().toISOString();a.version=pack.edition||'4.2.6';switchTo('bilan');});
+  on('save',()=>{if(!a.doneAt||!summary(state,data).allFilled)return;a.completedBefore=true;a.submittedAt=new Date().toISOString();a.version=pack.edition||'4.2.6';switchTo('bilan');});
   on('restart',()=>{
    if(!window.confirm('Enregistrer ce bilan dans l’historique puis commencer un nouveau devoir ?'))return;
    state.ev425.assessment=a={...defaults(),history:[...a.history,{total:sc.total,max:sc.max,submittedAt:sc.submittedAt,version:a.version||'4.2.6',items:sc.items}]};persist();render(true);
@@ -266,7 +237,7 @@ function assessmentIntro(pack,max,durationNote,apercu,a,actions){
 }
 function assessmentShell(pack,a,body){
  const stepData=[['devoir','Mon devoir'],['correction','Ma correction'],['auto','Mon autoévaluation']];
-  const steps=stepData.map(([id,label],i)=>'<button type="button" class="evas-step'+(a.phase===id||a.phase==='bilan'&&id==='auto'?' active':'')+'" data-step="'+id+'" '+(a.phase===id||a.phase==='bilan'&&id==='auto'?'aria-current="step" ':'')+(!a.doneAt&&i?'disabled ':'')+'><span aria-hidden="true">'+(i+1)+'</span>'+label+'</button>').join('');
+  const steps=stepData.map(([id,label],i)=>'<button type="button" class="evas-step'+(a.phase===id||a.phase==='bilan'&&id==='auto'?' active':'')+'" data-step="'+id+'" '+(a.phase===id||a.phase==='bilan'&&id==='auto'?'aria-current="step" ':'')+'><span aria-hidden="true">'+(i+1)+'</span>'+label+'</button>').join('');
   return '<section class="evas"><header class="evas-hero"><div><p>ÉDUVISION <span aria-hidden="true">/</span> CHAPITRE '+e(pack.chapterNumber||'03')+'</p><h2 tabindex="-1" class="evas-title">Évaluer</h2><p class="evas-topic">'+e(pack.chapterTitle||'Les échanges économiques')+'</p></div><div class="evas-hero-label">CONTRÔLE DE FIN DE CHAPITRE</div></header><nav class="evas-steps" aria-label="Étapes du devoir">'+steps+'</nav>'+body+'</section>';
 }
 window.EVAssessment={assessmentActions,assessmentIntro,assessmentSheet,assessmentShell,mount,summary,model};

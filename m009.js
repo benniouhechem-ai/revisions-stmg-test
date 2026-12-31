@@ -743,6 +743,7 @@
       const r=M.evaluate(t.config);
       messages=D.retour(r,t.config,M.uselessMachines(t.config),M.MACHINES);
       afficher();
+      hote.bilan?.();
       $('[data-resultats]').focus({preventScroll:true});
       $('[data-directeur]').scrollIntoView({block:'nearest'});
     }
@@ -825,7 +826,7 @@
       }else if(a==='revenir'){confirmation=false;cible='[data-a="lancer"]';}
       else if(a==='confirmer') return produire();
       else if(a==='recommencer'){etat.do('reset');modifie();choisi=null;zone=null;vue='ensemble';cible='[data-a="lancer"]';}
-      else if(a==='resultats'){bilan=bilan||s.attempts.at(-1);cible='[data-resultats]';}
+      else if(a==='resultats'){bilan=bilan||s.attempts.at(-1);if(bilan) hote.bilan?.();cible='[data-resultats]';}
       else if(a==='tentatives') cible='[data-journal] h2';
       else if(a==='calme'){etat.set('reduced',!s.reduced);cible='[data-a="calme"]';}
       else {
@@ -906,6 +907,16 @@ const Workshops=(()=>{
       '<h2>Missions</h2>'+d.immersion.missions.map((m,i)=>'<details><summary>'+(i+1)+' · '+esc(m.goal)+'</summary>'+m.rules.map(t=>'<p>'+esc(t)+'</p>').join('')+'</details>').join('')+'</aside>'+
       '<section class="workshop w'+n+'"><div data-body></div><label>Ma justification<textarea maxlength="1800" data-field="note">'+esc(load(n).note)+'</textarea></label>'+
       '<button data-finish>Terminer les missions</button><p role="status" data-check></p><small role="status" data-storage></small></section></div>';
+  }
+  // Une vérification à vide ne constitue pas un bilan.
+  function hasBilan(n){
+    if(n!==5&&n!==6) return false;
+    const s=load(n);
+    const amount=k=>typeof s[k]==='string'&&s[k].trim()!==''&&Number.isFinite(Number(s[k]));
+    if(s.checked!==true) return false;
+    if(n===5) return M009.chain.every((_,i)=>s['piece'+i])&&!!s.costs&&
+      ['va0','va1','va2','market','school','schoolVA','total','gdp'].every(amount);
+    return M009.households.every((rows,i)=>amount('income'+i)&&rows.every((_,j)=>s['h'+i+j]));
   }
   function remaining(n,s){
     if(n===4){
@@ -1017,7 +1028,7 @@ const Workshops=(()=>{
     if(n===4){
       // Les anciens essais (runs, note) sont conservés ; le jeu enregistre sous s.d2.
       window.DZ.ui.monter(root.querySelector('[data-dz]'),{
-        saved:s.d2,persist:jeu=>{s.d2=jeu;save4();},
+        saved:s.d2,bilan:complete,persist:jeu=>{s.d2=jeu;save4();},
         note:s.note,noter:texte=>{s.note=texte;save4();},
         terminer:()=>{const message=remaining(4,s);if(!message) complete();return message||'Missions réalisées · Résultat indépendant de la progression.';}
       });
@@ -1068,10 +1079,11 @@ const Workshops=(()=>{
       const id=event.target.dataset.action;
       if(!id) return;
       s.checked=true;save();
+      if(hasBilan(n)) complete();
       body.querySelector('[data-result]').innerHTML=feedback(n,s);
     };
     paint();
     if(s.unreadable) status.textContent='Ancien essai illisible, conservé sans modification.';
   }
-  return {names,page,bind,hasTrace};
+  return {names,page,bind,hasTrace,hasBilan};
 })();

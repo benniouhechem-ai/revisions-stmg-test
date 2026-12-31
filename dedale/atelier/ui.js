@@ -292,6 +292,7 @@
       const r=M.evaluate(t.config);
       messages=D.retour(r,t.config,M.uselessMachines(t.config),M.MACHINES);
       afficher();
+      hote.bilan?.();
       $('[data-resultats]').focus({preventScroll:true});
       $('[data-directeur]').scrollIntoView({block:'nearest'});
     }
@@ -374,7 +375,7 @@
       }else if(a==='revenir'){confirmation=false;cible='[data-a="lancer"]';}
       else if(a==='confirmer') return produire();
       else if(a==='recommencer'){etat.do('reset');modifie();choisi=null;zone=null;vue='ensemble';cible='[data-a="lancer"]';}
-      else if(a==='resultats'){bilan=bilan||s.attempts.at(-1);cible='[data-resultats]';}
+      else if(a==='resultats'){bilan=bilan||s.attempts.at(-1);if(bilan) hote.bilan?.();cible='[data-resultats]';}
       else if(a==='tentatives') cible='[data-journal] h2';
       else if(a==='calme'){etat.set('reduced',!s.reduced);cible='[data-a="calme"]';}
       else {

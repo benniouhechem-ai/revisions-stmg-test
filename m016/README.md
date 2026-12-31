@@ -15,4 +15,25 @@ Le pourcentage indique le grossissement relatif à la vue ajustée. Un pincement
 
 ## Évaluations
 
-Dans m009/course.js, la dernière référence de chaque question désigne le dossier après lequel elle apparaît. L’ordre visuel varie selon les documents. Conserver les identifiants, les renvois et les points. Les compléments Neoïs de m016/credits.js sont affichés après tentative. Les douze annexes PDF suivent les corrections correspondantes. Les six images des fiches viennent du ZIP Atlas M016 séparé. Les PDF Atlas M016 remplacent leurs homologues, y compris la BD C05 au format A4 paysage. Conserver les cinq WebP de la BD et archiver l’original M014 dans la branche de référence.
+Dans m009/course.js, la dernière référence de chaque question désigne le dossier après lequel elle apparaît. L’ordre visuel varie selon les documents. Conserver les identifiants, les renvois et les points. Les compléments Neoïs de m016/credits.js sont accessibles dès la consultation du corrigé. Les douze annexes PDF suivent les corrections correspondantes. Les six images des fiches viennent du ZIP Atlas M016 séparé. Les PDF Atlas M016 remplacent leurs homologues, y compris la BD C05 au format A4 paysage. Conserver les cinq WebP de la BD et archiver l’original M014 dans la branche de référence.
+
+## Référentiel technique permanent · M017
+
+### Raisonner et Comprendre
+
+Dans m009/data.js, remplacer uniquement les propriétés raisonner de Lessons009 pour C04, C05 et C06. Conserver Legacy009, contentVersion et les clés C04 à C06 des brouillons ev424.reason.drafts. Le composant AEI associe les éléments dans l’ordre A, E, I. Les leçons Neo11 gardent leurs identifiants de lecture et leurs textes. Le composant EVC01Prod002 affiche les illustrations Atlas à côté du premier paragraphe ou en dessous sur petit écran.
+
+### Évaluer
+
+Le sujet et le corrigé sont consultables dans les deux sens, y compris après remise. Les réponses numériques sont facultatives. La consultation seule ne valide aucune activité. Pour un devoir autoévalué, conserver les points, le barème et la validation complète de la grille. Sur C04 à C06, la preuve est un bilan soumis avec toutes les notes dans les bornes. C02 conserve son dossier à onglets libres.
+
+### Simuler
+
+Le journal stmg-modules-v2-eco-N enregistre une seule réalisation par chapitre. STMGProgress.read et record fusionnent les identifiants déjà acquis avec les preuves locales. La réussite, la répétition et le commentaire écrit ne conditionnent pas la réalisation. Conserver le seuil de 80 % et toute récompense attribuée. Les Passeports C01 et C03 incluent désormais Simuler dans les sept activités. C02 garde ses quatre activités.
+
+- C01, fabrique. Une sortie ou un aménagement confirmé, ou toutes les situations de besoins vérifiées, constituent une réalisation. Une sélection provisoire ne suffit pas.
+- C03, circuit. Une construction vérifiée avec tous les flux attendus compte même si des flux sont erronés. Un scénario demande toutes les étapes jusqu’à la dernière. Les anciens circuits enregistrés comme vérifiés et complets sont repris. Une simple exploration ne compte pas.
+- C04, immersion. L’interface de l’atelier signale le bilan au terme de la production ou à l’ouverture des résultats. Le lancement écrit une tentative avant la fin de l’animation. Ne jamais en déduire seul une réalisation. Conserver missionDone.
+- C05 et C06, immersion. La vérification du bilan avec les montants et classements renseignés suffit, même en cas d’erreur. La reprise utilise les champs présents et le témoin checked. Un contrôle vide ou un brouillon seul ne suffisent pas.
+
+Après modification, régénérer m009.js si nécessaire puis sw.js avec les commandes ci-dessus. Contrôler le cache codex-017, les anciens brouillons, les résultats échoués et réussis, les abandons et la stabilité après rechargement.
