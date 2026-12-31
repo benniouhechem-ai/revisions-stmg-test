@@ -110,7 +110,7 @@
       '<div class="dz-cadre"><div class="dz-fenetre" data-zone="atelier"><div class="dz-chargement" role="status">Ouverture de l’atelier…</div></div><aside class="dz-panneau" data-panneau hidden></aside></div>'+
       '<div data-directeur></div><div data-confirme></div><div class="dz-commandes" data-zone="lancer" data-commandes></div>'+
       '<div data-bilan></div><div data-carnet></div>'+
-      '<section class="dz-carte" data-rapport><h2>Mon rapport à la direction</h2><label>Compare deux de tes organisations et justifie celle que tu retiens<textarea rows="3" maxlength="1800" data-note>'+esc(hote.note)+'</textarea></label>'+
+      '<section class="dz-carte">'+
       '<button data-a="terminer">Terminer la simulation</button><p role="status" data-check></p></section></div>';
     const dz=root.querySelector('.dz'), $=q=>dz.querySelector(q), fenetre=$('.dz-fenetre');
     const verrou=()=>!!lancement;
@@ -405,7 +405,7 @@
     dz.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b&&!b.disabled) agir(b);});
     dz.addEventListener('keydown',e=>{if(e.key==='Escape'){if(choisi||zone){choisi=null;zone=null;afficher();}else if(immersif){immersif=false;afficher();}}});
     dz.addEventListener('change',e=>{if(e.target.dataset.comparer!==undefined){comparer[+e.target.dataset.comparer]=+e.target.value;$('[data-carnet]').innerHTML=carnet();$('[data-comparer="'+e.target.dataset.comparer+'"]').focus({preventScroll:true});}});
-    dz.addEventListener('input',e=>{if(e.target.matches('[data-note]')) hote.noter(e.target.value);});
+
     let taille='';
     new ResizeObserver(()=>{const t=fenetre.clientWidth+'x'+fenetre.clientHeight;if(t!==taille){taille=t;cadrer(false);}}).observe(fenetre);
     afficher();

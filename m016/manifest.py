@@ -12,7 +12,7 @@ assert len(files) == len(set(files))
 hashes = {file: hashlib.sha256((root / file).read_bytes()).hexdigest() for file in files}
 source += '// EMPREINTES\nconst hashes=' + json.dumps(hashes, indent=2) + ';\n'
 # La version ne doit pas dépendre du nom de cache précédent.
-source, count = re.subn(r"const CACHE=PREFIX[+]'[^']+';", "const CACHE=PREFIX+'codex-017';", source)
+source, count = re.subn(r"const CACHE=PREFIX[+]'[^']+';", "const CACHE=PREFIX+'codex-018';", source)
 assert count == 1
 version = hashlib.sha256(source.encode()).hexdigest()[:16]
-worker.write_text(source.replace("'codex-017';", f"'codex-017-{version}';"))
+worker.write_text(source.replace("'codex-018';", f"'codex-018-{version}';"))

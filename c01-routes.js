@@ -7,7 +7,7 @@
   const c3Labels = Object.freeze({1:'Comprendre', 2:'Retenir', 3:'Mémoriser', 4:'Tester', 5:'Archives d’entraînement', 6:'Raisonner', 7:'Archives de devoirs', 8:'Évaluer'});
   const num = (x, max) => Number.isSafeInteger(x) && x >= 0 ? Math.min(x, max) : 0;
   let cached = null;
-  const valid = s => s && (([4,5,6].includes(s.chapter)&&s.view==='workshop') || (s.chapter === 1 && Object.hasOwn(c1Labels,s.view)) ||
+  const valid = s => s && (([4,5,6,7,8].includes(s.chapter)&&s.view==='workshop') || (s.chapter === 1 && Object.hasOwn(c1Labels,s.view)) ||
     (s.chapter === 2 && Object.hasOwn(c2Labels,s.view)) ||
     (s.chapter === 3 && ['lesson','module','passport','circuit'].includes(s.view)));
   function session(){
@@ -47,7 +47,7 @@
     if (Object.hasOwn(c3Labels,n)) write({chapter:3,view:'module',n,target:typeof c3target==='string'?c3target:undefined});
   }
   function select(n) {
-    if([4,5,6].includes(n)){
+    if([4,5,6,7,8].includes(n)){
       return Course9.open(n,'home');
     }
     if (![1,2,3].includes(n)) return;

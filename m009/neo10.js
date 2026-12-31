@@ -517,7 +517,7 @@ const Neo10={
             "D1"
           ],
           "prompt": "Identifiez trois facteurs de production différents mobilisés dans l’atelier et illustrez chacun par un exemple du document 1. Distinguez ensuite un input et un output possible de la recherche sur le nouveau moule.",
-          "answer": "Travail : opérateur/temps des techniciens ; capital : moule durable, tour ; ressource naturelle : argile (ou information : fiche). Input de R&D : temps, budget ou matériau d'essai ; output : prototype fonctionnel si les essais réussissent. Une mesure ou un résultat d'essai est aussi un résultat distinct des ressources ; ne pas supposer que le brevet est obtenu.",
+          "answer": "Le travail est fourni par les opérateurs, le capital productif comprend les moules et le tour, et l’argile est une ressource naturelle. La fiche de fabrication illustre aussi le facteur information. Dans la recherche et développement (R&D) sur le moule, le temps des techniciens, les matériaux et le budget sont des ressources engagées (inputs). Les mesures obtenues ou un éventuel prototype fonctionnel constituent un résultat (output) ; un brevet n’est pas garanti.",
           "criteria": [
             {
               "id": "Q1a",
@@ -627,7 +627,7 @@ const Neo10={
             "D2"
           ],
           "prompt": "À partir du graphique du document 2, décrivez l’évolution de la productivité horaire de février à avril, calculez le gain et proposez deux explications appuyées sur le texte. Indiquez une limite de l'indicateur.",
-          "answer": "3→4→5 pots conformes par heure-personne ; +2 pots/h, progression continue de février à avril. (5−3)/3 ×100 ≈ +66,7 % (arrondi au dixième). En mars, plans de série fournis en amont : l'information peut réduire arrêts/temps de préparation. En avril, formation : capital humain, réglages meilleurs ou plus rapides. Le ratio n'est pas la PGF et ne mesure pas avec certitude la contribution de chaque levier.",
+          "answer": "La productivité passe de 3 à 4, puis à 5 pots conformes par heure-personne de février à avril. Le gain est de (5 − 3) ÷ 3 × 100 = +66,7 % environ : la production conforme par heure augmente d’environ deux tiers. En mars, les plans fournis à l’avance peuvent réduire le temps de préparation. En avril, la formation améliore les compétences et peut faciliter les réglages. Cet indicateur mesure uniquement la productivité du travail, et non la productivité globale des facteurs (PGF) ; on ne peut pas isoler avec certitude l’effet de chaque changement.",
           "criteria": [
             {
               "id": "Q2a",
@@ -750,7 +750,7 @@ const Neo10={
             "D3"
           ],
           "prompt": "Calculez la productivité horaire de X et Y puis le gain de productivité en passant de X à Y. Vérifiez pour chacune le respect de la commande et du budget en chiffrant les écarts.",
-          "answer": "X : 160/40 = 4 pots/h ; Y : 192/32 = 6 pots/h ; (6−4)/4 ×100 = +50 %. X : manque 180−160=20 pots, réserve 840−760=80 € ; Y : 192−180=12 pots de capacité excédentaire, réserve 840−830=10 €. Les deux respectent le budget partiel et le stock de 200 ; seule Y permet la livraison.",
+          "answer": "L’organisation X produit 160 ÷ 40 = 4 pots conformes par heure-personne ; Y en produit 192 ÷ 32 = 6. Le gain en passant de X à Y atteint (6 − 4) ÷ 4 × 100 = +50 % : Y permet donc de produire 50 % de pots conformes supplémentaires par heure. X manque de 180 − 160 = 20 pots et dispose d’une réserve de 840 − 760 = 80 €. Y dépasse la commande de 192 − 180 = 12 pots et conserve 840 − 830 = 10 €. Les deux respectent le budget partiel et le stock de matières permettant de fabriquer au maximum 200 pots, mais seule Y permet de satisfaire la commande.",
           "criteria": [
             {
               "id": "Q3a",
@@ -881,7 +881,7 @@ const Neo10={
             "D3"
           ],
           "prompt": "En mobilisant les documents et vos résultats, recommandez l’organisation X ou Y pour la commande donnée. Justifiez et nuancez votre choix au moyen de la méthode AEI.",
-          "answer": "Affirmer : il faut retenir Y pour cette commande, car elle associe mieux les facteurs sous les contraintes données. Expliquer : le moule différent constitue un moyen technique ; la formation développe le capital humain, notamment pour le réglage et le contrôle. Leur complémentarité peut améliorer l'efficacité ; le nombre d'heures inférieur et le recours à un équipement différent illustrent une substitution partielle du travail. Illustrer : 6 au lieu de 4 pots/h ; Y fournit 192 pots possibles pour 180 requis, avec 10 € d'enveloppe restante (830 contre 840) alors que X ne fournit que 160. Y coûte 70 € de plus sur le périmètre indiqué ; sans données complètes, on ne conclut ni au bénéfice ni à une supériorité pour toutes les commandes.",
+          "answer": "Je recommande Y pour cette commande de 180 pots. Le moule différent, associé à des opérateurs formés, peut améliorer les réglages, le façonnage et la conformité : les facteurs se complètent. La réduction des heures associée à un équipement différent est également compatible avec une substitution partielle du travail par le capital. Y permet de produire 192 pots contre 160 avec X, à raison de 6 contre 4 pots par heure, tout en restant sous le plafond de 840 €. Le coût partiel de Y est supérieur de 70 € ; on ne connaît ni le coût complet ni le bénéfice. Cette recommandation vaut donc pour les contraintes de la commande étudiée.",
           "criteria": [
             {
               "id": "Q4a",
@@ -1674,7 +1674,7 @@ const Neo10={
             "d1"
           ],
           "prompt": "Définis la valeur ajoutée brute et distingue-la du montant des ventes. Explique pourquoi on ne peut pas additionner directement les ventes de la chaîne locale pour mesurer la richesse créée.",
-          "answer": "La VA brute correspond à la production au prix de base moins les consommations intermédiaires. Le montant des ventes inclut la valeur des intrants ; dans le cas sans stock, les ventes représentent la production, mais pas la richesse nouvelle. Les pommes vendues aux Presses sont incorporées au jus : additionner 160 et 300 compte deux fois leur valeur. Il faut retrancher les CI.",
+          "answer": "La valeur ajoutée (VA) brute est la richesse nouvelle créée par un producteur : on la calcule en retranchant les consommations intermédiaires (CI) de la valeur de la production au prix de base. Dans ce dossier sans variation de stock, les ventes représentent la production, mais elles incluent la valeur des intrants achetés. Les pommes des Trois Vergers sont intégrées au jus des Presses : additionner 160 et 300 milliers d’euros compterait deux fois leur valeur. Il faut donc additionner les valeurs ajoutées.",
           "criteria": [
             {
               "id": "e01a",
@@ -1768,7 +1768,7 @@ const Neo10={
             "d3"
           ],
           "prompt": "À partir du graphique du document 3, relève les taux de croissance français de 2022 et 2024. Calcule leur écart en points de pourcentage. Explique pourquoi cet écart ne signifie pas que le PIB a baissé en 2024. Identifie la mesure permettant de neutraliser les variations de prix.",
-          "answer": "2022 : +2,7 % ; 2024 : +1,5 %. Écart 2024−2022 = −1,2 point de pourcentage. Le PIB continue d'augmenter, car 1,5 % est positif : la croissance est moins rapide en 2024 qu’en 2022. Le PIB en volume neutralise l'effet des prix.",
+          "answer": "Le taux de croissance français est de +2,7 % en 2022 et de +1,5 % en 2024. L’écart est de 1,5 − 2,7 = −1,2 point de pourcentage. Le produit intérieur brut (PIB) continue donc d’augmenter en 2024 par rapport à 2023, mais moins vite qu’en 2022. Le PIB en volume neutralise les variations de prix pour mesurer la production réelle.",
           "criteria": [
             {
               "id": "e02a",
@@ -1889,7 +1889,7 @@ const Neo10={
             "d2"
           ],
           "prompt": "À partir des documents 1 et 2, calcule la VA des Trois Vergers et des Presses, puis la valeur de production et la VA du centre public. Calcule la VA totale et le PIB de Val-des-Sources. Présente les calculs avec leurs unités. Explique pourquoi le centre public contribue au PIB.",
-          "answer": "Trois Vergers : 160−40=120 k€. Presses : 300−200=100 k€. Production du centre : 18+80+12+0=110 k€. VA centre : 110−18=92 k€. VA totale : 120+100+92=312 k€. PIB : 312+16−6=322 k€. Le centre produit un service non marchand ; sa production gratuite est évaluée aux coûts et sa valeur ajoutée est intégrée à la richesse intérieure.",
+          "answer": "Les Trois Vergers dégagent une valeur ajoutée (VA) de 160 − 40 = 120 milliers d’euros (k€) et les Presses de 300 − 200 = 100 k€. Le centre public fournit un service gratuit dont la production est évaluée aux coûts : 18 + 80 + 12 + 0 = 110 k€. Sa VA est de 110 − 18 = 92 k€. La VA totale atteint 120 + 100 + 92 = 312 k€. En ajoutant les impôts sur les produits et en retranchant les subventions sur les produits, le produit intérieur brut (PIB) s’élève à 312 + 16 − 6 = 322 k€. Le centre contribue au PIB même si son service est non marchand, car il crée de la valeur ajoutée.",
           "criteria": [
             {
               "id": "e03a",
@@ -2078,7 +2078,7 @@ const Neo10={
             "d4"
           ],
           "prompt": "Le journaliste propose ce titre : « En 2025, la baisse du pouvoir d’achat français s’explique par une baisse de la production ». À l’aide de la méthode AEI et des documents 3 et 4, rédige une note qui examine la validité de ce titre. Mobilise deux données de 2025 puis indique une dimension de l’IDH qui permettrait de compléter l’analyse des conditions de vie.",
-          "answer": "Affirmer : le titre confond deux évolutions et attribue une cause contredite par les données. Expliquer : le PIB en volume mesure la production réelle ; le pouvoir d’achat du revenu disponible brut par UC tient compte notamment des revenus, des prix à la consommation et de la composition des ménages. Une variation du PIB n’indique pas comment chacun bénéficie de la production. L’IDH ajoute par exemple la santé mesurée par l’espérance de vie, ou l’éducation mesurée par la scolarité ; ces indicateurs ne rendent pas intégralement compte des inégalités. Illustrer : en France, en 2025, le PIB réel progresse de 0,8 % alors que le pouvoir d’achat par UC recule de 0,7 %, selon l'Insee. Ces données invalident l’affirmation d’une baisse de production ; elles ne suffisent pas à déterminer la cause de la baisse de pouvoir d’achat ni les situations de chaque ménage.",
+          "answer": "Le titre est inexact : il attribue le recul du pouvoir d’achat à une baisse de production qui n’a pas eu lieu. Le produit intérieur brut (PIB) en volume mesure la richesse produite sur le territoire en neutralisant les prix ; le pouvoir d’achat du revenu disponible brut par unité de consommation dépend notamment des revenus, des prix à la consommation et de la composition des ménages. Selon l’Institut national de la statistique et des études économiques (Insee), en 2025 le PIB en volume augmente de 0,8 % tandis que ce pouvoir d’achat diminue de 0,7 %. Ces données contredisent le titre, mais ne permettent ni d’établir la cause exacte de la baisse du pouvoir d’achat ni de décrire chaque ménage. L’indice de développement humain (IDH) complète l’analyse, par exemple grâce à sa dimension santé, mesurée par l’espérance de vie.",
           "criteria": [
             {
               "id": "e04a",
@@ -2889,7 +2889,7 @@ const Neo10={
             "D3"
           ],
           "prompt": "Distinguez le revenu du travail, le revenu du patrimoine et le revenu mixte en associant chacun à un exemple précis du document 3.",
-          "answer": "Revenu du travail : rémunération d’une activité salariée, foyer A avec 1 300 €. Revenu du patrimoine : rémunération d’un actif, foyer B avec 150 € de placement ou foyer C avec 300 € de loyer reçu. Revenu mixte : solde indissociable du travail de l’entrepreneur individuel et de son activité entrepreneuriale, foyer C avec 2 800 €.",
+          "answer": "Le revenu du travail rémunère une activité salariée, comme le salaire de 1 300 € du foyer A. Le revenu du patrimoine provient d’un actif détenu, comme les 150 € de placement du foyer B ou les 300 € de loyer du foyer C. Le revenu mixte de l’entrepreneur individuel associe la rémunération de son travail et celle de son activité ou du capital engagé, sans les séparer : le foyer C reçoit ainsi 2 800 € de son activité indépendante.",
           "criteria": [
             {
               "id": "Q1a",
@@ -2984,7 +2984,7 @@ const Neo10={
             "D2"
           ],
           "prompt": "À partir du document 1, calculez la part des rémunérations et celle de l’EBE dans la VA des sociétés financières en 2025. En utilisant le document 2, calculez la VA, l’EBE puis la part des rémunérations de Répare & Roule. Comparez les parts de rémunération obtenues et expliquez pourquoi l’EBE n’est pas un montant de dividendes.",
-          "answer": "D1 : rémunérations 75,7 / 112,6 × 100 = 67,23 % ≈ 67,2 % ; EBE 26,9 / 112,6 × 100 = 23,89 % ≈ 23,9 %. D2 : VA 214−64=150 k€ ; EBE 150−96−6=48 k€ ; part rémunérations 96/150 × 100=64 %. La part des rémunérations du secteur financier est supérieure de 3,2 points environ à celle de la société fictive. Les deux proportions ont chacune leur propre dénominateur et n’autorisent pas de généralisation à toutes les entreprises ou de comparaison de salaire individuel. L’EBE est un solde avant d’autres charges et décisions de distribution ; ce n’est ni le bénéfice net ni le montant des dividendes.",
+          "answer": "Dans les sociétés financières, la part des rémunérations dans la valeur ajoutée (VA) est de 75,7 ÷ 112,6 × 100 ≈ 67,2 %, et celle de l’excédent brut d’exploitation (EBE) de 26,9 ÷ 112,6 × 100 ≈ 23,9 %. Chez Répare & Roule, la VA atteint 214 − 64 = 150 milliers d’euros (k€), et l’EBE 150 − 96 − 6 = 48 k€. La part des rémunérations est de 96 ÷ 150 × 100 = 64 %. La part des rémunérations est donc supérieure d’environ 3,2 points de pourcentage dans le secteur financier, chaque part étant rapportée à la VA de son propre périmètre. Cette comparaison ne permet pas de généraliser aux entreprises ni de comparer les salaires individuels. L’EBE est un solde d’exploitation avant notamment les amortissements et d’autres charges : ce n’est ni le bénéfice net ni le montant des dividendes, qui dépendent d’un résultat distribuable et d’une décision de distribution.",
           "criteria": [
             {
               "id": "Q2a",
@@ -3116,7 +3116,7 @@ const Neo10={
             "D3"
           ],
           "prompt": "Calculez le revenu primaire et le revenu disponible de chacun des trois foyers. Identifiez dans les deux cas le foyer aux revenus les plus faibles et comparez l’écart entre les montants extrêmes avant et après redistribution.",
-          "answer": "A : primaire 1 300 € ; disponible 1 300−130+520=1 690 €. B : primaire 1 500+150=1 650 € ; disponible 1 650−330+20=1 340 €. C : primaire 2 800+300=3 100 € ; disponible 3 100−760=2 340 €. Avant : A a le montant le plus faible (1 300 €), C le plus élevé (3 100 €), écart 1 800 €. Après : B a le montant le plus faible (1 340 €), C le plus élevé (2 340 €), écart 1 000 €. L’écart diminue de 800 €, le foyer le moins doté change. Les montants ne permettent pas de classer les niveaux de vie.",
+          "answer": "Le revenu primaire de A est de 1 300 €, celui de B de 1 500 + 150 = 1 650 €, et celui de C de 2 800 + 300 = 3 100 €. Le revenu disponible s’obtient en retranchant les impôts et cotisations des revenus primaires puis en ajoutant les prestations en espèces. Il atteint 1 300 − 130 + 520 = 1 690 € pour A, 1 650 − 330 + 20 = 1 340 € pour B et 3 100 − 760 = 2 340 € pour C. Avant redistribution, A a le revenu minimal et l’écart avec C est de 3 100 − 1 300 = 1 800 €. Après redistribution, B a le revenu minimal et l’écart avec C est de 2 340 − 1 340 = 1 000 €. L’écart des montants mensuels diminue de 800 €, sans que ces données permettent de comparer les niveaux de vie.",
           "criteria": [
             {
               "id": "Q3a",
@@ -3266,7 +3266,7 @@ const Neo10={
             "D3"
           ],
           "prompt": "En mobilisant les documents 2 et 3 et vos connaissances, montrez pourquoi la répartition initiale des revenus et la redistribution correspondent à deux étapes distinctes. Appuyez votre explication sur un résultat chiffré de chacun des deux documents et formulez une limite de la comparaison des foyers.",
-          "answer": "A : La répartition initiale et la redistribution sont deux étapes distinctes : l’activité économique produit de la richesse distribuée en revenus primaires, puis les prélèvements et transferts modifient les ressources des ménages. E : Dans les sociétés, les rémunérations salariées et l’EBE constituent des éléments du partage de la VA. Les ménages reçoivent des revenus du travail, du patrimoine ou de l’activité indépendante, tandis que les administrations prélèvent des impôts/cotisations et versent des prestations. I : D2 : sur 150 k€ de VA, les rémunérations représentent 96 k€, soit 64 % ; D3 : le foyer A passe de 1 300 € primaires à 1 690 € disponibles ; après redistribution B est le foyer au montant le plus faible, et l’écart entre extrêmes passe de 1 800 à 1 000 €. Ces trois exemples fictifs ne mesurent pas les inégalités nationales et l’absence de composition des foyers empêche de classer les niveaux de vie. Tout choix chiffré équivalent tiré des deux documents est accepté.",
+          "answer": "La répartition initiale et la redistribution sont deux étapes distinctes. La richesse créée est d’abord répartie : rémunérations des salariés et excédent brut d’exploitation (EBE) sont notamment des éléments du partage de la valeur ajoutée (VA). Les ménages reçoivent des revenus primaires du travail, du patrimoine ou de l’activité indépendante ; ils ne reçoivent pas automatiquement l’EBE sous forme de dividendes. Ensuite, les administrations prélèvent des impôts et cotisations et versent des prestations, ce qui modifie les revenus disponibles. Répare & Roule consacre 96 000 € sur 150 000 € de VA aux rémunérations, soit 64 %. Après redistribution, le foyer A passe de 1 300 € à 1 690 € par mois et l’écart des revenus extrêmes passe de 1 800 € à 1 000 €. Les trois foyers fictifs ne représentent pas les inégalités nationales ; sans leur composition, on ne peut pas comparer leurs niveaux de vie.",
           "criteria": [
             {
               "id": "Q4a",

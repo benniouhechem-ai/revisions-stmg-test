@@ -63,3 +63,6 @@
   .manual11 aside img {float:right;margin-inline-start:1rem;width:110px}
   .manual11 aside {display:flow-root}
 }
+
+.manual11 .atlas9 .a9-card h3 {color:#fff}
+.e5-home-deck > .e5-brief:only-child {grid-column:1/-1}

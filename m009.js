@@ -561,7 +561,7 @@
       '<div class="dz-cadre"><div class="dz-fenetre" data-zone="atelier"><div class="dz-chargement" role="status">Ouverture de l’atelier…</div></div><aside class="dz-panneau" data-panneau hidden></aside></div>'+
       '<div data-directeur></div><div data-confirme></div><div class="dz-commandes" data-zone="lancer" data-commandes></div>'+
       '<div data-bilan></div><div data-carnet></div>'+
-      '<section class="dz-carte" data-rapport><h2>Mon rapport à la direction</h2><label>Compare deux de tes organisations et justifie celle que tu retiens<textarea rows="3" maxlength="1800" data-note>'+esc(hote.note)+'</textarea></label>'+
+      '<section class="dz-carte">'+
       '<button data-a="terminer">Terminer la simulation</button><p role="status" data-check></p></section></div>';
     const dz=root.querySelector('.dz'), $=q=>dz.querySelector(q), fenetre=$('.dz-fenetre');
     const verrou=()=>!!lancement;
@@ -856,7 +856,7 @@
     dz.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b&&!b.disabled) agir(b);});
     dz.addEventListener('keydown',e=>{if(e.key==='Escape'){if(choisi||zone){choisi=null;zone=null;afficher();}else if(immersif){immersif=false;afficher();}}});
     dz.addEventListener('change',e=>{if(e.target.dataset.comparer!==undefined){comparer[+e.target.dataset.comparer]=+e.target.value;$('[data-carnet]').innerHTML=carnet();$('[data-comparer="'+e.target.dataset.comparer+'"]').focus({preventScroll:true});}});
-    dz.addEventListener('input',e=>{if(e.target.matches('[data-note]')) hote.noter(e.target.value);});
+
     let taille='';
     new ResizeObserver(()=>{const t=fenetre.clientWidth+'x'+fenetre.clientHeight;if(t!==taille){taille=t;cadrer(false);}}).observe(fenetre);
     afficher();
@@ -905,7 +905,7 @@ const Workshops=(()=>{
     return '<p>Simulation · Données fictives</p><div class="m9layout"><aside><div class="m9scene"><img src="m009/'+a.scene+'" alt="'+esc(a.alt)+'">'+
       a.zones.map((z,i)=>zone(z,i,true)).join('')+'</div><div class="m9zones">'+a.zones.map((z,i)=>zone(z,i,false)).join('')+'</div>'+
       '<h2>Missions</h2>'+d.immersion.missions.map((m,i)=>'<details><summary>'+(i+1)+' · '+esc(m.goal)+'</summary>'+m.rules.map(t=>'<p>'+esc(t)+'</p>').join('')+'</details>').join('')+'</aside>'+
-      '<section class="workshop w'+n+'"><div data-body></div><label>Ma justification<textarea maxlength="1800" data-field="note">'+esc(load(n).note)+'</textarea></label>'+
+      '<section class="workshop w'+n+'"><div data-body></div>'+
       '<button data-finish>Terminer les missions</button><p role="status" data-check></p><small role="status" data-storage></small></section></div>';
   }
   // Une vérification à vide ne constitue pas un bilan.
@@ -936,7 +936,7 @@ const Workshops=(()=>{
       if(!s.checked||!M009.households.every((rows,i)=>s['income'+i]&&rows.every((_,j)=>s['h'+i+j]))) return 'Classe les flux et compare les trois revenus.';
       if(!s.denom) return 'Compare les deux graphiques officiels et choisis le dénominateur.';
     }
-    return hasTrace(s.note)?'':'Justifie ta comparaison par écrit (deux mots distincts et huit lettres ou chiffres minimum).';
+    return '';
   }
   const panel=(name,body)=>'<section><h2>'+name+'</h2>'+body+'</section>';
   const bar=(value,max)=>'<meter min="0" max="'+max+'" value="'+value+'" aria-label="'+fmt(value)+' sur '+fmt(max)+'"></meter>';
@@ -1029,8 +1029,10 @@ const Workshops=(()=>{
       // Les anciens essais (runs, note) sont conservés ; le jeu enregistre sous s.d2.
       window.DZ.ui.monter(root.querySelector('[data-dz]'),{
         saved:s.d2,bilan:complete,persist:jeu=>{s.d2=jeu;save4();},
-        note:s.note,noter:texte=>{s.note=texte;save4();},
-        terminer:()=>{const message=remaining(4,s);if(!message) complete();return message||'Missions réalisées · Résultat indépendant de la progression.';}
+        terminer:()=>{
+          const conseil=remaining(4,s);
+          return conseil?'Pour aller plus loin · '+conseil:'Missions réalisées · Consulte ton bilan de production.';
+        }
       });
       function save4(){
         const info=root.querySelector('[data-sauvegarde]');
@@ -1061,7 +1063,7 @@ const Workshops=(()=>{
       const el=event.target,k=el.dataset.field;
       if(!k) return;
       s[k]=el.type==='checkbox'?el.checked:el.value;
-      if(k!=='note'&&!['price','unit','initial','next','denom','idh'].includes(k)){
+      if(!['price','unit','initial','next','denom','idh'].includes(k)){
         delete s.checked;
         const result=body.querySelector('[data-result]');
         if(result) result.textContent='';

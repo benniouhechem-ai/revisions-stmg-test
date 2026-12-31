@@ -108,7 +108,7 @@ const STMG = (() => {
     }
   };
   function illustration(n){
-    const art=artwork[n] || (Lessons009[n] && {src:'m009/'+Lessons009[n].art.scene,alt:Lessons009[n].art.alt});
+    const art=artwork[n] || (Lessons009[n] && {src:n>=7?Atlas9[n].photo:'m009/'+Lessons009[n].art.scene,alt:Lessons009[n].art.alt});
     return art?'<img class="st-art" src="'+art.src+'" alt="'+art.alt+'">':'';
   }
   function capsule(n){
@@ -122,7 +122,7 @@ const STMG = (() => {
   function cards(group) {
     const [,numbers] = groups[group];
     return back('economy','Économie')+title(themeName(group))+'<div class="st-grid chapters">'+numbers.map(n =>
-      '<button data-v51-open="'+n+'" '+(n>6?'disabled':'')+'>'+illustration(n)+'<small>Chapitre '+n+' · '+status(n<=6)+'</small><b>'+
+      '<button data-v51-open="'+n+'" '+(n>8?'disabled':'')+'>'+illustration(n)+'<small>Chapitre '+n+' · '+status(n<=8)+'</small><b>'+
       catalog[n-1].title+'</b>'+gauge([n])+'</button>').join('')+'</div>';
   }
 
@@ -138,16 +138,16 @@ const STMG = (() => {
     if (view === 'economy') return back('premiere','Première STMG')+title('Économie')+gauge(catalog.map(c=>c.number))+
       '<div class="st-grid">'+Object.entries(groups).map(([id,[,nums,file,alt]]) =>
         '<button data-group="'+id+'"><img class="st-art" src="atlas/m008/'+file+'" alt="'+alt+'"><b>'+themeName(id)+'</b><small>Chapitres '+
-        nums[0]+' à '+nums.at(-1)+(id==='bases'?' · Accessible':id==='revenus'?' · Accessible':'')+'</small>'+gauge(nums)+'</button>').join('')+'</div>';
+        nums[0]+' à '+nums.at(-1)+(id==='bases'?' · Accessible':['revenus','financement'].includes(id)?' · Accessible':'')+'</small>'+gauge(nums)+'</button>').join('')+'</div>';
     if (view === 'chapters') return cards(Object.hasOwn(groups,route.group)?route.group:'bases');
     if (view === 'avatar') return back('home','Explorer')+title('Mon avatar')+
-      '<section class="st-panel"><div data-avatar="premiere-eco" aria-hidden="true">♙</div><b>Économie · Première STMG</b><p>Équipements acquis · '+([1,2,3,4,5,6].map(n=>STMGProgress.read(n).award?.item).filter(Boolean).join(', ')||'Aucun')+'</p></section>';
+      '<section class="st-panel"><div data-avatar="premiere-eco" aria-hidden="true">♙</div><b>Économie · Première STMG</b><p>Équipements acquis · '+([1,2,3,4,5,6,7,8].map(n=>STMGProgress.read(n).award?.item).filter(Boolean).join(', ')||'Aucun')+'</p></section>';
     const session = EV51Route.session();
-    const priorities = [1,3,4,5,6].map(n => {
+    const priorities = [1,3,4,5,6,7,8].map(n => {
       const count = STMGProgress.read(n).review;
       return count ? '<p>Chapitre '+n+' · Cartes que tu as marquées à revoir ('+count+')</p>' : '';
     }).join('');
-    return back('home','Explorer')+title('Mon espace')+'<section class="st-panel st-space"><h2>Économie · Première</h2>'+gauge([1,2,3,4,5,6])+
+    return back('home','Explorer')+title('Mon espace')+'<section class="st-panel st-space"><h2>Économie · Première</h2>'+gauge([1,2,3,4,5,6,7,8])+
       '<p>Tes résultats restent sur cet appareil. Ils ne sont pas synchronisés entre appareils.</p>'+priorities+
       (session?'<button data-v51-resume>Reprendre · Chapitre '+session.chapter+' · '+EV51Route.label(session)+'</button>':'')+
       '<div class="st-passports">'+catalog.map(c=>capsule(c.number)).join('')+'</div>'+

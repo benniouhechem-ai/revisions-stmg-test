@@ -3,7 +3,7 @@ const STMGProgress = (() => {
   const equipment = [null,'Chemise','Pantalon','Chaussures','Ceinture','Veste de costume',
     'Montre','Lunettes','Carnet de notes','Smartphone','Tablette numérique','Mallette professionnelle'];
   const common = ['comprendre','retenir','memoriser','tester','raisonner','evaluer'];
-  const modules = {1:[...common,'fabrique'],2:['cours','memoriser','tester','dossier'],3:[...common,'circuit']};
+  const modules = {7:common,8:common,1:[...common,'fabrique'],2:['cours','memoriser','tester','dossier'],3:[...common,'circuit']};
   for(const n of [4,5,6]) modules[n]=[...common,'immersion'];
   const key = n => 'stmg-modules-v2-eco-'+n;
   const object = x => x && typeof x==='object' && !Array.isArray(x);
@@ -107,6 +107,6 @@ const STMGProgress = (() => {
     button.onclick=()=>update(sync(n,true,id));
     root.append(button);
   }
-  [1,2,3,4,5,6].forEach(read);
+  [1,2,3,4,5,6,7,8].forEach(read);
   return Object.freeze({version:2,read,eligible,aggregate,confirmReading,record:n=>sync(n,true)});
 })();

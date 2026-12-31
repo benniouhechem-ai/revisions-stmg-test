@@ -116,10 +116,10 @@ const Lecteur14 = (() => {
     if(b)b.onclick=()=>ouvrir(titres[n],Array.from({length:5},(_,i)=>bd+'/planche-0'+(i+1)+'.webp'),bd+'.pdf');
     const p=host.querySelector('[data-mind]');
     if(p){
-      p.innerHTML=`<button class="fiche14"><img src="${fiche}.webp" alt="Synthèse du chapitre ${n}">Agrandir la synthèse</button>
+      p.innerHTML=`<button class="fiche14"><img src="${fiche}.webp" alt="${Atlas9[n].summary||'Synthèse du chapitre '+n}">Agrandir la synthèse</button>
         <a class="evc01p-link" href="${fiche}.pdf" target="_blank" rel="noopener">Imprimer · PDF A4 paysage ↗</a>
         <button data-nine="comprendre" class="evc01p-link">Lire le cours en texte</button>`;
-      p.querySelector('.fiche14').onclick=()=>ouvrir('Synthèse · '+c,[fiche+'-HD.png'],fiche+'.pdf');
+      p.querySelector('.fiche14').onclick=()=>ouvrir('Synthèse · '+c,[fiche+(n>=7?'.webp':'-HD.png')],fiche+'.pdf');
     }
   }
   return {bind,ouvrir,titres};
