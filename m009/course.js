@@ -1,11 +1,13 @@
 const Course9=(()=>{
+  const numberOf=n=>String(n).padStart(2,'0');
+  const simulated=n=>[4,5,6].includes(n);
   const labels={home:'Parcours',comprendre:'Comprendre',retenir:'Retenir',memoriser:'Mémoriser',tester:'Tester',immersion:'Immersion',raisonner:'Raisonner',evaluer:'Évaluer',passport:'Passeport'};
   const modules=Object.keys(labels).slice(1,-1);
   const key=n=>'eduvision-course-v1-'+n;
   const html=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
   const fmt=x=>Number(x).toLocaleString('fr-FR');
   const btn=(id,text,disabled=false)=>`<button class="${part==='passport'?'evp-go':part==='evaluer'?'evas-btn':part==='retenir'?'evc01p-link':''}" data-nine="${id}" ${disabled?'disabled':''}>${text}</button>`;
-  const pdf=(n,k)=>`<a class="evas-btn" href="m009/C0${n}_${k}.pdf" target="_blank" rel="noopener">${k==='Corrige'?'Corrigé':k} · PDF ↗</a>`;
+  const pdf=(n,k)=>`<a class="evas-btn" href="m009/C${numberOf(n)}_${k}.pdf" target="_blank" rel="noopener">${k==='Corrige'?'Corrigé':k} · PDF ↗</a>`;
   const block=(title,body)=>`<section class="m9box ${part==='comprendre'?'evc01p-panel':part==='passport'?'evp-card':part==='evaluer'?'evas-card':''}"><h2>${title}</h2>${body}</section>`;
   const shuf=xs=>{
     const a=xs.slice();
@@ -30,6 +32,12 @@ const Course9=(()=>{
           contentVersion,cards:{...row.cards},summary:row.summary,missionDone:row.missionDone,
           previous:Object.keys(row).length?row:undefined
         };
+        if(n===2&&!row.contentVersion){
+          const old=legacy2();
+          Lessons009[2].memoriser.slice(0,6).forEach((card,i)=>{
+            if(old.cards?.[i]===true) current.cards[card.id]='seen';
+          });
+        }
         states.set(n,{...blank(),...current});
       }catch{states.set(n,{...blank(),broken:true});}
     }
@@ -88,13 +96,31 @@ const Course9=(()=>{
   }
   function open(n,k){
     if(!Object.hasOwn(Lessons009,n)) return;
-    part=!(n>=7&&k==='immersion')&&Object.hasOwn(labels,k)?k:'home';
+    part=!(!simulated(n)&&k==='immersion')&&Object.hasOwn(labels,k)?k:'home';
     if(part!=='passport') EV51Route.record9(n,part);
     STMG.navigate('workshop',n);
   }
   function chart(v){
     const max=Math.max(...v.rows.map(r=>Number(r[1])));
     return `<figure><figcaption>${html(v.title)}</figcaption><table><thead><tr>${v.headers.map(h=>'<th>'+html(h)+'</th>').join('')}</tr></thead><tbody>${v.rows.map(r=>'<tr>'+r.map((x,j)=>`<td>${typeof x==='number'?fmt(x):html(x)}${j===1&&v.kind==='bar'?`<meter min="0" max="${max}" value="${x}"></meter>`:''}</td>`).join('')+'</tr>').join('')}</tbody></table><small>${html(v.note)}</small></figure>`;
+  }
+  function legacy2(){
+    try{return JSON.parse(localStorage.getItem(KEY))?.['eco-2']||{};}
+    catch{return {};}
+  }
+  function archive2(){
+    const old=legacy2(),ch=chapterById('eco-2');
+    const series=(key,label)=>{
+      const rows=ch[key].map(([prompt,options,answer],i)=>{
+        const value=old[key]?.[i];
+        return Number.isInteger(value)&&options[value]!==undefined?
+          '<p>'+html(prompt)+' · '+html(options[value])+(value===answer?' ✓':' · Réponse attendue : '+html(options[answer]))+'</p>':'';
+      });
+      return '<h3>'+label+'</h3>'+ (rows.join('')||'<p>Aucune réponse.</p>');
+    };
+    return '<details><summary>Ancien parcours · résultats conservés séparément</summary>'+
+      series('qcm','QCM')+series('vf','Vrai ou faux')+
+      '<button data-nine="plume">Revoir le dossier Atelier Plume sur 10</button></details>';
   }
   function history(n,s){
     const old=s.previous;
@@ -117,11 +143,11 @@ const Course9=(()=>{
     const ui=EVChapterLayout;
     const read=d.comprendre.filter(l=>hasRead(s,l,Legacy009[n]?.comprendre)).length;
     if(!pass)return ui.landing({
-      number:'0'+n,title:html(d.title),intro:Neo10[n].home.introduction,
+      number:numberOf(n),title:html(d.title),intro:Neo10[n].home.introduction,
       start:ui.btn(read?'Reprendre le cours':'Commencer le chapitre','comprendre',null,'e5-button e5-primary'),
       bac:!Lecteur14.titres[n]?'':`<button data-bd14>Découvrir en BD · ${Lecteur14.titres[n]}</button>`,
       meter:read+' / '+d.comprendre.length+' ensembles lus · sur cet appareil',
-      photo:Atlas9[n].photo,alt:Neo10[n].home.heroAlt,simulation:Neo10[n].home.simulation?.title,
+      photo:Atlas9[n].photo,alt:Neo10[n].home.heroAlt||'',simulation:Neo10[n].home.simulation?.title,
       invitation:'Choisis une mission, observe les effets de tes décisions et ajuste tes choix.',
       goal:d.retenir.title,goals:Neo10[n].home.cap.map(c=>c.text),
       notes:['Étudier les notions du chapitre','Relier les notions clés',...ui.captions.slice(2)],
@@ -140,7 +166,7 @@ const Course9=(()=>{
       raisonner:['production comparée','Sans note automatique'],immersion:['simulation réalisée',d.concept],
       evaluer:['questions renseignées','Points autoattribués']
     };
-    const list='<div class="evp-cards">'+['comprendre','retenir','memoriser','tester','raisonner','immersion','evaluer'].filter(k=>n<7||k!=='immersion').map((k,i)=>{
+    const list='<div class="evp-cards">'+['comprendre','retenir','memoriser','tester','raisonner','immersion','evaluer'].filter(k=>simulated(n)||k!=='immersion').map((k,i)=>{
       const done=p.completed?.includes(k),[v,max]=counts[k]||[0,1];
       return ui.passportCard(k==='immersion'?'simulation':k,i,k==='immersion'?'Simuler':labels[k],
         done?max:v,max,(done?max:v)+' / '+max+' '+metadata[k][0],metadata[k][1],done,v>0);
@@ -170,7 +196,8 @@ const Course9=(()=>{
     }).join('');
     const groups=ui.passportGroup('notion','Mes connaissances',rows(d.notions,'notion'))+
       ui.passportGroup('capacite','Mes capacités',rows(d.capacites,'capacite'));
-    return ui.passportHeader('0'+n,d.title,last?.total)+`<section class="evp-card" data-passport9>
+    return ui.passportHeader(numberOf(n),d.title,last?.total)+`<section class="evp-card" data-passport9>
+      ${n===2?archive2():''}
       <h2>Mon parcours dans le chapitre</h2>${list}
       <details class="evp-history"><summary>Historique des résultats</summary>
       ${d.comprendre.filter(l=>s.games[l.id]!=null).map(l=>`<details><summary>Version précédente · ${html(l.title)}</summary><p>${html(l.jeu.prompt)}</p><p>Ma réponse · ${html(l.jeu.options[s.games[l.id]])}</p></details>`).join('')}
@@ -220,7 +247,7 @@ const Course9=(()=>{
   function lesson(host,n,d,s){
     const {mount}=EVC01Prod002;
     const units=Neo11[n];
-    const course={number:'0'+n,title:html(d.title),question:html(d.question),
+    const course={number:numberOf(n),title:html(d.title),question:html(d.question),
       intro:units.map(l=>[l.id,html(l.label),html(l.objective),html(l.title)]),
       views:Object.fromEntries(units.map((l,i)=>[l.id,()=>{
         const v=l.video;
@@ -230,7 +257,7 @@ const Course9=(()=>{
           <p>${html(v.usage)}</p><small>${html(v.connexion)}</small></aside>`:'';
         const sources=l.sources?`<details><summary>Sources du chapitre</summary>${l.sources.replaceAll('<a ', '<a target="_blank" rel="noopener" ')}</details>`:'';
         const art=(n===4&&i===2)||(n===5&&i===3)?'':Atlas9[n].lessons[i];
-        return `<article class="manual11"><a href="m014/cours/C0${n}-cours.pdf" download>Télécharger le cours (PDF)</a>${contenu14(l.html,art)}${video}${sources}</article>`;
+        return `<article class="manual11"><a href="m014/cours/C${numberOf(n)}-cours.pdf" download>Télécharger le cours (PDF)</a>${contenu14(l.html,art)}${video}${sources}</article>`;
       }]))};
     mount(host,{course,initial:units[s.lesson||0]?.id,
       completed:units.filter(l=>hasRead(s,d.comprendre.find(u=>u.id===l.id),Legacy009[n]?.comprendre)).map(l=>l.id),
@@ -240,7 +267,7 @@ const Course9=(()=>{
   }
   function practice(n,d,s,kind){
     const cards=kind==='memoriser';
-    const head=EVPractice.practiceHeader({practiceConfig:{chapitre:'0'+n}},cards,labels[kind],d.title,cards?'Cartes recto-verso':'Quiz · QCM');
+    const head=EVPractice.practiceHeader({practiceConfig:{chapitre:numberOf(n)}},cards,labels[kind],d.title,cards?'Cartes recto-verso':'Quiz · QCM');
     return `<div class="ep-root">${head}${cards?deckView(d,s):quiz(d,s)}</div>`;
   }
   function cardMeter(d,s,deck,i){
@@ -312,14 +339,14 @@ const Course9=(()=>{
       if(x.correcting) return block('Comparer et s’autoévaluer',pdf(n,'Corrige')+rubric(d,x,false)+btn('submit','Enregistrer mon bilan',!graded(e,x)));
       const pack={...Neo10[n].evaluer,tag:'Devoir de chapitre · Économie',photo:Atlas9[n].photoExam,alt:e.title,
         originNote:'Les sources sont précisées dans les documents.', items:Neo10[n].evaluer.items.map(q=>({...q,title:'Documents · '+q.group,group:q.group.split(',').pop().trim()})),separateQuestions:false};
-      const intro=EVAssessment.assessmentIntro(pack,e.total,'<p class="evas-duration-note">'+html(pack.durationNote)+'</p>','m009/C0'+n+'_Sujet.webp',{},
-        EVAssessment.assessmentActions('sujet',{sujet:'m009/C0'+n+'_Sujet.pdf'},!!x.started,false)+
+      const intro=EVAssessment.assessmentIntro(pack,e.total,'<p class="evas-duration-note">'+html(pack.durationNote)+'</p>','m009/C'+numberOf(n)+'_Sujet.webp',{},
+        EVAssessment.assessmentActions('sujet',{sujet:'m009/C'+numberOf(n)+'_Sujet.pdf'},!!x.started,false)+
         '<button class="evas-btn primary" data-nine="correct">Consulter le corrigé</button>');
-      return intro+(x.started?EVAssessment.assessmentSheet(pack,'sujet',{sujet:'m009/C0'+n+'_Sujet.pdf'},'')+
+      return intro+(x.started?EVAssessment.assessmentSheet(pack,'sujet',{sujet:'m009/C'+numberOf(n)+'_Sujet.pdf'},'')+
           block('Ma copie','<p>Réponses facultatives. Tu peux aussi travailler sur papier.</p>'+
           e.questions.map(q=>`<label>${q.id} · ${q.points} points · ${q.docIds.join(', ')}<br>${html(q.prompt)}<textarea data-copy="${q.id}" rows="5" ${x.submitted?'readonly':''}>${html(x.answers[q.id])}</textarea></label>`).join('')+btn('correct','Passer à la correction')):'');
     };
-    return EVAssessment.assessmentShell({chapterNumber:'0'+n,chapterTitle:d.title},{phase},body()+history(n,s));
+    return EVAssessment.assessmentShell({chapterNumber:numberOf(n),chapterTitle:d.title},{phase},body()+history(n,s));
   }
   const graded=(e,x)=>e.questions.every(q=>q.criteria.every(c=>Number.isFinite(x.marks[c.id])&&x.marks[c.id]>=0&&x.marks[c.id]<=c.points));
   function reason(root,n,d,s){
@@ -327,6 +354,8 @@ const Course9=(()=>{
     const r=choices?choices[s.reasonIndex||0]:d.raisonner;
     if(choices){
       root.innerHTML=choices.map((item,i)=>btn('aei:'+i,html(item.title),item===r)).join('')+'<div data-aei></div>';
+      if(n===2)root.querySelector('[data-aei]').insertAdjacentHTML('beforebegin',
+        '<div class="art9"><img src="m018/C02-Raisonner-'+(s.reasonIndex?'Maya':'Leo')+'.webp" alt=""></div>');
       root=root.querySelector('[data-aei]');
     }
     EVReason.mount(root,{state:s,save:()=>save(n),open:null,data:{attemptFirst:true,trace,chapterLabel:d.title,atelierAEI:{
@@ -349,14 +378,14 @@ const Course9=(()=>{
       <p role="status" data-save9>${s.broken?'Sauvegarde illisible, données conservées.':''}</p>
       ${part==='immersion'?'<header><h1>'+html(d.concept)+'</h1></header>':''}
       ${screens[part]()}</div>`;
-    return EVChapterLayout.shell('0'+n,d.title,part==='immersion'?'simulation':part,inner,true,n<7).replace(' · CODEX-010','');
+    return EVChapterLayout.shell(numberOf(n),d.title,part==='immersion'?'simulation':part,inner,true,simulated(n)).replace(' · CODEX-010','');
   }
   function bind(root,n){
     const host=root.querySelector('[data-chapter-body]'),d=Lessons009[n],s=load(n),x=s.exam;
     root.querySelectorAll('[data-e5]').forEach(b=>b.onclick=()=>{
       const k=b.dataset.e5;
       if(k==='site-home')return STMG.navigate('home');
-      if(k==='site-program')return STMG.navigate('chapters',n===8?'financement':'revenus');
+      if(k==='site-program')return STMG.navigate('chapters',n===2?'bases':n>=10?'marches':n>=8?'financement':'revenus');
       open(n,k==='simulation'?'immersion':k);
     });
     Lecteur14.bind(host,n);
@@ -373,10 +402,14 @@ const Course9=(()=>{
     });
     if(part==='immersion') Workshops.bind(host,n,()=>{s.missionDone=true;save(n);});
     if(part==='raisonner') reason(host.querySelector('[data-reason9]'),n,d,s);
+    if(n===2)host.querySelectorAll('[data-dossier]').forEach(doc=>{
+      doc.querySelector('h4').insertAdjacentHTML('afterend',
+        '<div class="art9"><img loading="lazy" src="m018/C02-Evaluer-'+doc.dataset.dossier+'.webp" alt=""></div>');
+    });
     const read=host.querySelector('[data-do=read]');
     if(read){
       read.dataset.nine='read';
-      host.querySelector('[data-do=print]').onclick=()=>window.open('m009/C0'+n+'_Sujet.pdf','_blank','noopener');
+      host.querySelector('[data-do=print]').onclick=()=>window.open('m009/C'+numberOf(n)+'_Sujet.pdf','_blank','noopener');
     }
     host.querySelectorAll('[data-copy]').forEach(t=>t.oninput=()=>{x.answers[t.dataset.copy]=t.value;save(n);});
     host.querySelectorAll('[data-mark]').forEach(t=>t.onchange=()=>{
@@ -405,8 +438,9 @@ const Course9=(()=>{
         case 'export':{
           const a=document.createElement('a');
           a.href=URL.createObjectURL(new Blob([JSON.stringify(s.previous,null,2)],{type:'application/json'}));
-          a.download='C0'+n+'-archives.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);return;
+          a.download='C'+numberOf(n)+'-archives.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);return;
         }
+        case 'plume':return EV51Route.resume({chapter:2,view:'case'});
         case 'aei':s.reasonIndex=j;break;
         case 'restart':s.position=0;s.flipped=false;s.reviewOnly=false;break;
         case 'lesson':s.lesson=j<0?0:j;save(n);return open(n,'comprendre');

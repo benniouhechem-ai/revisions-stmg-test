@@ -7,7 +7,7 @@
   const c3Labels = Object.freeze({1:'Comprendre', 2:'Retenir', 3:'Mémoriser', 4:'Tester', 5:'Archives d’entraînement', 6:'Raisonner', 7:'Archives de devoirs', 8:'Évaluer'});
   const num = (x, max) => Number.isSafeInteger(x) && x >= 0 ? Math.min(x, max) : 0;
   let cached = null;
-  const valid = s => s && (([4,5,6,7,8].includes(s.chapter)&&s.view==='workshop') || (s.chapter === 1 && Object.hasOwn(c1Labels,s.view)) ||
+  const valid = s => s && (([2,4,5,6,7,8,9,10,11].includes(s.chapter)&&s.view==='workshop') || (s.chapter === 1 && Object.hasOwn(c1Labels,s.view)) ||
     (s.chapter === 2 && Object.hasOwn(c2Labels,s.view)) ||
     (s.chapter === 3 && ['lesson','module','passport','circuit'].includes(s.view)));
   function session(){
@@ -47,21 +47,13 @@
     if (Object.hasOwn(c3Labels,n)) write({chapter:3,view:'module',n,target:typeof c3target==='string'?c3target:undefined});
   }
   function select(n) {
-    if([4,5,6,7,8].includes(n)){
+    if([2,4,5,6,7,8,9,10,11].includes(n)){
       return Course9.open(n,'home');
     }
-    if (![1,2,3].includes(n)) return;
-    if (n===1 && window.EV5) { window.EV5.open(); return; }
-    if (n===3) { openC03(); return; }
-    const c = catalog[n-1];
-    if (!c) return;
-    selectedNumber = n;
-    if (!chapterById(c.id)) return;
-    route = {...route,screen:'chapter',group:'bases',chapterId:c.id,activity:null};
-    render();
+    if (n===1 && window.EV5) window.EV5.open();
+    if (n===3) openC03();
   }
-  function resume() {
-    const s = session();
+  function resume(s=session()) {
     if (!s) return;
     if(s.view==='workshop') return Course9.open(s.chapter,s.part||'immersion');
     if (s.chapter===1) {

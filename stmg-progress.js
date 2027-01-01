@@ -3,22 +3,16 @@ const STMGProgress = (() => {
   const equipment = [null,'Chemise','Pantalon','Chaussures','Ceinture','Veste de costume',
     'Montre','Lunettes','Carnet de notes','Smartphone','Tablette numérique','Mallette professionnelle'];
   const common = ['comprendre','retenir','memoriser','tester','raisonner','evaluer'];
-  const modules = {7:common,8:common,1:[...common,'fabrique'],2:['cours','memoriser','tester','dossier'],3:[...common,'circuit']};
+  const modules = {7:common,8:common,1:[...common,'fabrique'],2:common,9:common,10:common,11:common,3:[...common,'circuit']};
   for(const n of [4,5,6]) modules[n]=[...common,'immersion'];
-  const key = n => 'stmg-modules-v2-eco-'+n;
+  const key = n => n===2?'stmg-modules-v3-eco-2':'stmg-modules-v2-eco-'+n;
   const object = x => x && typeof x==='object' && !Array.isArray(x);
   const choice = (i,len) => Number.isInteger(i) && i>=0 && i<len;
   const all = (values,test) => values.length>0 && values.every(test);
 
   function evidence(n,s,reads) {
-    if(n>=4) return Course9.evidence(n,s);
+    if(n===2||n>=4) return Course9.evidence(n,s);
     const read = id => reads.includes(id);
-    if(n===2) {
-      const ch=chapterById('eco-2'), row=s[ch.id];
-      const series = k => all(ch[k],(q,i)=>choice(row?.[k]?.[i],q[1].length));
-      return {cours:read('cours'),dossier:['docs','questions','correction'].every(read),
-        memoriser:all(ch.cards,(_,i)=>row?.cards?.[i]===true),tester:series('qcm')&&series('vf')};
-    }
     const data=n===1?EV5.adapt():c03, items=data.eleve.activites;
     const practice=s.ev424?.practice, mix=practice?.testerMixed, assessment=s.ev425?.assessment;
     const questions=new Map(items.filter(q=>['qcm','vrai_faux'].includes(q.type)).map(q=>[q.id,q]));
@@ -68,11 +62,16 @@ const STMGProgress = (() => {
   function sync(n,activity=false,reading=null) {
     if(!Object.hasOwn(modules,n)) return {status:'future'};
     try {
-      const s=JSON.parse(localStorage.getItem(n>=4?Course9.key(n):[null,EV5.key,KEY,C3key][n])??'{}');
+      const s=JSON.parse(localStorage.getItem((n===2||n>=4)?Course9.key(n):[null,EV5.key,KEY,C3key][n])??'{}');
       const raw=localStorage.getItem(key(n));
       const log=raw===null?{reads:[],done:[],historical:[]}:JSON.parse(raw);
       if(!object(s)||!object(log)||![log.reads,log.done,log.historical].every(Array.isArray))
         throw Error('Format inconnu');
+      // Garder le journal v2 intact. Seule la récompense est commune aux deux parcours.
+      if(n===2 && !log.award){
+        const legacy=JSON.parse(localStorage.getItem('stmg-modules-v2-eco-2'));
+        if(legacy?.award) log.award=legacy.award;
+      }
       if(reading && !log.reads.includes(reading)) log.reads.push(reading);
       const practice=s.ev424?.practice;
       if([s.ev424,practice,practice?.memoriser?.cards,practice?.testerMixed,s.ev425,s.fabriquePost532,
@@ -89,7 +88,7 @@ const STMGProgress = (() => {
       log.done=completed;
       const encoded=JSON.stringify(log);
       if(encoded!==raw) localStorage.setItem(key(n),encoded);
-      const review=n>=4?Object.values(s.cards||{}).filter(x=>x==='review').length:Object.values(s.ev424?.practice?.memoriser?.cards||{}).filter(c=>c?.seen===true&&c.status==='review').length;
+      const review=(n===2||n>=4)?Object.values(s.cards||{}).filter(x=>x==='review').length:Object.values(s.ev424?.practice?.memoriser?.cards||{}).filter(c=>c?.seen===true&&c.status==='review').length;
       return {status:'available',n,done,total,completed,percent:100*done/total,review,award:log.award,reads:log.reads};
     } catch { return {status:'unknown'}; }
   }
@@ -107,6 +106,6 @@ const STMGProgress = (() => {
     button.onclick=()=>update(sync(n,true,id));
     root.append(button);
   }
-  [1,2,3,4,5,6,7,8].forEach(read);
+  [1,2,3,4,5,6,7,8,9,10,11].forEach(read);
   return Object.freeze({version:2,read,eligible,aggregate,confirmReading,record:n=>sync(n,true)});
 })();

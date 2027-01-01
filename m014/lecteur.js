@@ -110,16 +110,16 @@ const Lecteur14 = (() => {
     d.showModal();
   }
   function bind(host,n){
-    const c='C0'+n, bd='m014/bd/'+c, fiche='m014/infographies/'+c+'-infographie';
+    const c='C'+String(n).padStart(2,'0'), bd='m014/bd/'+c, fiche='m014/infographies/'+c+'-infographie';
     const b=host.querySelector('[data-bd14]');
     if(b&&n==5)b.insertAdjacentHTML('afterend',`<details><summary>Repères pour la planche 3</summary><p>Dans ce cas fictif, les 420 € et 80 € sont d’autres consommations intermédiaires déjà engagées, sans détail fourni. À production intégralement vendue au prix prévu, le transport acheté fait varier la VA, pas le chiffre d’affaires. Les deux scénarios de la planche 3 sont des prévisions.</p><p>Pour imprimer la BD, choisir « Ajuster à la page » en paysage.</p></details>`);
     if(b)b.onclick=()=>ouvrir(titres[n],Array.from({length:5},(_,i)=>bd+'/planche-0'+(i+1)+'.webp'),bd+'.pdf');
     const p=host.querySelector('[data-mind]');
     if(p){
-      p.innerHTML=`<button class="fiche14"><img src="${fiche}.webp" alt="${Atlas9[n].summary||'Synthèse du chapitre '+n}">Agrandir la synthèse</button>
+      p.innerHTML=`<button class="fiche14"><img src="${fiche}.webp" alt="${(Atlas9[n].summary||'Synthèse du chapitre '+n).replaceAll('&','&amp;').replaceAll('"','&quot;')}">Agrandir la synthèse</button>
         <a class="evc01p-link" href="${fiche}.pdf" target="_blank" rel="noopener">Imprimer · PDF A4 paysage ↗</a>
         <button data-nine="comprendre" class="evc01p-link">Lire le cours en texte</button>`;
-      p.querySelector('.fiche14').onclick=()=>ouvrir('Synthèse · '+c,[fiche+(n>=7?'.webp':'-HD.png')],fiche+'.pdf');
+      p.querySelector('.fiche14').onclick=()=>ouvrir('Synthèse · '+c,[fiche+(n===2||n>=7?'.webp':'-HD.png')],fiche+'.pdf');
     }
   }
   return {bind,ouvrir,titres};
