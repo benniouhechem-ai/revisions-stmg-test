@@ -63,7 +63,7 @@
         ${buttons}${ctl('Passeport','passport','chart','c42-rail-btn',active==='passport'?'aria-current="page"':'')}</div>
         <div class="c42-campus">${paint('city')}<span>Lycée Montaigne<br><b>Mulhouse</b></span></div>
       </aside>
-      <main class="c42-stage" tabindex="-1"><details class="ev424-mobile"><summary>Choisir une rubrique</summary><div>${ctl('Accueil','home','home','c42-rail-btn')}${buttons}${ctl('Passeport','passport','chart','c42-rail-btn',active==='passport'?'aria-current="page"':'')}</div></details>${ctl("Tous les chapitres","site-program","route","c42-crumb")}${content}<footer class="c42-footer">ÉduVision · Économie <span>Chapitre pilote · V4.2.7</span> <span>Lycée Montaigne · Mulhouse</span></footer></main>
+      <main class="c42-stage" tabindex="-1"><details class="ev424-mobile"><summary>Choisir une rubrique</summary><div>${ctl('Accueil','home','home','c42-rail-btn')}${buttons}${ctl('Passeport','passport','chart','c42-rail-btn',active==='passport'?'aria-current="page"':'')}</div></details>${ctl("Tous les chapitres","site-program","route","c42-crumb")}${content}<footer class="c42-footer">ÉduVision · Économie <span>Chapitre 03</span> <span>Lycée Montaigne · Mulhouse</span></footer></main>
     </div>`;
   }
   function home(){

@@ -303,15 +303,15 @@ const Neo10={
               ],
               [
                 "Variation",
-                "(Nouvelle − ancienne) ÷ ancienne × 100"
+                "(Productivité finale − productivité initiale) ÷ productivité initiale × 100 (initiale non nulle)"
               ],
               [
                 "Exemple",
-                "84/21 = 4 puis 100/20 = 5 pièces/h : +25 %"
+                "84 / 21 = 4 pupitres/h ; 100 / 20 = 5 pupitres/h ; (5 − 4) / 4 × 100 = +25 % : 25 % de pupitres supplémentaires par heure."
               ],
               [
                 "Limite",
-                "Le ratio du travail ne mesure pas la PGF"
+                "Le ratio du travail ne mesure pas la productivité globale des facteurs (PGF)"
               ]
             ]
           },
@@ -333,7 +333,7 @@ const Neo10={
                 "Réduire défauts et temps d’arrêt"
               ],
               [
-                "R&D",
+                "Recherche et développement (R&D)",
                 "Inputs : temps, budget, essais → résultats, prototype éventuel"
               ]
             ]
@@ -374,10 +374,10 @@ const Neo10={
           "id": "D1",
           "title": "Des ressources et une recherche en cours",
           "kind": "DOCUMENT DU DOSSIER",
-          "source": "ÉduVision, Atelier des possibles : données pédagogiques fictives",
+          "source": "ÉduVision — données pédagogiques fictives",
           "sourceLinks": [
             {
-              "title": "ÉduVision, Atelier des possibles : données pédagogiques fictives",
+              "title": "ÉduVision — données pédagogiques fictives",
               "url": null
             }
           ],
@@ -405,10 +405,10 @@ const Neo10={
           "id": "D2",
           "title": "Évolution observée de la productivité du travail",
           "kind": "DOCUMENT DU DOSSIER",
-          "source": "ÉduVision, Atelier des possibles : données pédagogiques fictives",
+          "source": "ÉduVision — données pédagogiques fictives",
           "sourceLinks": [
             {
-              "title": "ÉduVision, Atelier des possibles : données pédagogiques fictives",
+              "title": "ÉduVision — données pédagogiques fictives",
               "url": null
             }
           ],
@@ -436,7 +436,7 @@ const Neo10={
               5
             ]
           ],
-          "caption": "Échelle de 0 à 5 ; données fictives, source : relevés simulés ÉduVision.",
+          "caption": "Échelle de 0 à 5 ; données fictives. Source : ÉduVision.",
           "chart_title": "Productivité horaire des pots conformes",
           "chart": [
             [
@@ -457,10 +457,10 @@ const Neo10={
           "id": "D3",
           "title": "Deux organisations envisageables pour le prochain créneau",
           "kind": "DOCUMENT DU DOSSIER",
-          "source": "ÉduVision, Atelier des possibles : données pédagogiques fictives",
+          "source": "ÉduVision — données pédagogiques fictives",
           "sourceLinks": [
             {
-              "title": "ÉduVision, Atelier des possibles : données pédagogiques fictives",
+              "title": "ÉduVision — données pédagogiques fictives",
               "url": null
             }
           ],
@@ -524,11 +524,11 @@ const Neo10={
               "label": "Trois facteurs différents correctement nommés (0,5 chacun).",
               "max": 1.5,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0,
+                1,
                 1.25,
                 1.5
               ],
@@ -547,7 +547,7 @@ const Neo10={
               "label": "Trois exemples associés correctement (0,25 chacun).",
               "max": 0.75,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75
@@ -567,7 +567,7 @@ const Neo10={
               "label": "Input identifié (0,25) et output possible correctement distingué (0,5).",
               "max": 0.75,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75
@@ -634,11 +634,11 @@ const Neo10={
               "label": "Trois valeurs, sens d'évolution et unité.",
               "max": 1.5,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0,
+                1,
                 1.25,
                 1.5
               ],
@@ -654,11 +654,11 @@ const Neo10={
               "label": "Calcul et interprétation du taux +66,7 % environ (ou 66,67 % ; 2/3).",
               "max": 1.5,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0,
+                1,
                 1.25,
                 1.5
               ],
@@ -674,11 +674,11 @@ const Neo10={
               "label": "Deux explications documentées (0,75 chacune).",
               "max": 1.5,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0,
+                1,
                 1.25,
                 1.5
               ],
@@ -696,7 +696,7 @@ const Neo10={
               "label": "Limite de l'indicateur ou attribution causale.",
               "max": 0.5,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5
               ],
@@ -757,15 +757,15 @@ const Neo10={
               "label": "Deux ratios correctement calculés avec unité (1 chacun).",
               "max": 2,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0,
+                1,
                 1.25,
                 1.5,
                 1.75,
-                2.0
+                2
               ],
               "notionIds": [
                 "N12"
@@ -779,15 +779,15 @@ const Neo10={
               "label": "Gain calculé correctement et interprété.",
               "max": 2,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0,
+                1,
                 1.25,
                 1.5,
                 1.75,
-                2.0
+                2
               ],
               "notionIds": [
                 "N13"
@@ -802,11 +802,11 @@ const Neo10={
               "label": "Les deux écarts de commande exacts (0,5 chacun).",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "N6"
@@ -820,11 +820,11 @@ const Neo10={
               "label": "Les deux écarts budgétaires exacts (0,5 chacun).",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "N6"
@@ -880,7 +880,7 @@ const Neo10={
             "D2",
             "D3"
           ],
-          "prompt": "En mobilisant les documents et vos résultats, recommandez l’organisation X ou Y pour la commande donnée. Justifiez et nuancez votre choix au moyen de la méthode AEI.",
+          "prompt": "En mobilisant les documents et vos résultats, recommandez l’organisation X ou Y pour la commande donnée. Justifiez et nuancez votre choix au moyen de la méthode Affirmer, Expliquer, Illustrer (AEI).",
           "answer": "Je recommande Y pour cette commande de 180 pots. Le moule différent, associé à des opérateurs formés, peut améliorer les réglages, le façonnage et la conformité : les facteurs se complètent. La réduction des heures associée à un équipement différent est également compatible avec une substitution partielle du travail par le capital. Y permet de produire 192 pots contre 160 avec X, à raison de 6 contre 4 pots par heure, tout en restant sous le plafond de 840 €. Le coût partiel de Y est supérieur de 70 € ; on ne connaît ni le coût complet ni le bénéfice. Cette recommandation vaut donc pour les contraintes de la commande étudiée.",
           "criteria": [
             {
@@ -888,11 +888,11 @@ const Neo10={
               "label": "Affirmation claire en faveur de Y pour la commande donnée.",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "N6"
@@ -906,15 +906,15 @@ const Neo10={
               "label": "Explication de l'apport de la technologie et de la formation (1 + 1).",
               "max": 2,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0,
+                1,
                 1.25,
                 1.5,
                 1.75,
-                2.0
+                2
               ],
               "notionIds": [
                 "N2",
@@ -930,11 +930,11 @@ const Neo10={
               "label": "Lien entre substitution ou complémentarité et efficacité.",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "N7",
@@ -949,11 +949,11 @@ const Neo10={
               "label": "Deux éléments chiffrés cohérents portant sur capacité, productivité ou budget (0,5 chacun).",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "N6",
@@ -968,11 +968,11 @@ const Neo10={
               "label": "Nuance pertinente (périmètre du coût, conditions de la commande ou absence de données de rentabilité).",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "N6",
@@ -1114,7 +1114,7 @@ const Neo10={
         "correction": "m009/C04_Corrige.pdf",
         "preview": "m009/C04_Sujet.webp"
       },
-      "note": "Autoévaluation sur 20, non validée par l’enseignant. Aucun changement de questions, de données ni de barème."
+      "note": "Autoévaluation sur 20, non validée par l’enseignant."
     }
   },
   "5": {
@@ -1352,16 +1352,16 @@ const Neo10={
                 "Valeur des biens et services produits"
               ],
               [
-                "CI au prix d’acquisition",
+                "Consommations intermédiaires (CI) au prix d’acquisition",
                 "Biens et services consommés pendant la production"
               ],
               [
-                "VA brute",
-                "Production − CI"
+                "Valeur ajoutée (VA) brute",
+                "Production − consommations intermédiaires (CI)"
               ],
               [
                 "Exemple",
-                "180 − 120 = 60 k€ ; salaires et machines durables ≠ CI"
+                "180 − 120 = 60 k€ (milliers d’euros) ; salaires et machines durables ≠ consommations intermédiaires (CI)"
               ]
             ]
           },
@@ -1376,34 +1376,34 @@ const Neo10={
               ],
               [
                 "Évaluation aux coûts",
-                "CI + rémunérations + consommation de capital fixe + autres impôts nets sur production"
+                "Consommations intermédiaires (CI) + rémunérations + consommation de capital fixe + autres impôts nets sur production"
               ],
               [
-                "VA du service",
-                "Production − CI ; exemple 125 − 25 = 100 k€"
+                "Valeur ajoutée (VA) du service",
+                "Production − consommations intermédiaires (CI) ; exemple 125 − 25 = 100 k€ (milliers d’euros)"
               ]
             ]
           },
           {
             "id": "pib",
             "edge": "agrège",
-            "label": "Le PIB",
+            "label": "Le produit intérieur brut (PIB)",
             "leaves": [
               [
                 "Richesse intérieure",
-                "Somme des VA brutes des producteurs résidents"
+                "Somme des valeurs ajoutées (VA) brutes des producteurs résidents"
               ],
               [
                 "Prix du marché",
-                "Somme VA + impôts sur produits − subventions sur produits"
+                "Somme valeur ajoutée (VA) + impôts sur produits − subventions sur produits"
               ],
               [
                 "Exemple",
-                "330 + 20 − 5 = 345 k€"
+                "330 + 20 − 5 = 345 k€ (milliers d’euros)"
               ],
               [
                 "Pas de double compte",
-                "Les CI, même importées, ont déjà été retranchées"
+                "Les consommations intermédiaires (CI), même importées, ont déjà été retranchées"
               ]
             ]
           },
@@ -1413,15 +1413,15 @@ const Neo10={
             "label": "Croissance et limites",
             "leaves": [
               [
-                "PIB par habitant",
-                "PIB ÷ population : production moyenne"
+                "Produit intérieur brut (PIB) par habitant",
+                "Produit intérieur brut (PIB) ÷ population : production moyenne"
               ],
               [
                 "Croissance réelle",
-                "Taux de variation du PIB en volume, hors effet des prix"
+                "Taux de variation du produit intérieur brut (PIB) en volume, hors effet des prix"
               ],
               [
-                "IDH",
+                "Indice de développement humain (IDH)",
                 "Santé, éducation, niveau de vie"
               ],
               [
@@ -1435,7 +1435,7 @@ const Neo10={
           {
             "from": "va",
             "to": "pib",
-            "label": "additionner les VA, pas les ventes"
+            "label": "additionner les valeurs ajoutées (VA), pas les ventes"
           },
           {
             "from": "nonmarchand",
@@ -1471,10 +1471,10 @@ const Neo10={
           "id": "d1",
           "title": "Les comptes de Val-des-Sources : deux producteurs",
           "kind": "DOCUMENT DU DOSSIER",
-          "source": "Création ÉduVision — simulation et étude de cas",
+          "source": "ÉduVision — données pédagogiques fictives",
           "sourceLinks": [
             {
-              "title": "Création ÉduVision — simulation et étude de cas",
+              "title": "ÉduVision — données pédagogiques fictives",
               "url": ""
             }
           ],
@@ -1507,10 +1507,10 @@ const Neo10={
           "id": "d2",
           "title": "Le centre public et les comptes du territoire",
           "kind": "DOCUMENT DU DOSSIER",
-          "source": "Création ÉduVision — simulation et étude de cas",
+          "source": "ÉduVision — données pédagogiques fictives",
           "sourceLinks": [
             {
-              "title": "Création ÉduVision — simulation et étude de cas",
+              "title": "ÉduVision — données pédagogiques fictives",
               "url": ""
             }
           ],
@@ -1632,9 +1632,9 @@ const Neo10={
             }
           ],
           "paragraphs": [
-            "L’observatoire rassemble deux séries de données nationales pour enrichir son dossier local. Le revenu disponible brut permet de suivre les ressources dont disposent les ménages pour consommer ou épargner. Les prix des biens et services achetés par les ménages comptent pour apprécier leur pouvoir d'achat. L’évolution du pouvoir d’achat dépend à la fois des variations de revenu et des prix des produits consommés.",
+            "L’observatoire rassemble deux séries de données nationales pour enrichir son dossier local. Le revenu disponible brut (RDB) permet de suivre les ressources dont disposent les ménages pour consommer ou épargner. Les prix des biens et services achetés par les ménages comptent pour apprécier leur pouvoir d'achat. L’évolution du pouvoir d’achat dépend à la fois des variations de revenu et des prix des produits consommés.",
             "La statistique française suit aussi les évolutions du revenu disponible brut. L'unité de consommation (UC) permet de tenir compte de la composition des ménages dans des comparaisons de niveau de vie. Selon la publication de mai 2026, le pouvoir d'achat du revenu disponible brut par UC progresse de 2,2 % en 2024. Ce même indicateur baisse de 0,7 % en 2025.",
-            "Le PNUD publie un indicateur complémentaire, l'indice de développement humain (source PNUD indiquée ci-dessous). Cet indice mobilise des mesures de santé, de scolarité et de niveau de vie ; il n'est pas une mesure directe de toutes les inégalités. Le dossier ne renseigne ni les revenus des familles prises individuellement ni une mesure de l’IDH pour Val-des-Sources."
+            "Le Programme des Nations unies pour le développement (PNUD) publie un indicateur complémentaire, l’indice de développement humain (IDH). Cet indice mobilise des mesures de santé, de scolarité et de niveau de vie ; il n'est pas une mesure directe de toutes les inégalités. Le dossier ne renseigne ni les revenus des familles prises individuellement ni une mesure de l’IDH pour Val-des-Sources."
           ],
           "table_title": "Deux indicateurs français, variations annuelles (%)",
           "table": [
@@ -1681,11 +1681,11 @@ const Neo10={
               "label": "Définition et formule correcte",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "n03"
@@ -1699,11 +1699,11 @@ const Neo10={
               "label": "Distinction VA et ventes (intrants inclus)",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "n02",
@@ -1718,11 +1718,11 @@ const Neo10={
               "label": "Exemple précis des pommes comptées deux fois",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "n03"
@@ -1775,11 +1775,11 @@ const Neo10={
               "label": "Deux taux 2022 et 2024, années et unités corrects",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "n10",
@@ -1794,11 +1794,11 @@ const Neo10={
               "label": "Écart −1,2 point et calcul",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "n11"
@@ -1812,11 +1812,11 @@ const Neo10={
               "label": "Ralentissement et non baisse de la production",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "n11"
@@ -1830,11 +1830,11 @@ const Neo10={
               "label": "PIB en volume identifié et expliqué",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "n09",
@@ -1896,11 +1896,11 @@ const Neo10={
               "label": "VA vergers 120 k€ et calcul",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "n03"
@@ -1914,11 +1914,11 @@ const Neo10={
               "label": "VA Presses 100 k€ et calcul",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "n03"
@@ -1932,11 +1932,11 @@ const Neo10={
               "label": "Production centre 110 k€ par les coûts",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "n05"
@@ -1950,11 +1950,11 @@ const Neo10={
               "label": "VA centre 92 k€",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "n03",
@@ -1969,11 +1969,11 @@ const Neo10={
               "label": "VA totale 312 k€",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "n06"
@@ -1987,11 +1987,11 @@ const Neo10={
               "label": "PIB 322 k€ avec signes corrects",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "n06"
@@ -2005,11 +2005,11 @@ const Neo10={
               "label": "Service non marchand comptabilisé malgré la gratuité",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "n05",
@@ -2077,7 +2077,7 @@ const Neo10={
             "d3",
             "d4"
           ],
-          "prompt": "Le journaliste propose ce titre : « En 2025, la baisse du pouvoir d’achat français s’explique par une baisse de la production ». À l’aide de la méthode AEI et des documents 3 et 4, rédige une note qui examine la validité de ce titre. Mobilise deux données de 2025 puis indique une dimension de l’IDH qui permettrait de compléter l’analyse des conditions de vie.",
+          "prompt": "Le journaliste propose ce titre : « En 2025, la baisse du pouvoir d’achat français s’explique par une baisse de la production ». À l’aide de la méthode Affirmer, Expliquer, Illustrer (AEI) et des documents 3 et 4, rédige une note qui examine la validité de ce titre. Mobilise deux données de 2025 puis indique une dimension de l’IDH qui permettrait de compléter l’analyse des conditions de vie.",
           "answer": "Le titre est inexact : il attribue le recul du pouvoir d’achat à une baisse de production qui n’a pas eu lieu. Le produit intérieur brut (PIB) en volume mesure la richesse produite sur le territoire en neutralisant les prix ; le pouvoir d’achat du revenu disponible brut par unité de consommation dépend notamment des revenus, des prix à la consommation et de la composition des ménages. Selon l’Institut national de la statistique et des études économiques (Insee), en 2025 le PIB en volume augmente de 0,8 % tandis que ce pouvoir d’achat diminue de 0,7 %. Ces données contredisent le titre, mais ne permettent ni d’établir la cause exacte de la baisse du pouvoir d’achat ni de décrire chaque ménage. L’indice de développement humain (IDH) complète l’analyse, par exemple grâce à sa dimension santé, mesurée par l’espérance de vie.",
           "criteria": [
             {
@@ -2085,11 +2085,11 @@ const Neo10={
               "label": "Affirmation claire : le titre est inexact",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "n13"
@@ -2103,11 +2103,11 @@ const Neo10={
               "label": "Explication de ce que mesure le PIB en volume",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "n10",
@@ -2122,11 +2122,11 @@ const Neo10={
               "label": "Distinction pouvoir d’achat, revenu ou prix ; ne pas inférer une causalité",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "n13"
@@ -2140,11 +2140,11 @@ const Neo10={
               "label": "Une dimension IDH correctement reliée à la question",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "n12"
@@ -2158,11 +2158,11 @@ const Neo10={
               "label": "Deux chiffres 2025 exacts, signe et unité",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "n11",
@@ -2178,11 +2178,11 @@ const Neo10={
               "label": "Lien logique entre chiffres et affirmation, absence de généralisation ou de causalité non démontrée",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "n13"
@@ -2335,7 +2335,7 @@ const Neo10={
         "correction": "m009/C05_Corrige.pdf",
         "preview": "m009/C05_Sujet.webp"
       },
-      "note": "Autoévaluation sur 20, non validée par l’enseignant. Aucun changement de questions, de données ni de barème."
+      "note": "Autoévaluation sur 20, non validée par l’enseignant."
     }
   },
   "6": {
@@ -2596,11 +2596,11 @@ const Neo10={
           {
             "id": "va",
             "edge": "commence par",
-            "label": "Le partage de la VA",
+            "label": "Le partage de la valeur ajoutée (VA)",
             "leaves": [
               [
-                "VA",
-                "Production − CI"
+                "Valeur ajoutée (VA)",
+                "Production − consommations intermédiaires (CI)"
               ],
               [
                 "Rémunérations des salariés",
@@ -2611,7 +2611,7 @@ const Neo10={
                 "Impôts moins subventions"
               ],
               [
-                "EBE",
+                "Excédent brut d’exploitation (EBE)",
                 "Solde d’exploitation avant autres charges ; ≠ bénéfice net ou dividendes"
               ]
             ]
@@ -2673,7 +2673,7 @@ const Neo10={
               ],
               [
                 "Exemple Insee 2025",
-                "SNF : 57,9 % de VA nationale ; rémunérations : 65,6 % de leur propre VA"
+                "Sociétés non financières (SNF) : 57,9 % de valeur ajoutée (VA) nationale ; rémunérations : 65,6 % de leur propre VA"
               ],
               [
                 "Niveau de vie",
@@ -2739,11 +2739,11 @@ const Neo10={
             "Le graphique a été construit à partir de la colonne de niveau pour 2025 du tableau de l’Insee. Les autres colonnes de la publication décrivent des révisions statistiques : elles ne sont pas utilisées ici. Le document est issu de la note publiée le 3 juin 2026. Les rémunérations comprennent notamment les cotisations sociales employeur.",
             "Le tableau ne détaille pas les rémunérations individuelles. Le total de la valeur ajoutée de ce secteur s'élève à 112,6 milliards d’euros. Les intérêts et dividendes font l’objet de lignes distinctes dans la publication, non reproduites ici."
           ],
-          "table_title": "Décomposition de la VA des sociétés financières en France (2025)",
+          "table_title": "Décomposition de la valeur ajoutée des sociétés financières en France (2025)",
           "table": [
             [
               "Composante",
-              "Md€"
+              "Milliards d’euros (Md€)"
             ],
             [
               "Rémunérations des salariés",
@@ -2754,11 +2754,11 @@ const Neo10={
               10
             ],
             [
-              "EBE",
+              "Excédent brut d’exploitation (EBE)",
               26.9
             ]
           ],
-          "caption": "Insee, comptes nationaux base 2020, figure 7.6, p.11 (03/06/2026). VA totale 112,6 Md€. Représentation originale à partir du tableau source, pas de réutilisation des graphiques du cours.",
+          "caption": "Insee, comptes nationaux base 2020, figure 7.6, p.11 (03/06/2026). Valeur ajoutée totale 112,6 Md€. Représentation originale à partir du tableau source, données de la figure 7.6.",
           "chart_title": "Décomposition de la VA des sociétés financières en France (2025)",
           "chart": [
             [
@@ -2770,7 +2770,7 @@ const Neo10={
               10
             ],
             [
-              "EBE",
+              "Excédent brut d’exploitation (EBE)",
               26.9
             ]
           ]
@@ -2779,10 +2779,10 @@ const Neo10={
           "id": "D2",
           "title": "Compte de production de l’entreprise fictive Répare & Roule",
           "kind": "DOCUMENT DU DOSSIER",
-          "source": "Cas pédagogiques ÉduVision — données entièrement fictives",
+          "source": "ÉduVision — données pédagogiques fictives",
           "sourceLinks": [
             {
-              "title": "Cas pédagogiques ÉduVision — données entièrement fictives",
+              "title": "ÉduVision — données pédagogiques fictives",
               "url": ""
             }
           ],
@@ -2791,7 +2791,7 @@ const Neo10={
             "L’entreprise a recours à des prestations de maintenance. La valeur de production et la consommation intermédiaire sont communiquées par le comptable. Le montant total des rémunérations comprend les salaires et les cotisations employeur. Le poste des autres impôts sur la production est présenté net des éventuelles subventions.",
             "Le solde d’exploitation n’est pas fourni dans l’extrait ci-dessous. Le résultat net de la société et la décision sur les dividendes ne figurent pas dans le document. Les chiffres sont fictifs et ne permettent pas de représenter les entreprises du secteur en général."
           ],
-          "table_title": "Extrait fictif des comptes d’exploitation — k€",
+          "table_title": "Extrait fictif des comptes d’exploitation — milliers d’euros (k€)",
           "table": [
             [
               "Poste",
@@ -2820,10 +2820,10 @@ const Neo10={
           "id": "D3",
           "title": "Ressources de trois foyers d’un quartier fictif",
           "kind": "DOCUMENT DU DOSSIER",
-          "source": "Cas pédagogiques ÉduVision — données entièrement fictives",
+          "source": "ÉduVision — données pédagogiques fictives",
           "sourceLinks": [
             {
-              "title": "Cas pédagogiques ÉduVision — données entièrement fictives",
+              "title": "ÉduVision — données pédagogiques fictives",
               "url": ""
             }
           ],
@@ -2867,7 +2867,7 @@ const Neo10={
               0
             ]
           ],
-          "caption": "Montants fictifs indépendants du cours, de l’immersion et de Raisonner. Aucun barème réel."
+          "caption": "Montants fictifs. Aucun barème réel."
         }
       ],
       "items": [
@@ -2896,11 +2896,11 @@ const Neo10={
               "label": "Définition et exemple du travail",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "N6"
@@ -2914,11 +2914,11 @@ const Neo10={
               "label": "Définition et exemple du patrimoine",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "N7"
@@ -2932,11 +2932,11 @@ const Neo10={
               "label": "Définition et exemple du revenu mixte",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "N8"
@@ -2983,7 +2983,7 @@ const Neo10={
             "D1",
             "D2"
           ],
-          "prompt": "À partir du document 1, calculez la part des rémunérations et celle de l’EBE dans la VA des sociétés financières en 2025. En utilisant le document 2, calculez la VA, l’EBE puis la part des rémunérations de Répare & Roule. Comparez les parts de rémunération obtenues et expliquez pourquoi l’EBE n’est pas un montant de dividendes.",
+          "prompt": "À partir du document 1, calculez la part des rémunérations et celle de l’excédent brut d’exploitation (EBE) dans la valeur ajoutée (VA) des sociétés financières en 2025. En utilisant le document 2, calculez la VA, l’EBE puis la part des rémunérations de Répare & Roule. Comparez les parts de rémunération obtenues et expliquez pourquoi l’EBE n’est pas un montant de dividendes.",
           "answer": "Dans les sociétés financières, la part des rémunérations dans la valeur ajoutée (VA) est de 75,7 ÷ 112,6 × 100 ≈ 67,2 %, et celle de l’excédent brut d’exploitation (EBE) de 26,9 ÷ 112,6 × 100 ≈ 23,9 %. Chez Répare & Roule, la VA atteint 214 − 64 = 150 milliers d’euros (k€), et l’EBE 150 − 96 − 6 = 48 k€. La part des rémunérations est de 96 ÷ 150 × 100 = 64 %. La part des rémunérations est donc supérieure d’environ 3,2 points de pourcentage dans le secteur financier, chaque part étant rapportée à la VA de son propre périmètre. Cette comparaison ne permet pas de généraliser aux entreprises ni de comparer les salaires individuels. L’EBE est un solde d’exploitation avant notamment les amortissements et d’autres charges : ce n’est ni le bénéfice net ni le montant des dividendes, qui dépendent d’un résultat distribuable et d’une décision de distribution.",
           "criteria": [
             {
@@ -2991,11 +2991,11 @@ const Neo10={
               "label": "D1 : deux parts avec formule et résultats 67,2 % / 23,9 % (0,75 chacune ; tolérance ±0,1 point)",
               "max": 1.5,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0,
+                1,
                 1.25,
                 1.5
               ],
@@ -3013,11 +3013,11 @@ const Neo10={
               "label": "D2 : VA 150 k€ (0,5), EBE 48 k€ (0,5), part des rémunérations 64 % (0,5)",
               "max": 1.5,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0,
+                1,
                 1.25,
                 1.5
               ],
@@ -3036,11 +3036,11 @@ const Neo10={
               "label": "Comparaison des deux parts (3,2 points environ ou comparaison chiffrée équivalente), avec périmètres et bases distincts",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "N4",
@@ -3055,11 +3055,11 @@ const Neo10={
               "label": "EBE distinct des dividendes et du bénéfice net, avec explication du solde",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "N3"
@@ -3123,11 +3123,11 @@ const Neo10={
               "label": "Trois revenus primaires justifiés",
               "max": 1.5,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0,
+                1,
                 1.25,
                 1.5
               ],
@@ -3143,7 +3143,7 @@ const Neo10={
               "label": "Formule correcte du revenu disponible",
               "max": 0.5,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5
               ],
@@ -3159,15 +3159,15 @@ const Neo10={
               "label": "Trois disponibilités calculées (0,75 chacune)",
               "max": 2.25,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0,
+                1,
                 1.25,
                 1.5,
                 1.75,
-                2.0,
+                2,
                 2.25
               ],
               "notionIds": [
@@ -3182,11 +3182,11 @@ const Neo10={
               "label": "Deux écarts corrects (0,5 chacun)",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "N12"
@@ -3200,7 +3200,7 @@ const Neo10={
               "label": "Interprétation de la diminution de 800 € (0,25), identification d’A avant et B après (0,25 chacun)",
               "max": 0.75,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75
@@ -3273,11 +3273,11 @@ const Neo10={
               "label": "Affirmation répondant à la problématique",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "N4",
@@ -3292,11 +3292,11 @@ const Neo10={
               "label": "Explication des revenus primaires et origines",
               "max": 1.5,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0,
+                1,
                 1.25,
                 1.5
               ],
@@ -3315,11 +3315,11 @@ const Neo10={
               "label": "Explication du mécanisme prélèvements/transferts",
               "max": 1.5,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0,
+                1,
                 1.25,
                 1.5
               ],
@@ -3337,11 +3337,11 @@ const Neo10={
               "label": "Illustration précise et correctement interprétée des deux documents (0,5 chacun)",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "N13"
@@ -3355,11 +3355,11 @@ const Neo10={
               "label": "Limite pertinente : échantillon fictif ou niveau de vie",
               "max": 1,
               "values": [
-                0.0,
+                0,
                 0.25,
                 0.5,
                 0.75,
-                1.0
+                1
               ],
               "notionIds": [
                 "N15"
@@ -3502,7 +3502,7 @@ const Neo10={
         "correction": "m009/C06_Corrige.pdf",
         "preview": "m009/C06_Sujet.webp"
       },
-      "note": "Autoévaluation sur 20, non validée par l’enseignant. Aucun changement de questions, de données ni de barème."
+      "note": "Autoévaluation sur 20, non validée par l’enseignant."
     }
   }
 };

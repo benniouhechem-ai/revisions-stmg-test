@@ -150,7 +150,7 @@ const Course9=(()=>{
       photo:Atlas9[n].photo,alt:Neo10[n].home.heroAlt||'',simulation:Neo10[n].home.simulation?.title,
       invitation:'Choisis une mission, observe les effets de tes décisions et ajuste tes choix.',
       goal:d.retenir.title,goals:Neo10[n].home.cap.map(c=>c.text),
-      notes:['Étudier les notions du chapitre','Relier les notions clés',...ui.captions.slice(2)],
+      notes:['Étudier les notions du chapitre','Relier les notions clés',`Réviser avec ${d.memoriser.length} cartes`,...ui.captions.slice(3)],
       extra:'<button class="e5-button" data-st="space">Mon espace</button>'
     })+`<details><summary>Repères et sources</summary>${d.prerequis.map(x=>'<p>'+html(x)+'</p>').join('')}
       ${d.sources.map(x=>'<p>'+html(x.title)+' · '+html(x.scope)+' '+( /^https?:/.test(x.url)?`<a href="${html(x.url)}" target="_blank" rel="noopener">Consulter la source ↗</a>`:html(x.url))+'</p>').join('')}</details>`;
@@ -337,8 +337,9 @@ const Course9=(()=>{
       if(x.solution&&x.correcting) return block('Ma correction',pdf(n,'Corrige')+rubric(d,x,true,true)+btn('grade','Passer à l’autoévaluation'));
       if(x.submitted&&x.correcting) return block('Mon autoévaluation · '+fmt(x.total)+'/20',pdf(n,'Corrige')+rubric(d,x,true)+btn('again','Nouveau devoir · conserver le bilan'));
       if(x.correcting) return block('Comparer et s’autoévaluer',pdf(n,'Corrige')+rubric(d,x,false)+btn('submit','Enregistrer mon bilan',!graded(e,x)));
+      const separateQuestions=[5,6,10].includes(n);
       const pack={...Neo10[n].evaluer,tag:'Devoir de chapitre · Économie',photo:Atlas9[n].photoExam,alt:e.title,
-        originNote:'Les sources sont précisées dans les documents.', items:Neo10[n].evaluer.items.map(q=>({...q,title:'Documents · '+q.group,group:q.group.split(',').pop().trim()})),separateQuestions:false};
+        originNote:'Les sources sont précisées dans les documents.', items:Neo10[n].evaluer.items.map(q=>({...q,title:'Documents · '+q.group,group:separateQuestions?q.group:q.group.split(',').pop().trim()})),separateQuestions};
       const intro=EVAssessment.assessmentIntro(pack,e.total,'<p class="evas-duration-note">'+html(pack.durationNote)+'</p>','m009/C'+numberOf(n)+'_Sujet.webp',{},
         EVAssessment.assessmentActions('sujet',{sujet:'m009/C'+numberOf(n)+'_Sujet.pdf'},!!x.started,false)+
         '<button class="evas-btn primary" data-nine="correct">Consulter le corrigé</button>');
@@ -370,7 +371,7 @@ const Course9=(()=>{
     const d=Lessons009[n],s=load(n);
     const screens={home:()=>dashboard(n,d,s,false),passport:()=>dashboard(n,d,s,true),
       comprendre:()=>'<div data-course10></div>',
-      retenir:()=>'<div data-mind></div>'+btn('summary',s.summary?'✓ Fiche lue':'Marquer comme lu',s.summary),
+      retenir:()=>'<div data-mind></div>'+([7,8].includes(n)&&Array.isArray(d.retenir.sections)?'<details><summary>Lire la synthèse en texte</summary>'+d.retenir.sections.map(t=>'<section><h3>'+html(t.title||t.heading||'Repère')+'</h3><p>'+html(t.text||t.content||'')+'</p></section>').join('')+'</details>':'')+btn('summary',s.summary?'✓ Fiche lue':'Marquer comme lu',s.summary),
       memoriser:()=>practice(n,d,s,'memoriser'),tester:()=>practice(n,d,s,'tester'),immersion:()=>Workshops.page(n),
       raisonner:()=>'<div data-reason9></div>',evaluer:()=>exam(n,d,s)};
     const local=['immersion','raisonner','tester','memoriser'].includes(part);

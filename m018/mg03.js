@@ -279,32 +279,32 @@ Lessons009[2] = {
     {
       "id": "K1",
       "term": "Arbitrage et coût d’opportunité",
-      "definition": "Valeur de la meilleure possibilité à laquelle on renonce."
+      "definition": "Un arbitrage est un choix entre plusieurs usages possibles de ressources limitées. Le coût d’opportunité est la valeur de la meilleure possibilité abandonnée lorsque l’on choisit."
     },
     {
       "id": "K2",
       "term": "Préférences, rationalité et maximisation",
-      "definition": "Décision imparfaite en raison notamment du temps, des informations ou des capacités disponibles."
+      "definition": "Les préférences désignent les goûts et priorités d’un individu. La rationalité consiste à choisir en fonction d’un objectif et des contraintes ; maximiser signifie atteindre le niveau le plus élevé possible de cet objectif. Le manque d’information ou de temps peut limiter la rationalité."
     },
     {
       "id": "K3",
       "term": "Utilité et utilité marginale",
-      "definition": "Satisfaction ressentie par une personne lorsqu’elle consomme."
+      "definition": "L’utilité est la satisfaction attendue ou ressentie en consommant un bien ou un service ; l’utilité marginale est le supplément de satisfaction procuré par une unité consommée en plus."
     },
     {
       "id": "K4",
       "term": "Production et facteurs",
-      "definition": "Activité qui crée des biens ou des services."
+      "definition": "La production crée des biens ou réalise des services. Les facteurs de production sont les ressources mobilisées, notamment le travail humain, le capital productif (machines, outils, bâtiments) et les ressources naturelles."
     },
     {
       "id": "K5",
       "term": "Recettes, coût et profit",
-      "definition": "Prix unitaire multiplié par quantité vendue (si un seul prix)."
+      "definition": "Les recettes sont les sommes tirées des ventes (prix unitaire × quantité vendue pour un prix unique). Le coût total regroupe les charges prises en compte ; le profit, ou résultat, est la différence entre les recettes et les coûts totaux."
     },
     {
       "id": "K6",
       "term": "Raisonnement marginal et égalisation",
-      "definition": "Augmentation du coût total liée à une unité produite de plus."
+      "definition": "Raisonner à la marge consiste à comparer la recette apportée par une unité supplémentaire et le coût de cette unité. Lorsque la recette marginale égale le coût marginal, cette unité ne change pas le profit ; sous les hypothèses du cours, l’égalité indique la zone optimale."
     }
   ],
   "capacites": [
@@ -390,7 +390,7 @@ Lessons009[2] = {
       "title": "Que produire, avec quelles ressources ?",
       "label": "Produire",
       "objective": "Identifier production, facteurs et objectif de profit.",
-      "html": "<section><h3>Transformer des ressources en biens ou services</h3><p>La production est une activité qui crée des biens ou des services. Elle mobilise des facteurs de production : le travail (activité humaine), le capital productif (machines, outils, bâtiments) et les ressources naturelles. Les matières premières consommées ou transformées sont aussi des ressources, à distinguer du capital durable. Le choix de produire dépend des moyens disponibles, de leur coût et des débouchés espérés.</p><p>Une entreprise privée peut rechercher un profit. Pour cela, elle compare les recettes tirées des ventes aux coûts nécessaires à la production. Une administration publique peut poursuivre d’autres objectifs, par exemple rendre un service accessible.</p></section><section><h3>Recettes, coûts et profit</h3><p>Le chiffre d’affaires correspond au montant des ventes. Le coût total regroupe les charges prises en compte sur la période étudiée. Le profit, ou résultat, est positif quand les recettes dépassent les coûts, négatif dans le cas inverse.</p><aside class=\"ev-formula\"><strong>Chiffre d’affaires = prix unitaire × quantité vendue. CA = P × Q. Profit = chiffre d’affaires − coût total. π = CA − CT. CA : chiffre d’affaires (en €) ; P : prix unitaire (€) ; Q : nombre d’unités vendues ; π (pi) : profit (€) ; CT : coût total (€).</strong></aside><p>Atelier Signet, cas fictif : 2 marque-pages vendus à 12 € ; coût total 16 €. Chiffre d’affaires : 2 × 12 = 24 €. Profit : 24 − 16 = 8 €. C’est le résultat simplifié de cette production.</p></section>",
+      "html": "<section><h3>Transformer des ressources en biens ou services</h3><p>La production est une activité qui crée des biens ou des services. Elle mobilise des facteurs de production : le travail (activité humaine), le capital productif (machines, outils, bâtiments) et les ressources naturelles. Les matières premières consommées ou transformées sont aussi des ressources, à distinguer du capital durable. Le choix de produire dépend des moyens disponibles, de leur coût et des débouchés espérés.</p><p>Une entreprise privée peut rechercher un profit. Pour cela, elle compare les recettes tirées des ventes aux coûts nécessaires à la production. Une administration publique peut poursuivre d’autres objectifs, par exemple rendre un service accessible.</p></section><section><h3>Recettes, coûts et profit</h3><p>Le chiffre d’affaires correspond au montant des ventes. Le coût total regroupe les charges prises en compte sur la période étudiée. Le profit, ou résultat, est positif quand les recettes dépassent les coûts, négatif dans le cas inverse.</p><aside class=\"ev-formula\"><strong><span style=\"color:#174A83\">Chiffre d’affaires</span> = <span style=\"color:#9B5411\">prix unitaire</span> × <span style=\"color:#A12648\">quantité vendue</span>. <span style=\"color:#174A83\">CA</span> = <span style=\"color:#9B5411\">P</span> × <span style=\"color:#A12648\">Q</span>. <span style=\"color:#116B50\">Profit</span> = <span style=\"color:#174A83\">chiffre d’affaires</span> − <span style=\"color:#9B5411\">coût total</span>. <span style=\"color:#116B50\">π</span> = <span style=\"color:#174A83\">CA</span> − <span style=\"color:#9B5411\">CT</span>. <span style=\"color:#174A83\">CA</span> : <span style=\"color:#174A83\">chiffre d’affaires</span> (en €) ; <span style=\"color:#9B5411\">P</span> : <span style=\"color:#9B5411\">prix unitaire</span> (€) ; <span style=\"color:#A12648\">Q</span> : nombre d’unités vendues ; <span style=\"color:#116B50\">π</span> (pi) : <span style=\"color:#116B50\">profit</span> (€) ; <span style=\"color:#9B5411\">CT</span> : <span style=\"color:#9B5411\">coût total</span> (€).</strong></aside><p>Atelier Signet, cas fictif : 2 marque-pages vendus à 12 € ; coût total 16 €. Chiffre d’affaires : 2 × 12 = 24 €. Profit : 24 − 16 = 8 €. C’est le résultat simplifié de cette production.</p></section>",
       "video": null
     },
     {
@@ -398,7 +398,7 @@ Lessons009[2] = {
       "title": "Pourquoi comparer la dernière unité ?",
       "label": "Décider",
       "objective": "Expliquer l’égalisation de la recette et du coût marginaux.",
-      "html": "<section><h3>Le raisonnement marginal du producteur</h3><p>Le raisonnement à la marge consiste à étudier les conséquences d’une unité supplémentaire. Le coût marginal est ce que coûte cette unité en plus ; la recette marginale est ce qu’elle rapporte. Dans un modèle à prix stable, quantités entières et vente de la totalité de la production, la recette marginale est le prix d’une unité.</p><aside class=\"ev-formula\"><strong>Variation du profit = recette marginale − coût marginal. Δπ = Rm − Cm. Δ (delta) signifie variation ; π : profit ; Rm : recette marginale (€) ; Cm : coût marginal (€).</strong></aside></section><section><h3>Choisir un volume pertinent</h3><p>Si l’unité rapporte davantage qu’elle ne coûte, le profit augmente. À l’égalité, elle n’ajoute aucun profit : il peut exister deux volumes également optimaux. Si elle coûte plus qu’elle ne rapporte, le profit baisse. Avec une recette marginale stable et des coûts marginaux croissants, l’égalité représente la zone optimale ; si les quantités sont indivisibles, on peut s’arrêter juste avant qu’une unité ne réduise le profit.</p><div class=\"ev-table-scroll\"><table><thead><tr><th scope=\"col\">Marque-page supplémentaire</th><th scope=\"col\">Recette marginale</th><th scope=\"col\">Coût marginal</th><th scope=\"col\">Effet sur profit</th></tr></thead><tbody><tr><th scope=\"row\">2e</th><td>12 €</td><td>8 €</td><td>+4 €</td></tr><tr><th scope=\"row\">3e</th><td>12 €</td><td>12 €</td><td>0 €</td></tr><tr><th scope=\"row\">4e</th><td>12 €</td><td>17 €</td><td>−5 €</td></tr></tbody></table></div><p>Le troisième marque-page ne change pas le profit, tandis que le quatrième le réduit de 5 €. Avec des coûts marginaux croissants, deux et trois marque-pages donnent le même profit maximal. Ces valeurs sont fournies pour comprendre le mécanisme ; les calculs approfondis seront étudiés au thème V.</p></section>",
+      "html": "<section><h3>Le raisonnement marginal du producteur</h3><p>Le raisonnement à la marge consiste à étudier les conséquences d’une unité supplémentaire. Le coût marginal est ce que coûte cette unité en plus ; la recette marginale est ce qu’elle rapporte. Dans un modèle à prix stable, quantités entières et vente de la totalité de la production, la recette marginale est le prix d’une unité.</p><aside class=\"ev-formula\"><strong><span style=\"color:#116B50\">Variation du profit</span> = <span style=\"color:#174A83\">recette marginale</span> − <span style=\"color:#9B5411\">coût marginal</span>. <span style=\"color:#67419B\">Δ</span><span style=\"color:#116B50\">π</span> = <span style=\"color:#174A83\">Rm</span> − <span style=\"color:#9B5411\">Cm</span>. <span style=\"color:#67419B\">Δ</span> (delta) signifie variation ; <span style=\"color:#116B50\">π</span> : profit ; <span style=\"color:#174A83\">Rm</span> : <span style=\"color:#174A83\">recette marginale</span> (€) ; <span style=\"color:#9B5411\">Cm</span> : <span style=\"color:#9B5411\">coût marginal</span> (€).</strong></aside></section><section><h3>Choisir un volume pertinent</h3><p>Si l’unité rapporte davantage qu’elle ne coûte, le profit augmente. À l’égalité, elle n’ajoute aucun profit : il peut exister deux volumes également optimaux. Si elle coûte plus qu’elle ne rapporte, le profit baisse. Avec une recette marginale stable et des coûts marginaux croissants, l’égalité représente la zone optimale ; si les quantités sont indivisibles, on peut s’arrêter juste avant qu’une unité ne réduise le profit.</p><div class=\"ev-table-scroll\"><table><thead><tr><th scope=\"col\">Marque-page supplémentaire</th><th scope=\"col\">Recette marginale</th><th scope=\"col\">Coût marginal</th><th scope=\"col\">Effet sur profit</th></tr></thead><tbody><tr><th scope=\"row\">2e</th><td>12 €</td><td>8 €</td><td>+4 €</td></tr><tr><th scope=\"row\">3e</th><td>12 €</td><td>12 €</td><td>0 €</td></tr><tr><th scope=\"row\">4e</th><td>12 €</td><td>17 €</td><td>−5 €</td></tr></tbody></table></div><p>Le troisième marque-page ne change pas le profit, tandis que le quatrième le réduit de 5 €. Avec des coûts marginaux croissants, deux et trois marque-pages donnent le même profit maximal. Ces valeurs sont fournies pour comprendre le mécanisme ; les calculs approfondis seront étudiés au thème V.</p></section>",
       "video": null
     }
   ],
@@ -980,14 +980,14 @@ Lessons009[2] = {
               ]
             ]
           },
-          "sourceId": "ÉduVision — situation et données fictives."
+          "sourceId": "Source : ÉduVision — situation et données pédagogiques fictives."
         },
         {
           "id": "Doc2",
           "title": "Ses priorités",
           "text": "Léo préfère dessiner, puis sortir avec ses amis, puis lire un roman graphique. Il choisit finalement le carnet. Le papier recyclé est un avantage supplémentaire à ses yeux. Il lui restera 7 €, insuffisants pour les deux autres options.",
           "visual": null,
-          "sourceId": "ÉduVision — situation et données fictives."
+          "sourceId": "Source : ÉduVision — situation et données pédagogiques fictives."
         }
       ],
       "aei": {
@@ -1040,14 +1040,14 @@ Lessons009[2] = {
               ]
             ]
           },
-          "sourceId": "ÉduVision — situation et données fictives."
+          "sourceId": "Source : ÉduVision — situation et données pédagogiques fictives."
         },
         {
           "id": "Doc2",
           "title": "Une décision de gestion",
           "text": "Maya veut que l’activité soit financièrement viable. Elle cherche à dégager le plus grand profit possible dans les conditions proposées. Elle n’est pas obligée de produire tous les sacs réalisables. Elle dispose de deux heures pour ranger le stand ; le prix de vente reste inchangé pour cette étude.",
           "visual": null,
-          "sourceId": "ÉduVision — situation et données fictives."
+          "sourceId": "Source : ÉduVision — situation et données pédagogiques fictives."
         }
       ],
       "aei": {
@@ -1074,7 +1074,7 @@ Lessons009[2] = {
       {
         "id": "D1",
         "title": "Lina compare ses possibilités",
-        "source": "ÉduVision — situation et données fictives.",
+        "source": "Source : ÉduVision — situation et données pédagogiques fictives.",
         "paragraphs": [
           "Atelier Plume fabrique des carnets personnalisés dans une petite boutique fictive.\nL’atelier emploie une personne et dispose d’une presse.\nLe papier et la couverture sont achetés auprès d’un fournisseur.\nLes carnets sont présentés à un prix de 15 € lors d’une journée portes ouvertes.\nLina souhaite renouveler ses carnets de croquis.\nElle dispose de 30 € d’argent de poche.\nElle hésite entre deux carnets et une place de concert du même prix.\nSon choix dépend de ses goûts et de son budget.\nSon amie lui explique que la satisfaction d’un achat n’est pas la même pour tous.\nL’atelier doit également choisir sa quantité de production.\nIl dispose de ressources limitées pour produire les derniers carnets.\nLe prix de vente reste stable pour l’étude.\nOn suppose que tous les exemplaires produits sont vendus.\nLes données fournies permettent d’observer les décisions de Lina et du producteur.\nVous êtes chargé d’expliquer ces décisions à partir du dossier.\nToutes les données de l’atelier sont fictives et simplifiées.",
           "Lina dispose de 30 € pour ses loisirs du week-end.",
@@ -1112,7 +1112,7 @@ Lessons009[2] = {
       {
         "id": "D2",
         "title": "Les préférences et la satisfaction de Lina",
-        "source": "ÉduVision — situation et données fictives.",
+        "source": "Source : ÉduVision — situation et données pédagogiques fictives.",
         "paragraphs": [
           "Lina parle de ses loisirs avec son amie Nora.",
           "Les deux disposent du même budget, mais Nora préfère les concerts.",
@@ -1149,7 +1149,7 @@ Lessons009[2] = {
       {
         "id": "D3",
         "title": "La production d’Atelier Plume",
-        "source": "ÉduVision — situation et données fictives.",
+        "source": "Source : ÉduVision — situation et données pédagogiques fictives.",
         "paragraphs": [
           "L’atelier fabrique les carnets à partir de papier et de couvertures.",
           "Une personne utilise une presse et des outils durables.",
@@ -1596,7 +1596,7 @@ Lessons009[2] = {
   "art": {
     "alt": ""
   },
-  "question": "Les décisions du consommateur et du producteur"
+  "question": "Comment les consommateurs et les producteurs font-ils des choix avec des ressources limitées ?"
 };
 Neo11[2] = Lessons009[2].comprendre;
 Neo10[2] = Lessons009[2];
@@ -1905,27 +1905,27 @@ Lessons009[9] = {
     {
       "id": "K1",
       "term": "Financement interne et externe",
-      "definition": "Ensemble des moyens utilisés pour obtenir les ressources nécessaires à l’activité ou à un projet."
+      "definition": "Le financement interne mobilise les ressources propres déjà disponibles, notamment l’autofinancement (ressources dégagées par l’activité et conservées). Le financement externe fait appel à des ressources venant d’autres agents, par emprunt ou apport en capital."
     },
     {
       "id": "K2",
       "term": "Financement direct, marché financier et titres",
-      "definition": "L’agent se procure des ressources auprès des investisseurs, notamment en émettant des titres."
+      "definition": "Le financement direct consiste pour un agent à obtenir des fonds auprès d’investisseurs, sans qu’une banque se porte elle-même prêteuse. Le marché financier permet d’émettre et d’échanger des titres : une action donne une part du capital ; une obligation représente une créance sur l’émetteur."
     },
     {
       "id": "K3",
       "term": "Financement indirect, emprunt et risque bancaire",
-      "definition": "Financement assuré par un intermédiaire financier, par exemple une banque accordant un prêt."
+      "definition": "Le financement indirect passe par un intermédiaire financier comme une banque. Un emprunt crée une dette à rembourser selon les conditions du contrat, généralement avec intérêts. La banque doit notamment évaluer et supporter le risque de non-remboursement."
     },
     {
       "id": "K4",
       "term": "Création monétaire par le crédit",
-      "definition": "Le compte de l’emprunteur est crédité et une dette est enregistrée ; de la monnaie scripturale est créée."
+      "definition": "Lorsqu’une banque accorde un crédit, elle crédite le compte de l’emprunteur et enregistre une créance : de la monnaie scripturale est créée. Le remboursement du principal détruit cette monnaie dans le modèle simplifié ; la solvabilité, les règles prudentielles et la liquidité limitent la création."
     },
     {
       "id": "K5",
       "term": "Banque centrale, taux et financement",
-      "definition": "Maintenir la stabilité des prix dans la zone euro."
+      "definition": "La banque centrale conduit la politique monétaire ; dans la zone euro, son objectif principal est la stabilité des prix. Les taux directeurs influencent les conditions de financement des banques et donc le coût des crédits : une hausse tend à rendre le financement plus coûteux et une baisse tend à le faciliter, sans effet automatique."
     }
   ],
   "capacites": [
@@ -2000,7 +2000,7 @@ Lessons009[9] = {
       "title": "Financer un projet avec ses propres ressources",
       "label": "Interne et externe",
       "objective": "Distinguer ressources internes, emprunt et apport de capitaux.",
-      "html": "<section><h3>Le financement donne les moyens d’agir</h3><p>Une entreprise souhaite remplacer une machine, créer un service ou se développer. Un ménage achète un logement, une collectivité construit un équipement. Ces projets exigent de disposer de ressources financières. Le financement désigne l’ensemble des moyens utilisés pour obtenir les ressources nécessaires au fonctionnement ou à l’investissement. Il se distingue du projet lui-même : recevoir un financement ne crée pas immédiatement une production.</p><p>L’autofinancement est un financement interne : l’entreprise mobilise des ressources dégagées par son activité et conservées dans l’entreprise. Elle ne doit ni intérêts à un prêteur ni droits nouveaux à un actionnaire. Mais ces ressources sont limitées et leur utilisation réduit les disponibilités pour d’autres projets. L’argent apporté par un nouvel associé vient de l’extérieur : ce n’est pas de l’autofinancement.</p></section><section><h3>Compléter les ressources disponibles</h3><p>Lorsqu’elles ne suffisent pas, l’agent peut recourir au financement externe : emprunt bancaire ou obligataire, émission d’actions pour les sociétés qui le peuvent. L’emprunt donne lieu à une dette, dont le capital est remboursé selon un contrat, et généralement à des intérêts. Un apport en capital n’est pas un prêt : l’apporteur devient propriétaire d’une part de l’entreprise et accepte un risque.</p><aside class=\"ev-formula\"><strong>Montant restant à financer = montant du projet − ressources internes mobilisées. M = P − R (M, P, R : montants en euros).</strong></aside><p>Cas fictif : Élan Cycle veut acheter une presse de 50 000 €. Elle mobilise 20 000 € de trésorerie issue de son activité : 50 000 − 20 000 = 30 000 € restent à financer. Elle peut combiner plusieurs ressources externes.</p></section>",
+      "html": "<section><h3>Le financement donne les moyens d’agir</h3><p>Une entreprise souhaite remplacer une machine, créer un service ou se développer. Un ménage achète un logement, une collectivité construit un équipement. Ces projets exigent de disposer de ressources financières. Le financement désigne l’ensemble des moyens utilisés pour obtenir les ressources nécessaires au fonctionnement ou à l’investissement. Il se distingue du projet lui-même : recevoir un financement ne crée pas immédiatement une production.</p><p>L’autofinancement est un financement interne : l’entreprise mobilise des ressources dégagées par son activité et conservées dans l’entreprise. Elle ne doit ni intérêts à un prêteur ni droits nouveaux à un actionnaire. Mais ces ressources sont limitées et leur utilisation réduit les disponibilités pour d’autres projets. L’argent apporté par un nouvel associé vient de l’extérieur : ce n’est pas de l’autofinancement.</p></section><section><h3>Compléter les ressources disponibles</h3><p>Lorsqu’elles ne suffisent pas, l’agent peut recourir au financement externe : emprunt bancaire ou obligataire, émission d’actions pour les sociétés qui le peuvent. L’emprunt donne lieu à une dette, dont le capital est remboursé selon un contrat, et généralement à des intérêts. Un apport en capital n’est pas un prêt : l’apporteur devient propriétaire d’une part de l’entreprise et accepte un risque.</p><aside class=\"ev-formula\"><strong><span style=\"color:#116B50\">Montant restant à financer</span> = <span style=\"color:#9B5411\">montant du projet</span> − <span style=\"color:#174A83\">ressources internes mobilisées</span>. <span style=\"color:#116B50\">M</span> = <span style=\"color:#9B5411\">P</span> − <span style=\"color:#174A83\">R</span> (<span style=\"color:#116B50\">M</span>, <span style=\"color:#9B5411\">P</span>, <span style=\"color:#174A83\">R</span> : montants en euros).</strong></aside><p>Cas fictif : Élan Cycle veut acheter une presse de 50 000 €. Elle mobilise 20 000 € de trésorerie issue de son activité : 50 000 − 20 000 = 30 000 € restent à financer. Elle peut combiner plusieurs ressources externes.</p></section>",
       "video": {
         "title": "Le financement des entreprises",
         "url": "https://www.banque-france.fr/fr/publications-et-statistiques/publications/le-financement-des-entreprises",
@@ -2026,7 +2026,7 @@ Lessons009[9] = {
       "title": "Les banques, un circuit indirect",
       "label": "Banques et crédit",
       "objective": "Expliquer l’intermédiation, la création monétaire et les contraintes du crédit.",
-      "html": "<section><h3>La banque prête et examine les risques</h3><p>Le financement indirect passe par une institution financière qui joue un rôle d’intermédiaire. Une banque offre des moyens de paiement, reçoit des dépôts, se finance et accorde des crédits. Le client qui dépose de l’argent a une créance sur la banque ; lorsqu’un autre client emprunte auprès d’elle, celui-ci doit rembourser la banque. Celle-ci assume notamment le risque de non-remboursement.</p><p>Le taux d’intérêt indique le prix du crédit pour une période. La banque vérifie le projet, les ressources et la capacité de remboursement avant de prêter. Elle peut demander une garantie ou refuser le crédit. Elle supporte des charges et doit respecter des règles de prudence ; l’intérêt perçu n’est donc pas entièrement un bénéfice. En France, en 2023, le crédit bancaire représentait 68 % du financement par dette des sociétés non financières (Banque de France, fiche de février 2025) : les banques occupent une place importante.</p><aside class=\"ev-formula\"><strong>Intérêt simple annuel = capital emprunté × taux annuel. I = C × t (I, C en €, t en décimal : 5 % = 0,05). Capital constant, hors frais.</strong></aside><p>Cas fictif : 12 000 € sur un an à 5 % sans frais. I = 12 000 × 0,05 = 600 € ; remboursement = 12 000 + 600 = 12 600 €. Les 600 € rémunèrent le prêteur. Sur plusieurs années, les intérêts dépendent du capital restant dû.</p></section><section><h3>Lorsqu’une banque accorde un crédit</h3><p>En inscrivant le montant du prêt sur le compte de l’emprunteur, la banque crée de la monnaie scripturale et détient en contrepartie une créance. L’emprunteur peut payer ses fournisseurs avec cette monnaie. Le remboursement du principal détruit la monnaie correspondante dans ce mécanisme simplifié. La banque ne se contente donc pas de transférer un dépôt existant et ne crée pas sans limites : solvabilité des clients, règles de capital, liquidité et conditions de refinancement la contraignent.</p></section>",
+      "html": "<section><h3>La banque prête et examine les risques</h3><p>Le financement indirect passe par une institution financière qui joue un rôle d’intermédiaire. Une banque offre des moyens de paiement, reçoit des dépôts, se finance et accorde des crédits. Le client qui dépose de l’argent a une créance sur la banque ; lorsqu’un autre client emprunte auprès d’elle, celui-ci doit rembourser la banque. Celle-ci assume notamment le risque de non-remboursement.</p><p>Le taux d’intérêt indique le prix du crédit pour une période. La banque vérifie le projet, les ressources et la capacité de remboursement avant de prêter. Elle peut demander une garantie ou refuser le crédit. Elle supporte des charges et doit respecter des règles de prudence ; l’intérêt perçu n’est donc pas entièrement un bénéfice. En France, en 2023, le crédit bancaire représentait 68 % du financement par dette des sociétés non financières (Banque de France, fiche de février 2025) : les banques occupent une place importante.</p><aside class=\"ev-formula\"><strong><span style=\"color:#9B5411\">Intérêt simple annuel</span> = <span style=\"color:#174A83\">capital emprunté</span> × <span style=\"color:#67419B\">taux annuel</span>. <span style=\"color:#9B5411\">I</span> = <span style=\"color:#174A83\">C</span> × <span style=\"color:#67419B\">t</span> (<span style=\"color:#9B5411\">I</span>, <span style=\"color:#174A83\">C</span> en €, <span style=\"color:#67419B\">t</span> en décimal : 5 % = 0,05). Capital constant, hors frais.</strong></aside><p>Cas fictif : 12 000 € sur un an à 5 % sans frais. I = 12 000 × 0,05 = 600 € ; remboursement = 12 000 + 600 = 12 600 €. Les 600 € rémunèrent le prêteur. Sur plusieurs années, les intérêts dépendent du capital restant dû.</p></section><section><h3>Lorsqu’une banque accorde un crédit</h3><p>En inscrivant le montant du prêt sur le compte de l’emprunteur, la banque crée de la monnaie scripturale et détient en contrepartie une créance. L’emprunteur peut payer ses fournisseurs avec cette monnaie. Le remboursement du principal détruit la monnaie correspondante dans ce mécanisme simplifié. La banque ne se contente donc pas de transférer un dépôt existant et ne crée pas sans limites : solvabilité des clients, règles de capital, liquidité et conditions de refinancement la contraignent.</p></section>",
       "video": null
     },
     {
@@ -2615,7 +2615,7 @@ Lessons009[9] = {
               ]
             ]
           },
-          "sourceId": "ÉduVision · données fictives"
+          "sourceId": "Source : ÉduVision — situation et données pédagogiques fictives."
         }
       ],
       "problem": "Pourquoi un crédit bancaire peut-il permettre à Salomé de réaliser son investissement ?",
@@ -2660,7 +2660,7 @@ Lessons009[9] = {
               ]
             ]
           },
-          "sourceId": "ÉduVision · données fictives"
+          "sourceId": "Source : ÉduVision — situation et données pédagogiques fictives."
         }
       ],
       "problem": "Pourquoi l’émission d’actions permet-elle à Vélopousse de se financer sans créer une dette de remboursement ?",
@@ -2688,7 +2688,7 @@ Lessons009[9] = {
       {
         "id": "D1",
         "title": "Le projet de modernisation",
-        "source": "ÉduVision · données fictives",
+        "source": "Source : ÉduVision — situation et données pédagogiques fictives.",
         "paragraphs": [
           "Une petite société fictive, Atelier Horizon, fabrique des meubles pour les entreprises.\nElle a reçu des commandes pour équiper deux espaces de travail collectifs.\nLe matériel actuel permet difficilement de respecter les délais annoncés.\nLe responsable de production propose d’acquérir une nouvelle machine de découpe.\nLe comptable présente le prix du projet et les ressources internes mobilisables.\nL’équipe souhaite conserver une marge de trésorerie pour payer les fournisseurs.\nLe dirigeant rencontre une banque afin d’étudier une offre de crédit.\nLa durée et le prix du prêt sont précisés dans les documents.\nUne investisseuse a aussi manifesté son intérêt pour le projet.\nElle se dit prête à souscrire des actions nouvelles de la société.\nLes deux offres constituent des possibilités et ne sont pas encore acceptées.\nLe dirigeant souhaite comparer les conséquences des modes de financement.\nIl s’interroge aussi sur l’évolution du coût des crédits dans l’économie.\nLe dossier présente un exemple simplifié de modification des taux.\nToutes les données de l’atelier et les taux illustratifs sont fictifs.\nTu dois établir une analyse économique pour éclairer le choix du dirigeant.\nPour chaque calcul, indique le raisonnement, le résultat et l’unité.",
           "Atelier Horizon vend des meubles de travail à des entreprises et facture ses commandes.",
@@ -2726,7 +2726,7 @@ Lessons009[9] = {
       {
         "id": "D2",
         "title": "Deux offres pour compléter le financement",
-        "source": "ÉduVision · données fictives",
+        "source": "Source : ÉduVision — situation et données pédagogiques fictives.",
         "paragraphs": [
           "La banque a étudié les comptes de l’entreprise et la stabilité de ses commandes.",
           "Elle propose un emprunt remboursé en une seule fois après un an.",
@@ -2759,7 +2759,7 @@ Lessons009[9] = {
       {
         "id": "D3",
         "title": "Le crédit et son environnement économique",
-        "source": "ÉduVision · données fictives",
+        "source": "Source : ÉduVision — situation et données pédagogiques fictives.",
         "paragraphs": [
           "Une banque peut inscrire le montant du crédit sur le compte du client au moment de l’octroi.",
           "Cette opération crée une créance de la banque et une dette de l’entreprise.",
@@ -3198,7 +3198,7 @@ Lessons009[9] = {
   "art": {
     "alt": ""
   },
-  "question": "Les modalités de financement de l’activité économique"
+  "question": "Comment les agents économiques trouvent-ils les ressources pour financer leurs projets ?"
 };
 Neo11[9] = Lessons009[9].comprendre;
 Neo10[9] = Lessons009[9];
@@ -3527,27 +3527,27 @@ Lessons009[10] = {
     {
       "id": "K1",
       "term": "Marché pertinent et intervenants",
-      "definition": "Espace réel ou virtuel où offreurs et demandeurs souhaitent échanger un bien ou un service."
+      "definition": "Un marché est un espace réel ou virtuel où des offreurs proposent des biens ou services et des demandeurs souhaitent les acheter ; des intermédiaires peuvent faciliter les échanges. Le marché pertinent regroupe des offres suffisamment substituables, dans une zone où les conditions de concurrence sont comparables."
     },
     {
       "id": "K2",
       "term": "Concurrence, oligopole, monopole, cartel et barrières",
-      "definition": "Rivalité entre vendeurs qui cherchent à gagner des acheteurs."
+      "definition": "La concurrence est la rivalité entre vendeurs pour attirer des acheteurs. Un oligopole compte quelques offreurs dominants ; un monopole un seul offreur sur le marché délimité. Un cartel est une entente visant à réduire la rivalité ; une barrière à l’entrée rend l’arrivée de nouveaux concurrents difficile."
     },
     {
       "id": "K3",
       "term": "Parts et indices de concentration",
-      "definition": "Ventes de l’entreprise / ventes totales du même marché × 100."
+      "definition": "La part de marché est le rapport entre les ventes d’une entreprise et les ventes totales du même marché, multiplié par 100. Les indices de concentration résument la répartition des parts : le CR2 additionne les deux plus grandes parts, l’IHH (indice de Herfindahl-Hirschman) additionne les carrés de toutes les parts exprimées en pourcentage."
     },
     {
       "id": "K4",
       "term": "Offre, demande, équilibre et coût marginal",
-      "definition": "Prix auquel les quantités offertes et demandées sont égales."
+      "definition": "L’offre désigne les quantités que les producteurs sont disposés à vendre à un prix donné ; la demande, les quantités que les acheteurs souhaitent acquérir. Au prix d’équilibre, ces quantités sont égales. Le coût marginal est le supplément de coût provoqué par une unité produite en plus."
     },
     {
       "id": "K5",
       "term": "Élasticités prix-demande et croisée",
-      "definition": "Variation relative (%) de la quantité demandée / variation relative (%) du prix."
+      "definition": "L’élasticité prix-demande rapporte la variation en pourcentage de la quantité demandée d’un produit à la variation en pourcentage de son prix. L’élasticité croisée rapporte la variation en pourcentage de la demande d’un produit A à celle du prix d’un produit B : son signe renseigne notamment sur la substitution ou la complémentarité."
     }
   ],
   "capacites": [
@@ -3623,7 +3623,7 @@ Lessons009[10] = {
       "title": "Mesurer l’intensité de la concurrence",
       "label": "La concentration",
       "objective": "Distinguer concurrence, oligopole et monopole en mobilisant des indicateurs de concentration.",
-      "html": "<section><h3>Trois structures, des situations diverses</h3><p>La concurrence désigne une rivalité entre vendeurs qui cherchent à attirer des acheteurs. Lorsque de nombreux producteurs proposent des biens proches, aucun ne contrôle seul le prix. En oligopole, quelques offreurs se partagent l’essentiel du marché et tiennent compte de leurs rivaux. Un monopole correspond à un seul offreur sur le marché délimité. Un oligopole ou un monopole relève de la concurrence imparfaite. La concurrence imparfaite comprend également des marchés où les produits se distinguent fortement.</p><p>Un cartel est une entente entre concurrents visant à réduire la rivalité, par exemple en fixant ensemble leurs prix. Il ne faut pas le confondre avec l’oligopole : un petit nombre de vendeurs peut rester en concurrence. Un monopole n’est pas en soi la preuve d’une pratique illicite.</p></section><section><h3>Lire les parts de marché</h3><p>La concentration mesure à quel point les ventes sont réparties entre un nombre restreint d’entreprises. Pour une même période, un même territoire et une même unité, on calcule d’abord la part de marché de chacune. Le ratio de concentration des deux principaux offreurs (CR2) est la somme des deux plus grandes parts. L’indice de Herfindahl-Hirschman (IHH) additionne les carrés des parts en pourcentage. Un indice élevé alerte, mais ne suffit pas à lui seul : il faut examiner notamment les possibilités d’entrée et les substituts.</p><aside class=\"ev-formula\"><strong>Part de marché (%) = ventes de l’entreprise / ventes totales × 100 ; PM = V/VT × 100 (V et VT dans la même unité). CR2 = PM₁ + PM₂ (les deux plus grandes parts).</strong></aside><div class=\"ev-table-scroll\"><table><thead><tr><th scope=\"col\">Vendeur</th><th scope=\"col\">Ventes (unités)</th><th scope=\"col\">Part</th></tr></thead><tbody><tr><th scope=\"row\">A</th><td>600</td><td>60 %</td></tr><tr><th scope=\"row\">B</th><td>250</td><td>25 %</td></tr><tr><th scope=\"row\">C</th><td>150</td><td>15 %</td></tr><tr><th scope=\"row\">Total</th><td>1000</td><td>100 %</td></tr></tbody></table></div><p>Cas fictif : A = 600/1 000 × 100 = 60 %, B = 250/1 000 × 100 = 25 %, C = 15 %. CR2 = 60 + 25 = 85 % : deux vendeurs réalisent l’essentiel des ventes (oligopole). IHH = 60² + 25² + 15² = 4 450 (carrés des parts, sans unité). Aucun seuil juridique utilisé.</p></section>",
+      "html": "<section><h3>Trois structures, des situations diverses</h3><p>La concurrence désigne une rivalité entre vendeurs qui cherchent à attirer des acheteurs. Lorsque de nombreux producteurs proposent des biens proches, aucun ne contrôle seul le prix. En oligopole, quelques offreurs se partagent l’essentiel du marché et tiennent compte de leurs rivaux. Un monopole correspond à un seul offreur sur le marché délimité. Un oligopole ou un monopole relève de la concurrence imparfaite. La concurrence imparfaite comprend également des marchés où les produits se distinguent fortement.</p><p>Un cartel est une entente entre concurrents visant à réduire la rivalité, par exemple en fixant ensemble leurs prix. Il ne faut pas le confondre avec l’oligopole : un petit nombre de vendeurs peut rester en concurrence. Un monopole n’est pas en soi la preuve d’une pratique illicite.</p></section><section><h3>Lire les parts de marché</h3><p>La concentration mesure à quel point les ventes sont réparties entre un nombre restreint d’entreprises. Pour une même période, un même territoire et une même unité, on calcule d’abord la part de marché de chacune. Le ratio de concentration des deux principaux offreurs (CR2) est la somme des deux plus grandes parts. L’indice de Herfindahl-Hirschman (IHH) additionne les carrés des parts en pourcentage. Un indice élevé alerte, mais ne suffit pas à lui seul : il faut examiner notamment les possibilités d’entrée et les substituts.</p><aside class=\"ev-formula\"><strong><span style=\"color:#67419B\">Part de marché</span> (%) = <span style=\"color:#174A83\">ventes de l’entreprise</span> / <span style=\"color:#A12648\">ventes totales</span> × 100 ; <span style=\"color:#67419B\">PM</span> = <span style=\"color:#174A83\">V</span>/<span style=\"color:#A12648\">VT</span> × 100 (<span style=\"color:#174A83\">V</span> et <span style=\"color:#A12648\">VT</span> dans la même unité). <span style=\"color:#67419B\">CR2</span> = <span style=\"color:#67419B\">PM₁</span> + <span style=\"color:#67419B\">PM₂</span> (les deux plus grandes parts).</strong></aside><div class=\"ev-table-scroll\"><table><thead><tr><th scope=\"col\">Vendeur</th><th scope=\"col\">Ventes (unités)</th><th scope=\"col\">Part</th></tr></thead><tbody><tr><th scope=\"row\">A</th><td>600</td><td>60 %</td></tr><tr><th scope=\"row\">B</th><td>250</td><td>25 %</td></tr><tr><th scope=\"row\">C</th><td>150</td><td>15 %</td></tr><tr><th scope=\"row\">Total</th><td>1000</td><td>100 %</td></tr></tbody></table></div><p>Cas fictif : A = 600/1 000 × 100 = 60 %, B = 250/1 000 × 100 = 25 %, C = 15 %. CR2 = 60 + 25 = 85 % : deux vendeurs réalisent l’essentiel des ventes (oligopole). IHH = 60² + 25² + 15² = 4 450 (carrés des parts, sans unité). Aucun seuil juridique utilisé.</p></section>",
       "video": null
     },
     {
@@ -3631,7 +3631,7 @@ Lessons009[10] = {
       "title": "La rencontre de l’offre et de la demande",
       "label": "Le prix",
       "objective": "Lire un prix d’équilibre et relier le coût marginal au prix concurrentiel.",
-      "html": "<section><h3>Un prix qui ajuste les échanges</h3><p>Toutes choses égales par ailleurs, lorsque le prix augmente, la demande tend à diminuer et l’offre généralement à augmenter (en quantités). Au prix d’équilibre, les quantités offertes et demandées sont égales. À un prix inférieur, une demande excédentaire peut favoriser une hausse du prix ; à un prix supérieur, une offre excédentaire peut inciter les vendeurs à le réduire. Ce mécanisme est un modèle, non une garantie de convergence instantanée.</p><div class=\"ev-table-scroll\"><table><thead><tr><th scope=\"col\">Prix du kg</th><th scope=\"col\">Offre (kg)</th><th scope=\"col\">Demande (kg)</th></tr></thead><tbody><tr><th scope=\"row\">2 €</th><td>40</td><td>100</td></tr><tr><th scope=\"row\">3 €</th><td>70</td><td>70</td></tr><tr><th scope=\"row\">4 €</th><td>100</td><td>40</td></tr></tbody></table></div><p>Marché fictif : à 3 €, offre = demande = 70 kg, donc équilibre. À 2 €, demande − offre = 100 − 40 = 60 kg manquants ; à 4 €, offre − demande = 100 − 40 = 60 kg d’invendus possibles.</p></section><section><h3>Le coût marginal et le prix</h3><p>Le coût marginal est le supplément de coût provoqué par une unité supplémentaire produite. Si une petite entreprise ne peut pas influencer le prix d’un marché très concurrentiel, produire une unité supplémentaire lui apporte ce prix en recette. Elle a intérêt à l’ajouter si ce prix couvre le coût marginal. Dans le modèle concurrentiel standard, la quantité optimale se trouve autour de l’égalité prix/coût marginal (si les conditions de production le permettent). Un vendeur disposant d’un pouvoir de marché peut, quant à lui, avoir davantage de marge pour fixer un prix au-dessus du coût marginal.</p><aside class=\"ev-formula\"><strong>Coût marginal d’une unité = coût total après − coût total avant. Cm = CT après − CT avant (CT : coût total ; Cm, CT en euros).</strong></aside><p>Cas fictif : 100 unités coûtent 280 €, 101 coûtent 283 €. Cm = 283 − 280 = 3 €. Vendue 4 €, la 101e ajoute 4 − 3 = 1 € au résultat. Coût moyen différent : 283/101 ≈ 2,80 € par unité.</p></section>",
+      "html": "<section><h3>Un prix qui ajuste les échanges</h3><p>Toutes choses égales par ailleurs, lorsque le prix augmente, la demande tend à diminuer et l’offre généralement à augmenter (en quantités). Au prix d’équilibre, les quantités offertes et demandées sont égales. À un prix inférieur, une demande excédentaire peut favoriser une hausse du prix ; à un prix supérieur, une offre excédentaire peut inciter les vendeurs à le réduire. Ce mécanisme est un modèle, non une garantie de convergence instantanée.</p><div class=\"ev-table-scroll\"><table><thead><tr><th scope=\"col\">Prix du kg</th><th scope=\"col\">Offre (kg)</th><th scope=\"col\">Demande (kg)</th></tr></thead><tbody><tr><th scope=\"row\">2 €</th><td>40</td><td>100</td></tr><tr><th scope=\"row\">3 €</th><td>70</td><td>70</td></tr><tr><th scope=\"row\">4 €</th><td>100</td><td>40</td></tr></tbody></table></div><p>Marché fictif : à 3 €, offre = demande = 70 kg, donc équilibre. À 2 €, demande − offre = 100 − 40 = 60 kg manquants ; à 4 €, offre − demande = 100 − 40 = 60 kg d’invendus possibles.</p></section><section><h3>Le coût marginal et le prix</h3><p>Le coût marginal est le supplément de coût provoqué par une unité supplémentaire produite. Si une petite entreprise ne peut pas influencer le prix d’un marché très concurrentiel, produire une unité supplémentaire lui apporte ce prix en recette. Elle a intérêt à l’ajouter si ce prix couvre le coût marginal. Dans le modèle concurrentiel standard, la quantité optimale se trouve autour de l’égalité prix/coût marginal (si les conditions de production le permettent). Un vendeur disposant d’un pouvoir de marché peut, quant à lui, avoir davantage de marge pour fixer un prix au-dessus du coût marginal.</p><aside class=\"ev-formula\"><strong><span style=\"color:#9B5411\">Coût marginal</span> d’une unité = <span style=\"color:#9B5411\">coût total</span> après − <span style=\"color:#9B5411\">coût total</span> avant. <span style=\"color:#9B5411\">Cm</span> = <span style=\"color:#9B5411\">CT</span> après − <span style=\"color:#9B5411\">CT</span> avant (<span style=\"color:#9B5411\">CT</span> : <span style=\"color:#9B5411\">coût total</span> ; <span style=\"color:#9B5411\">Cm</span>, <span style=\"color:#9B5411\">CT</span> en euros).</strong></aside><p>Cas fictif : 100 unités coûtent 280 €, 101 coûtent 283 €. Cm = 283 − 280 = 3 €. Vendue 4 €, la 101e ajoute 4 − 3 = 1 € au résultat. Coût moyen différent : 283/101 ≈ 2,80 € par unité.</p></section>",
       "video": null
     },
     {
@@ -3639,12 +3639,12 @@ Lessons009[10] = {
       "title": "Comprendre la réaction des acheteurs aux prix",
       "label": "Les élasticités",
       "objective": "Calculer une élasticité simple et interpréter son signe et sa valeur.",
-      "html": "<section><h3>La sensibilité de la demande au prix</h3><p>L’élasticité prix-demande mesure la réaction de la quantité demandée à une variation du prix, relativement à la situation initiale. On utilise des taux de variation en pourcentage et on raisonne toutes choses égales par ailleurs. Elle est généralement négative : lorsque le prix augmente, les achats baissent. Une valeur absolue supérieure à 1 indique une réaction proportionnellement forte ; inférieure à 1, une réaction faible ; égale à 1, une réaction proportionnelle. La disponibilité de substituts influence la sensibilité. Entre 2021 et 2022, l’Institut national de la statistique et des études économiques (Insee) estime pour les achats étudiés dans les magasins du groupe Casino en France une baisse moyenne des quantités vendues de 0,6 % pour 1 % de hausse du prix (Insee Analyses 113, 2025).</p><aside class=\"ev-formula\"><strong>Élasticité prix-demande = variation relative de la demande / variation relative du prix. e = tQ/tP (tQ, tP : taux en %). Taux (%) = (valeur finale − valeur initiale) / valeur initiale × 100.</strong></aside><p>Cas fictif : prix 10 → 11 €, tP = (11 − 10)/10 × 100 = +10 % ; achats 200 → 160, tQ = (160 − 200)/200 × 100 = −20 %. e = −20/10 = −2 : demande très sensible, inversement au prix, dans ce cas.</p></section><section><h3>L’élasticité croisée</h3><p>L’élasticité croisée mesure comment la demande d’un produit A réagit à une variation du prix d’un produit B. Elle est généralement positive pour des substituts, négative pour des compléments, proche de zéro si les produits sont peu liés. Ce sont des indices économiques, non des preuves isolées d’un marché pertinent.</p><aside class=\"ev-formula\"><strong>Élasticité croisée = variation relative de la demande A / variation relative du prix B. ec = tQA/tPB (tQA, tPB : taux en %, A et B désignent deux produits).</strong></aside><p>Cas fictif : prix du train +10 %, billets de bus +5 %. ec = +5/+10 = +0,5 : le signe positif est compatible avec des trajets substituables.</p></section>",
+      "html": "<section><h3>La sensibilité de la demande au prix</h3><p>L’élasticité prix-demande mesure la réaction de la quantité demandée à une variation du prix, relativement à la situation initiale. On utilise des taux de variation en pourcentage et on raisonne toutes choses égales par ailleurs. Elle est généralement négative : lorsque le prix augmente, les achats baissent. Une valeur absolue supérieure à 1 indique une réaction proportionnellement forte ; inférieure à 1, une réaction faible ; égale à 1, une réaction proportionnelle. La disponibilité de substituts influence la sensibilité. Entre 2021 et 2022, l’Institut national de la statistique et des études économiques (Insee) estime pour les achats étudiés dans les magasins du groupe Casino en France une baisse moyenne des quantités vendues de 0,6 % pour 1 % de hausse du prix (Insee Analyses 113, 2025).</p><aside class=\"ev-formula\"><strong><span style=\"color:#67419B\">Élasticité prix-demande</span> = <span style=\"color:#A12648\">variation relative de la demande</span> / <span style=\"color:#9B5411\">variation relative du prix</span>. <span style=\"color:#67419B\">e</span> = <span style=\"color:#A12648\">tQ</span>/<span style=\"color:#9B5411\">tP</span> (<span style=\"color:#A12648\">tQ</span>, <span style=\"color:#9B5411\">tP</span> : taux en %). <span style=\"color:#67419B\">Taux</span> (%) = (<span style=\"color:#174A83\">valeur finale</span> − <span style=\"color:#9B5411\">valeur initiale</span>) / <span style=\"color:#9B5411\">valeur initiale</span> × 100.</strong></aside><p>Cas fictif : prix 10 → 11 €, tP = (11 − 10)/10 × 100 = +10 % ; achats 200 → 160, tQ = (160 − 200)/200 × 100 = −20 %. e = −20/10 = −2 : demande très sensible, inversement au prix, dans ce cas.</p></section><section><h3>L’élasticité croisée</h3><p>L’élasticité croisée mesure comment la demande d’un produit A réagit à une variation du prix d’un produit B. Elle est généralement positive pour des substituts, négative pour des compléments, proche de zéro si les produits sont peu liés. Ce sont des indices économiques, non des preuves isolées d’un marché pertinent.</p><aside class=\"ev-formula\"><strong><span style=\"color:#67419B\">Élasticité croisée</span> = <span style=\"color:#A12648\">variation relative de la demande</span> A / <span style=\"color:#9B5411\">variation relative du prix</span> B. <span style=\"color:#67419B\">ec</span> = <span style=\"color:#A12648\">tQA</span>/<span style=\"color:#9B5411\">tPB</span> (<span style=\"color:#A12648\">tQA</span>, <span style=\"color:#9B5411\">tPB</span> : taux en %, A et B désignent deux produits).</strong></aside><p>Cas fictif : prix du train +10 %, billets de bus +5 %. ec = +5/+10 = +0,5 : le signe positif est compatible avec des trajets substituables.</p></section>",
       "video": {
         "title": "Les bénéfices de la concurrence",
         "url": "https://www.autoritedelaconcurrence.fr/fr/les-vertus-de-la-concurrence",
         "author": "Autorité de la concurrence – Emmanuel Combe (intervention historique)",
-        "usage": "Vidéo facultative, pour relier choix des acheteurs, pression concurrentielle et prix. Connexion requise ; pas de preuve de progression supplémentaire.",
+        "usage": "Vidéo facultative, pour relier choix des acheteurs, pression concurrentielle et prix.",
         "qrPng": "qr/C10-L4.svg",
         "titre": "Les bénéfices de la concurrence",
         "source": "Autorité de la concurrence – Emmanuel Combe (intervention historique)",
@@ -4229,14 +4229,14 @@ Lessons009[10] = {
               ]
             ]
           },
-          "sourceId": "ÉduVision · données fictives"
+          "sourceId": "Source : ÉduVision — situation et données pédagogiques fictives."
         },
         {
           "id": "Doc2",
           "title": "La décision du vendeur",
           "text": "Le gérant de Soleil veut conserver ses clients habituels. Son comptoir est décoré de fleurs jaunes et son menu est refait le lundi. Il indique qu’il étudiera les offres du nouveau voisin avant toute modification du tarif. Les deux stands vendent le même jour à la même clientèle.",
           "visual": null,
-          "sourceId": "ÉduVision · données fictives"
+          "sourceId": "Source : ÉduVision — situation et données pédagogiques fictives."
         }
       ],
       "aei": {
@@ -4284,14 +4284,14 @@ Lessons009[10] = {
               ]
             ]
           },
-          "sourceId": "ÉduVision · données fictives"
+          "sourceId": "Source : ÉduVision — situation et données pédagogiques fictives."
         },
         {
           "id": "Doc2",
           "title": "Le club voisin",
           "text": "Le club voisin offre des jeux comparables et se trouve à dix minutes de la salle. L’association vient par ailleurs de repeindre sa vitrine en bleu. Lina explique qu’une différence de prix pourrait suffire à la faire changer de club.",
           "visual": null,
-          "sourceId": "ÉduVision · données fictives"
+          "sourceId": "Source : ÉduVision — situation et données pédagogiques fictives."
         }
       ],
       "aei": {
@@ -4318,7 +4318,7 @@ Lessons009[10] = {
       {
         "id": "D1",
         "title": "Le périmètre et les ventes de repas à emporter",
-        "source": "ÉduVision · données fictives",
+        "source": "Source : ÉduVision — situation et données pédagogiques fictives.",
         "paragraphs": [
           "Le quartier des Tilleuls est un lieu fictif situé dans une ville moyenne.\nPrès du pôle de formation, les élèves et les salariés ont une courte pause déjeuner.\nIls recherchent des repas individuels prêts à emporter.\nPlusieurs kiosques se partagent les ventes actuelles.\nCertains ont leur clientèle habituelle et proposent des recettes différentes.\nLa distance et le temps de service sont importants pour les acheteurs.\nLa direction du pôle souhaite mieux comprendre le fonctionnement de ce marché.\nElle interroge les vendeurs et les clients sur leurs habitudes.\nLe prix de vente varie selon les menus et les heures de la journée.\nLes gestionnaires disposent aussi d’une étude théorique sur l’offre et la demande de repas standards.\nIls observent une modification des achats à la suite d’une variation de prix.\nUn emplacement inutilisé pourrait permettre une nouvelle installation.\nLes vendeurs actuels ne savent pas encore si un concurrent s’y installera.\nTu es chargé de présenter un diagnostic argumenté sur les conditions de concurrence.\nLes quatre documents contiennent des données fictives conçues pour ce devoir.\nLes calculs doivent être justifiés et interprétés au regard du marché étudié.",
           "Une enquête locale fictive concerne les repas à emporter pendant la pause déjeuner du pôle.",
@@ -4364,7 +4364,7 @@ Lessons009[10] = {
       {
         "id": "D2",
         "title": "Un prix de marché pour le repas standard",
-        "source": "ÉduVision · données fictives",
+        "source": "Source : ÉduVision — situation et données pédagogiques fictives.",
         "paragraphs": [
           "Pour comprendre le mécanisme de prix, l’équipe réalise un exercice de modélisation sur un repas identique.",
           "Elle suppose que la qualité, les revenus des acheteurs et les coûts ne changent pas pendant cet exercice.",
@@ -4405,7 +4405,7 @@ Lessons009[10] = {
       {
         "id": "D3",
         "title": "Une variation du tarif et les réactions des clients",
-        "source": "ÉduVision · données fictives",
+        "source": "Source : ÉduVision — situation et données pédagogiques fictives.",
         "paragraphs": [
           "Le kiosque Pomme étudie un changement de prix pour son repas standard.",
           "Il observe la quantité souhaitée par un même groupe de clients dans deux scénarios.",
@@ -4446,7 +4446,7 @@ Lessons009[10] = {
       {
         "id": "D4",
         "title": "Un nouveau kiosque possible au printemps",
-        "source": "ÉduVision · données fictives",
+        "source": "Source : ÉduVision — situation et données pédagogiques fictives.",
         "paragraphs": [
           "La mairie du quartier étudie la location d’un emplacement près de la sortie du pôle.",
           "L’emplacement était jusque-là inutilisé parce que le raccordement électrique et la ventilation manquaient.",
@@ -4886,7 +4886,7 @@ Lessons009[10] = {
   "art": {
     "alt": ""
   },
-  "question": "L’intensité de la concurrence selon les marchés"
+  "question": "Comment la concurrence entre les vendeurs influence-t-elle les prix et les choix des acheteurs ?"
 };
 Neo11[10] = Lessons009[10].comprendre;
 Neo10[10] = Lessons009[10];
@@ -5199,27 +5199,27 @@ Lessons009[11] = {
     {
       "id": "K1",
       "term": "Concurrence par les prix et différenciation hors prix",
-      "definition": "Pour rendre leur offre distincte et attirer ou conserver des clients malgré la concurrence."
+      "definition": "La concurrence par les prix consiste à proposer une offre à prix attractif, notamment grâce à des coûts réduits. La différenciation hors prix distingue une offre par sa qualité, son design, ses caractéristiques ou ses services, afin d’attirer ou de fidéliser les clients."
     },
     {
       "id": "K2",
       "term": "Innovation de produit et de procédé",
-      "definition": "Produit nouveau ou sensiblement amélioré commercialisé, ou procédé nouveau ou sensiblement amélioré mis en œuvre."
+      "definition": "Une innovation de produit est un bien ou service nouveau ou sensiblement amélioré effectivement commercialisé. Une innovation de procédé est une méthode de production, de distribution ou d’organisation nouvelle ou sensiblement améliorée effectivement mise en œuvre."
     },
     {
       "id": "K3",
       "term": "Avantage temporaire, rente et imitation",
-      "definition": "Possibilité pour une entreprise d’influencer son prix grâce à l’absence ou à la faiblesse d’alternatives proches."
+      "definition": "Une innovation peut procurer un avantage temporaire et un pouvoir de marché lorsque les alternatives sont rares. La rente d’innovation est le surprofit éventuellement obtenu grâce à cet avantage ; l’imitation, l’apparition de substituts et l’entrée de concurrents peuvent le réduire."
     },
     {
       "id": "K4",
       "term": "Coûts moyen, marginal et résultat ; choix de prix",
-      "definition": "Coût qui ne varie pas avec la quantité produite dans la période et la capacité considérées."
+      "definition": "Le coût moyen est le coût total divisé par la quantité produite ; le coût marginal est le supplément de coût d’une unité de plus. Le résultat est la différence entre recettes et coûts totaux. Pour choisir son prix, l’entreprise tient compte des coûts, de la demande et de l’intensité concurrentielle."
     },
     {
       "id": "K5",
       "term": "Prix relatifs, caractéristiques et effets pour le consommateur",
-      "definition": "Rapport entre le prix du bien étudié et celui du produit repère."
+      "definition": "Un prix relatif rapporte le prix d’un produit à celui d’un bien ou panier repère dans la même monnaie. L’innovation et l’imitation peuvent accroître les choix, améliorer les caractéristiques (qualité, autonomie, durabilité) et réduire les prix relatifs ; une baisse relative n’est pas nécessairement une baisse du prix en euros."
     }
   ],
   "capacites": [
@@ -5300,7 +5300,7 @@ Lessons009[11] = {
         "title": "T’as capté ? Épisode 21 — La destruction créatrice",
         "url": "https://www.citeco.fr/t-as-capte/episode-21-la-destruction-creatrice",
         "author": "Citéco — Cité de l’économie",
-        "usage": "Vidéo facultative, pour comprendre le renouvellement des produits et les avantages temporaires liés à l’innovation. Connexion requise ; pas de preuve de progression.",
+        "usage": "Vidéo facultative, pour comprendre le renouvellement des produits et les avantages temporaires liés à l’innovation.",
         "qrPng": "qr/C11-L2.svg",
         "titre": "T’as capté ? Épisode 21 — La destruction créatrice",
         "source": "Citéco — Cité de l’économie",
@@ -5312,7 +5312,7 @@ Lessons009[11] = {
       "title": "Des coûts aux décisions de prix",
       "label": "Les coûts",
       "objective": "Calculer et interpréter les coûts moyen et marginal et relier coûts et prix.",
-      "html": "<section><h3>Deux indicateurs différents</h3><p>Le coût total de production comprend les coûts fixes sur la période et ceux qui varient avec la quantité produite. Le coût moyen est le coût total rapporté au nombre d’unités produites. Le coût marginal est le supplément de coût provoqué par la production d’une unité de plus. Lorsque les coûts fixes se répartissent sur davantage d’unités, le coût moyen peut diminuer. Le coût marginal peut néanmoins augmenter à l’approche d’une limite de capacité.</p><aside class=\"ev-formula\"><strong>Coût moyen = coût total / quantité produite. CM = CT/Q ; coût marginal = variation du coût total / variation de quantité. Cm = ΔCT/ΔQ (CT en €, Q en unités, Δ signifie variation ; CM, Cm en €/unité).</strong></aside><div class=\"ev-table-scroll\"><table><thead><tr><th scope=\"col\">Production</th><th scope=\"col\">Coût total</th><th scope=\"col\">Coût moyen</th></tr></thead><tbody><tr><th scope=\"row\">30</th><td>240 €</td><td>8 €</td></tr><tr><th scope=\"row\">31</th><td>246 €</td><td>7,94 € (arrondi)</td></tr></tbody></table></div><p>Cas fictif : CM = 240/30 = 8 €, puis 246/31 ≈ 7,94 € par unité. Cm = (246 − 240)/(31 − 30) = 6 € : le coût de la 31e unité. Vendue 9 € à prix inchangé, elle ajoute 9 − 6 = 3 € au résultat.</p></section><section><h3>Le prix dépend de plusieurs éléments</h3><p>La recette marginale est la recette totale supplémentaire liée à la vente d’une unité de plus. À prix donné, vendre une unité supplémentaire améliore le résultat si sa recette marginale dépasse son coût marginal ; dans le modèle standard, lorsque ces deux grandeurs s’égalisent, l’entreprise cesse d’augmenter sa production si les unités suivantes coûtent plus qu’elles ne rapportent. Pour dégager un résultat total positif, les recettes totales doivent toutefois dépasser tous les coûts. En concurrence forte, un vendeur dispose de peu de liberté tarifaire ; une réduction des coûts peut l’aider à rester compétitif. Un vendeur dont l’offre est mieux différenciée peut obtenir un prix supérieur, si les clients y sont prêts. Un marché concentré ne garantit donc pas un prix élevé.</p><aside class=\"ev-formula\"><strong>Résultat = recettes totales − coûts totaux. R = RT − CT (R, RT et CT en euros).</strong></aside></section>",
+      "html": "<section><h3>Deux indicateurs différents</h3><p>Le coût total de production comprend les coûts fixes sur la période et ceux qui varient avec la quantité produite. Le coût moyen est le coût total rapporté au nombre d’unités produites. Le coût marginal est le supplément de coût provoqué par la production d’une unité de plus. Lorsque les coûts fixes se répartissent sur davantage d’unités, le coût moyen peut diminuer. Le coût marginal peut néanmoins augmenter à l’approche d’une limite de capacité.</p><aside class=\"ev-formula\"><strong><span style=\"color:#9B5411\">Coût moyen</span> = <span style=\"color:#9B5411\">coût total</span> / <span style=\"color:#A12648\">quantité produite</span>. <span style=\"color:#9B5411\">CMoy</span> = <span style=\"color:#9B5411\">CT</span>/<span style=\"color:#A12648\">Q</span> ; <span style=\"color:#9B5411\">coût marginal</span> = variation du <span style=\"color:#9B5411\">coût total</span> / variation de <span style=\"color:#A12648\">quantité</span>. <span style=\"color:#9B5411\">Cm</span> = <span style=\"color:#67419B\">Δ</span><span style=\"color:#9B5411\">CT</span>/<span style=\"color:#67419B\">Δ</span><span style=\"color:#A12648\">Q</span> (<span style=\"color:#9B5411\">CT</span> en €, <span style=\"color:#A12648\">Q</span> en unités, <span style=\"color:#67419B\">Δ</span> signifie variation ; <span style=\"color:#9B5411\">CMoy</span>, <span style=\"color:#9B5411\">Cm</span> en €/unité).</strong></aside><div class=\"ev-table-scroll\"><table><thead><tr><th scope=\"col\">Production</th><th scope=\"col\">Coût total</th><th scope=\"col\">Coût moyen</th></tr></thead><tbody><tr><th scope=\"row\">30</th><td>240 €</td><td>8 €</td></tr><tr><th scope=\"row\">31</th><td>246 €</td><td>7,94 € (arrondi)</td></tr></tbody></table></div><p>Cas fictif : CMoy = 240/30 = 8 €, puis 246/31 ≈ 7,94 € par unité. Cm = (246 − 240)/(31 − 30) = 6 € : le coût de la 31e unité. Vendue 9 € à prix inchangé, elle ajoute 9 − 6 = 3 € au résultat.</p></section><section><h3>Le prix dépend de plusieurs éléments</h3><p>La recette marginale est la recette totale supplémentaire liée à la vente d’une unité de plus. À prix donné, vendre une unité supplémentaire améliore le résultat si sa recette marginale dépasse son coût marginal ; dans le modèle standard, lorsque ces deux grandeurs s’égalisent, l’entreprise cesse d’augmenter sa production si les unités suivantes coûtent plus qu’elles ne rapportent. Pour dégager un résultat total positif, les recettes totales doivent toutefois dépasser tous les coûts. En concurrence forte, un vendeur dispose de peu de liberté tarifaire ; une réduction des coûts peut l’aider à rester compétitif. Un vendeur dont l’offre est mieux différenciée peut obtenir un prix supérieur, si les clients y sont prêts. Un marché concentré ne garantit donc pas un prix élevé.</p><aside class=\"ev-formula\"><strong><span style=\"color:#116B50\">Résultat</span> = <span style=\"color:#174A83\">recettes totales</span> − <span style=\"color:#9B5411\">coûts totaux</span>. <span style=\"color:#116B50\">R</span> = <span style=\"color:#174A83\">RT</span> − <span style=\"color:#9B5411\">CT</span> (<span style=\"color:#116B50\">R</span>, <span style=\"color:#174A83\">RT</span> et <span style=\"color:#9B5411\">CT</span> en euros).</strong></aside></section>",
       "video": null
     },
     {
@@ -5320,7 +5320,7 @@ Lessons009[11] = {
       "title": "Les effets à long terme de l’innovation",
       "label": "Prix et qualité",
       "objective": "Comparer l’évolution des prix, des caractéristiques et du prix relatif dans le temps.",
-      "html": "<section><h3>Le consommateur bénéficie de nouvelles offres</h3><p>Les premiers modèles innovants sont parfois chers, car les coûts de lancement sont élevés ou les alternatives rares. Avec le temps, les producteurs améliorent les méthodes de fabrication, gagnent en efficacité ou produisent en plus grande quantité. Les concurrents enrichissent aussi les offres. L’innovation et l’imitation peuvent ainsi réduire les prix relatifs et accroître la variété ou la qualité. Ce mécanisme n’est pas automatique : de nouveaux modèles plus performants peuvent être vendus plus cher.</p></section><section><h3>Comparer des prix dans le temps</h3><p>Le prix relatif d’un produit est son prix rapporté à celui d’un autre produit de référence. Un prix relatif qui diminue signifie que le premier produit coûte moins cher par rapport au second, même s’il augmente en euros. Il faut prendre en compte la qualité : capacité, autonomie, durabilité, garantie ou performances. Un changement de prix accompagné d’un changement des caractéristiques ne compare pas strictement deux produits identiques.</p><aside class=\"ev-formula\"><strong>Prix relatif = prix du produit étudié / prix du produit de référence. Pr = P/P0 (P et P0 dans la même monnaie, Pr est un rapport sans unité).</strong></aside><div class=\"ev-table-scroll\"><table><thead><tr><th scope=\"col\">Modèle fictif</th><th scope=\"col\">Année 1</th><th scope=\"col\">Année 5</th></tr></thead><tbody><tr><th scope=\"row\">Prix du modèle innovant</th><td>100 €</td><td>105 €</td></tr><tr><th scope=\"row\">Prix du panier repère identique</th><td>50 €</td><td>60 €</td></tr><tr><th scope=\"row\">Prix relatif</th><td>2</td><td>1,75</td></tr><tr><th scope=\"row\">Autonomie du modèle</th><td>4 h</td><td>6 h</td></tr></tbody></table></div><p>Cas fictif : Pr = 100/50 = 2, puis 105/60 = 1,75. Prix nominal : (105 − 100)/100 × 100 = +5 %. Prix relatif : (1,75 − 2)/2 × 100 = −12,5 %. Le modèle coûte moins par rapport au panier et son autonomie augmente, même si son prix en euros monte.</p></section>",
+      "html": "<section><h3>Le consommateur bénéficie de nouvelles offres</h3><p>Les premiers modèles innovants sont parfois chers, car les coûts de lancement sont élevés ou les alternatives rares. Avec le temps, les producteurs améliorent les méthodes de fabrication, gagnent en efficacité ou produisent en plus grande quantité. Les concurrents enrichissent aussi les offres. L’innovation et l’imitation peuvent ainsi réduire les prix relatifs et accroître la variété ou la qualité. Ce mécanisme n’est pas automatique : de nouveaux modèles plus performants peuvent être vendus plus cher.</p></section><section><h3>Comparer des prix dans le temps</h3><p>Le prix relatif d’un produit est son prix rapporté à celui d’un autre produit de référence. Un prix relatif qui diminue signifie que le premier produit coûte moins cher par rapport au second, même s’il augmente en euros. Il faut prendre en compte la qualité : capacité, autonomie, durabilité, garantie ou performances. Un changement de prix accompagné d’un changement des caractéristiques ne compare pas strictement deux produits identiques.</p><aside class=\"ev-formula\"><strong><span style=\"color:#67419B\">Prix relatif</span> = <span style=\"color:#174A83\">prix du produit étudié</span> / <span style=\"color:#9B5411\">prix du produit de référence</span>. <span style=\"color:#67419B\">Pr</span> = <span style=\"color:#174A83\">P</span>/<span style=\"color:#9B5411\">P0</span> (<span style=\"color:#174A83\">P</span> et <span style=\"color:#9B5411\">P0</span> dans la même monnaie, <span style=\"color:#67419B\">Pr</span> est un rapport sans unité).</strong></aside><div class=\"ev-table-scroll\"><table><thead><tr><th scope=\"col\">Modèle fictif</th><th scope=\"col\">Année 1</th><th scope=\"col\">Année 5</th></tr></thead><tbody><tr><th scope=\"row\">Prix du modèle innovant</th><td>100 €</td><td>105 €</td></tr><tr><th scope=\"row\">Prix du panier repère identique</th><td>50 €</td><td>60 €</td></tr><tr><th scope=\"row\">Prix relatif</th><td>2</td><td>1,75</td></tr><tr><th scope=\"row\">Autonomie du modèle</th><td>4 h</td><td>6 h</td></tr></tbody></table></div><p>Cas fictif : Pr = 100/50 = 2, puis 105/60 = 1,75. Prix nominal : (105 − 100)/100 × 100 = +5 %. Prix relatif : (1,75 − 2)/2 × 100 = −12,5 %. Le modèle coûte moins par rapport au panier et son autonomie augmente, même si son prix en euros monte.</p></section>",
       "video": null
     }
   ],
@@ -5901,14 +5901,14 @@ Lessons009[11] = {
               ]
             ]
           },
-          "sourceId": "Données fictives, création ÉduVision."
+          "sourceId": "Source : ÉduVision — situation et données pédagogiques fictives."
         },
         {
           "id": "Doc2",
           "title": "Les préférences de Jade",
           "text": "Jade transporte souvent une tenue humide après l’entraînement. Elle aimerait conserver son sac plusieurs années. Elle explique qu’elle accepterait de dépenser davantage si ses affaires sèches restent séparées et si une réparation est possible.",
           "visual": null,
-          "sourceId": "Situation fictive ÉduVision."
+          "sourceId": "Source : ÉduVision — situation pédagogique fictive."
         }
       ],
       "aei": {
@@ -5956,14 +5956,14 @@ Lessons009[11] = {
               ]
             ]
           },
-          "sourceId": "Données fictives ÉduVision."
+          "sourceId": "Source : ÉduVision — situation et données pédagogiques fictives."
         },
         {
           "id": "Doc2",
           "title": "La décision d’Éclat",
           "text": "Le responsable explique que les consommateurs comparent désormais plusieurs produits. Il souhaite améliorer le service de réparation du modèle. La qualité et les coûts de production peuvent évoluer en parallèle.",
           "visual": null,
-          "sourceId": "Témoignage fictif ÉduVision."
+          "sourceId": "Source : ÉduVision — témoignage pédagogique fictif."
         }
       ],
       "aei": {
@@ -5990,7 +5990,7 @@ Lessons009[11] = {
       {
         "id": "D1",
         "title": "Deux offres et une nouvelle façon de produire",
-        "source": "Situation fictive ÉduVision.",
+        "source": "Source : ÉduVision — situation pédagogique fictive.",
         "paragraphs": [
           "LuciCycle est une petite entreprise fictive de fabrication de lampes pour vélos.\nSon atelier se situe dans une ville moyenne.\nLes cyclistes recherchent une lampe légère et pratique pour leurs déplacements quotidiens.\nLa marque commercialisait autrefois un modèle classique.\nElle a investi dans une nouvelle fonction de réglage automatique de l’éclairage.\nSon nouveau produit a attiré des clients prêts à payer davantage.\nDepuis quelques années, des produits concurrents de fonction proche sont apparus.\nLa responsable souhaite comprendre les conséquences de cette rivalité.\nElle doit choisir entre maintenir une offre distinctive et proposer un prix plus attractif.\nL’atelier a également installé un procédé de fabrication amélioré.\nLe comptable lui transmet des coûts totaux pour plusieurs quantités produites.\nUne enquête commerciale décrit différents prix, volumes et caractéristiques.\nLa responsable souhaite aussi étudier l’évolution du prix relatif du nouveau modèle.\nLes documents permettent d’éclairer ces différents aspects.\nTu es chargé de produire un raisonnement économique argumenté.\nToutes les données de l’entreprise et de son marché sont pédagogiques fictives.",
           "Le modèle classique LuciCycle a un éclairage fixe et une garantie d’un an.",
@@ -6037,7 +6037,7 @@ Lessons009[11] = {
       {
         "id": "D2",
         "title": "Coût de fabrication du modèle automatique",
-        "source": "Données fictives ÉduVision ; tous les coûts retenus inclus.",
+        "source": "Source : ÉduVision — données pédagogiques fictives ; tous les coûts retenus inclus.",
         "paragraphs": [
           "Le comptable étudie une semaine de production du modèle automatique.",
           "Les coûts fixes sont identiques dans les trois hypothèses.",
@@ -6078,7 +6078,7 @@ Lessons009[11] = {
       {
         "id": "D3",
         "title": "L’évolution d’un modèle et de ses caractéristiques",
-        "source": "Données fictives ÉduVision ; panier repère inchangé.",
+        "source": "Source : ÉduVision — données pédagogiques fictives ; panier repère inchangé.",
         "paragraphs": [
           "La marque observe le prix de son modèle plus évolué sur deux périodes.",
           "Le modèle a reçu de nouvelles améliorations depuis son lancement.",
@@ -6124,7 +6124,7 @@ Lessons009[11] = {
       {
         "id": "D4",
         "title": "Un marché qui se transforme",
-        "source": "Situation fictive ÉduVision.",
+        "source": "Source : ÉduVision — situation pédagogique fictive.",
         "paragraphs": [
           "Au lancement, LuciCycle était la seule marque du marché étudié à proposer la fonction de réglage automatique.",
           "Les consommateurs devaient alors se tourner vers cette marque s’ils souhaitaient cette fonction.",
@@ -6556,7 +6556,7 @@ Lessons009[11] = {
   "art": {
     "alt": ""
   },
-  "question": "Les stratégies pour dépasser l’intensité concurrentielle"
+  "question": "Comment les entreprises se distinguent-elles face à la concurrence et avec quels effets pour les consommateurs ?"
 };
 Neo11[11] = Lessons009[11].comprendre;
 Neo10[11] = Lessons009[11];

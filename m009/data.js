@@ -68,7 +68,7 @@ const Lessons009={
    {
     "id": "N13",
     "term": "Gain de productivité",
-    "definition": "Hausse de la productivité d'une période à l'autre. Taux de variation = (productivité finale − initiale)/initiale × 100."
+    "definition": "Hausse de la productivité d’une période à l’autre. Taux de variation = (productivité finale − productivité initiale) / productivité initiale × 100, avec une productivité initiale non nulle."
    },
    {
     "id": "N14",
@@ -122,10 +122,10 @@ const Lessons009={
    },
    {
     "id": "FIC04",
-    "title": "ÉduVision, Atelier des possibles : données pédagogiques fictives",
+    "title": "ÉduVision — données pédagogiques fictives",
     "url": null,
     "year": 2026,
-    "scope": "Toutes les données de l’atelier, du cas Raisonner et du devoir sont originales et fictives."
+    "scope": "Les situations et chiffres de cet atelier et de ses activités sont fictifs."
    }
   ],
   "comprendre": [
@@ -468,16 +468,16 @@ const Lessons009={
     },
     {
      "title": "Investir, se former, s’organiser, innover",
-     "text": "Le capital productif s'accroît ou se renouvelle par l'investissement durable ; la formation enrichit le capital humain. Le progrès technique et l'organisation peuvent réduire défauts et temps d'arrêt. R&D : temps, budget, matériaux → résultats, prototype ou brevet éventuellement obtenu.",
-     "visual": "Quatre leviers reliés à l'efficacité ; encart R&D inputs → outputs."
+     "text": "Le capital productif s'accroît ou se renouvelle par l'investissement durable ; la formation enrichit le capital humain. Le progrès technique et l'organisation peuvent réduire défauts et temps d'arrêt. Recherche et développement (R&D) : temps, budget, matériaux → résultats, prototype ou brevet éventuellement obtenu.",
+     "visual": "Quatre leviers reliés à l'efficacité ; encart recherche et développement (R&D) inputs → outputs."
     },
     {
      "title": "Calculer puis interpréter",
-     "text": "Productivité horaire = production/heures-personnes ; taux = (nouvelle−ancienne)/ancienne ×100. Exemple : 84/21 = 4 pièces/h puis 100/20 = 5, soit +25 %. Une hausse de production n'est pas forcément un gain de productivité. La PGF concerne l'efficacité conjointe des facteurs : le seul ratio horaire ne la calcule pas.",
-     "visual": "Deux barres 4 et 5 pièces/h avec flèche +25 % ; note PGF distincte."
+     "text": "Productivité horaire = production / total des heures de travail ; taux de variation = (productivité finale − productivité initiale) / productivité initiale × 100 (si initiale non nulle). Avant : 84 / 21 = 4 pupitres/h ; après : 100 / 20 = 5 pupitres/h. Gain : (5 − 4) / 4 × 100 = +25 %, soit 25 % de pupitres supplémentaires par heure. Une hausse de production n'est pas forcément un gain de productivité. La productivité globale des facteurs (PGF) concerne l'efficacité conjointe des facteurs : le seul ratio horaire ne la calcule pas.",
+     "visual": "Deux barres 4 et 5 pièces/h avec flèche +25 % ; note productivité globale des facteurs (PGF) distincte."
     }
    ],
-   "key": "Les ressources s'associent pour créer des outputs. Comparer l'output au facteur utilisé, puis interpréter : plus de production ne signifie pas automatiquement plus de productivité, et le ratio horaire n'est pas la PGF."
+   "key": "Les ressources s'associent pour créer des outputs. Comparer l'output au facteur utilisé, puis interpréter : plus de production ne signifie pas automatiquement plus de productivité, et le ratio horaire n'est pas la productivité globale des facteurs (PGF)."
   },
   "memoriser": [
    {
@@ -562,7 +562,7 @@ const Lessons009={
    },
    {
     "id": "M11",
-    "front": "Un prototype fonctionnel est-il un input ou un output de R&D ?",
+    "front": "Un prototype fonctionnel est-il un input ou un output de recherche et développement (R&D) ?",
     "back": "Output possible. Un essai non concluant peut aussi apporter un résultat, sans brevet garanti.",
     "notionIds": [
      "N11"
@@ -586,8 +586,8 @@ const Lessons009={
    },
    {
     "id": "M14",
-    "front": "Peut-on calculer la PGF avec seulement production/heures ? Pourquoi ?",
-    "back": "Non : ratio partiel rapporté au travail ; la PGF concerne l'efficacité conjointe des facteurs travail et capital mesurés.",
+    "front": "Peut-on calculer la productivité globale des facteurs (PGF) avec seulement production/heures ? Pourquoi ?",
+    "back": "Non : ratio partiel rapporté au travail ; la productivité globale des facteurs (PGF) concerne l'efficacité conjointe des facteurs travail et capital mesurés.",
     "notionIds": [
      "N14"
     ]
@@ -730,7 +730,7 @@ const Lessons009={
    },
    {
     "id": "T8",
-    "prompt": "Quel exemple représente un output de R&D ?",
+    "prompt": "Quel exemple représente un output de recherche et développement (R&D) ?",
     "options": [
      "Les heures du laboratoire",
      "Les pièces utilisées dans les essais",
@@ -823,12 +823,12 @@ const Lessons009={
     "prompt": "Une usine produit 72 pièces avec 24 h de travail. Quel indicateur peut-on calculer directement ?",
     "options": [
      "Productivité horaire : 3 pièces/h",
-     "PGF : 3",
+     "Productivité globale des facteurs (PGF) : 3",
      "Bénéfice : 48 €",
      "Part de salaire : 33 %"
     ],
     "answerIndex": 0,
-    "explanation": "72/24=3 pièces/h. Le rapport concerne le travail, il ne permet pas de mesurer la PGF ni un bénéfice.",
+    "explanation": "72/24=3 pièces/h. Le rapport concerne le travail, il ne permet pas de mesurer la productivité globale des facteurs (PGF) ni un bénéfice.",
     "notionIds": [
      "N12"
     ],
@@ -856,7 +856,7 @@ const Lessons009={
    },
    {
     "id": "T15",
-    "prompt": "Pourquoi le ratio production/heures n'est-il pas une PGF ?",
+    "prompt": "Pourquoi le ratio production / heures de travail ne permet-il pas de calculer la productivité globale des facteurs (PGF) ?",
     "options": [
      "Il mesure tous les facteurs simultanément",
      "Il mesure toujours le chiffre d'affaires",
@@ -864,7 +864,7 @@ const Lessons009={
      "Parce que les machines ne produisent rien"
     ],
     "answerIndex": 2,
-    "explanation": "La productivité horaire ne rapporte la production qu'aux heures de travail. Elle ne tient pas directement compte de la quantité de capital mobilisé et ne suffit pas à calculer la PGF.",
+    "explanation": "La productivité horaire ne rapporte la production qu'aux heures de travail. Elle ne tient pas directement compte de la quantité de capital mobilisé et ne suffit pas à calculer la productivité globale des facteurs (PGF).",
     "notionIds": [
      "N14"
     ],
@@ -918,7 +918,7 @@ const Lessons009={
      "Son bénéfice est déterminé par les seules heures"
     ],
     "answerIndex": 1,
-    "explanation": "Plus de production pour mêmes quantités mesurées de facteurs suggère une efficacité accrue ; le ratio horaire ne mesure pas à lui seul la PGF.",
+    "explanation": "Plus de production pour mêmes quantités mesurées de facteurs suggère une efficacité accrue ; le ratio horaire ne mesure pas à lui seul la productivité globale des facteurs (PGF).",
     "notionIds": [
      "N14"
     ],
@@ -2688,7 +2688,7 @@ const Lessons009={
     {
      "notionId": "N14",
      "module": "Comprendre",
-     "activityId": "L3"
+     "activityId": "L4"
     },
     {
      "notionId": "N15",
@@ -2869,7 +2869,7 @@ const Lessons009={
         5
        ]
       ],
-      "note": "Échelle de 0 à 5 ; données fictives, source : relevés simulés ÉduVision."
+      "note": "Échelle de 0 à 5 ; données fictives. Source : ÉduVision."
      },
      "sourceId": "FIC04"
     },
@@ -3120,7 +3120,7 @@ const Lessons009={
     },
     {
      "id": "Q4",
-     "prompt": "En mobilisant les documents et vos résultats, recommandez l’organisation X ou Y pour la commande donnée. Justifiez et nuancez votre choix au moyen de la méthode AEI.",
+     "prompt": "En mobilisant les documents et vos résultats, recommandez l’organisation X ou Y pour la commande donnée. Justifiez et nuancez votre choix au moyen de la méthode Affirmer, Expliquer, Illustrer (AEI).",
      "docIds": [
       "D1",
       "D2",
@@ -3269,12 +3269,12 @@ const Lessons009={
    {
     "id": "n02",
     "term": "Consommations intermédiaires (CI)",
-    "definition": "Biens et services utilisés et transformés ou entièrement consommés pendant la production. Les salaires et les machines durables ne sont pas des CI."
+    "definition": "Biens et services utilisés et transformés ou entièrement consommés pendant la production. Les salaires et les machines durables ne sont pas des consommations intermédiaires (CI)."
    },
    {
     "id": "n03",
     "term": "Valeur ajoutée brute (VA)",
-    "definition": "Richesse nouvellement créée par une unité productive : valeur de sa production au prix de base moins CI au prix d'acquisition."
+    "definition": "Richesse nouvellement créée par une unité productive : valeur de sa production au prix de base moins consommations intermédiaires (CI) au prix d'acquisition."
    },
    {
     "id": "n04",
@@ -3289,7 +3289,7 @@ const Lessons009={
    {
     "id": "n06",
     "term": "Produit intérieur brut (PIB)",
-    "definition": "Valeur des richesses nouvelles produites sur un territoire économique pendant une période. Approche production : somme des VA brutes + impôts sur les produits − subventions sur les produits."
+    "definition": "Valeur des richesses nouvelles produites sur un territoire économique pendant une période. Approche production : somme des valeurs ajoutées (VA) brutes + impôts sur les produits − subventions sur les produits."
    },
    {
     "id": "n07",
@@ -3299,32 +3299,32 @@ const Lessons009={
    {
     "id": "n08",
     "term": "PIB par habitant",
-    "definition": "PIB divisé par la population. Moyenne de la production par personne, et non revenu individuel ou mesure de répartition."
+    "definition": "Produit intérieur brut (PIB) divisé par la population. Moyenne de la production par personne, et non revenu individuel ou mesure de répartition."
    },
    {
     "id": "n09",
     "term": "PIB en valeur",
-    "definition": "PIB évalué aux prix courants : son évolution combine quantités produites et variations de prix."
+    "definition": "Produit intérieur brut (PIB) évalué aux prix courants : son évolution combine quantités produites et variations de prix."
    },
    {
     "id": "n10",
     "term": "PIB en volume",
-    "definition": "PIB mesuré hors effet des prix. Son taux de variation mesure la croissance économique réelle."
+    "definition": "Produit intérieur brut (PIB) mesuré hors effet des prix. Son taux de variation mesure la croissance économique réelle."
    },
    {
     "id": "n11",
     "term": "Croissance économique",
-    "definition": "Augmentation de la production mesurée par la variation du PIB en volume sur une période."
+    "definition": "Augmentation de la production mesurée par la variation du produit intérieur brut (PIB) en volume sur une période."
    },
    {
     "id": "n12",
     "term": "IDH",
-    "definition": "Indice de développement humain entre 0 et 1 combinant santé, éducation et niveau de vie (RNB par habitant en parité de pouvoir d'achat)."
+    "definition": "Indice de développement humain entre 0 et 1 combinant santé, éducation et niveau de vie (revenu national brut (RNB) par habitant en parité de pouvoir d'achat)."
    },
    {
     "id": "n13",
     "term": "Limites du PIB",
-    "definition": "Le PIB mesure la production, pas directement le bien-être, les inégalités ni les dommages environnementaux. Il ne comprend pas en général les services domestiques non rémunérés."
+    "definition": "Le produit intérieur brut (PIB) mesure la production, pas directement le bien-être, les inégalités ni les dommages environnementaux. Il ne comprend pas en général les services domestiques non rémunérés."
    }
   ],
   "capacites": [
@@ -3368,7 +3368,7 @@ const Lessons009={
     "title": "Économie Première STMG, sommaire collection Réflexe",
     "url": "https://economie-droit-management-stmg.nathan.fr/9782095051198",
     "year": "2025",
-    "scope": "Intitulé C05 uniquement ; aucune reproduction du manuel."
+    "scope": "Sommaire du chapitre."
    },
    {
     "id": "insee",
@@ -3396,14 +3396,28 @@ const Lessons009={
     "title": "PNUD, Human Development Index",
     "url": "https://hdr.undp.org/data-center/human-development-index",
     "year": "Consultation 28/12/2026",
-    "scope": "Définition, dimensions santé-éducation-RNB/habitant et limites ; aucune valeur nationale inventée."
+    "scope": "Définition, dimensions santé-éducation-RNB/habitant et limites ; méthode de calcul."
    },
    {
     "id": "fiction",
-    "title": "Création ÉduVision — simulation et étude de cas",
+    "title": "ÉduVision — données pédagogiques fictives",
     "url": "",
     "year": "2026",
-    "scope": "Tous les montants des simulations et du cas fictif sont des hypothèses didactiques, pas des données officielles."
+    "scope": "Situations et montants fictifs."
+   },
+   {
+    "id": "comparaison_eu_volume",
+    "title": "Insee/Eurostat — Évolution du produit intérieur brut en volume dans l’Union européenne, données annuelles 2010–2025",
+    "url": "https://www.insee.fr/fr/statistiques/2830510",
+    "year": "16/07/2026",
+    "scope": "Eurostat, extraction 17/06/2026. Année 2025, taux annuel en volume, provisoire : France +0,8 %, Allemagne +0,2 %."
+   },
+   {
+    "id": "comparaison_eu_spa",
+    "title": "Insee/Eurostat — Produit intérieur brut par habitant dans l’Union européenne, données annuelles 2010–2025",
+    "url": "https://www.insee.fr/fr/statistiques/2830288",
+    "year": "16/07/2026",
+    "scope": "Eurostat, extraction 17/06/2026. Année 2025, données provisoires : France 98, Allemagne 115, indice base 100 UE27 en standards de pouvoir d’achat (SPA) ; comparaison internationale seulement, pas temporelle."
    }
   ],
   "comprendre": [
@@ -3702,39 +3716,39 @@ const Lessons009={
    "sections": [
     {
      "title": "1 · Produire et créer",
-     "text": "Production marchande : prix économiquement significatif ; non marchande : prix gratuit ou faible, valeur estimée par les coûts. Intrants transformés/consommés = CI ; salaires et machines durables ≠ CI. VA brute = production au prix de base − CI au prix d’acquisition.",
-     "visual": "Un atelier (production 180 k€) : bande de 180 séparée en CI 120 et VA 60 ; flèches du fournisseur (intrants déjà créés) et de l’atelier (richesse créée)."
+     "text": "Production marchande : prix économiquement significatif ; non marchande : prix gratuit ou faible, valeur estimée par les coûts. Intrants transformés/consommés = consommations intermédiaires (CI) ; salaires et machines durables ≠ CI. Valeur ajoutée (VA) brute = production au prix de base − CI au prix d’acquisition.",
+     "visual": "Un atelier (production 180 k€ (milliers d’euros)) : bande de 180 séparée en consommations intermédiaires (CI) 120 et valeur ajoutée (VA) 60 ; flèches du fournisseur (intrants déjà créés) et de l’atelier (richesse créée)."
     },
     {
      "title": "2 · Mesurer la production non marchande",
-     "text": "Production = CI + rémunérations + consommation de capital fixe + autres impôts sur production nets de subventions. VA = production − CI. Une prestation monétaire sans production est un transfert.",
-     "visual": "École fictive : empiler CI 25, rémunérations 90, consommation de capital fixe 10 = 125 ; soustraire la barre CI 25 → VA 100 k€."
+     "text": "Production = consommations intermédiaires (CI) + rémunérations + consommation de capital fixe + autres impôts sur production nets de subventions. Valeur ajoutée (VA) = production − CI. Une prestation monétaire sans production est un transfert.",
+     "visual": "École fictive : empiler consommations intermédiaires (CI) 25, rémunérations 90, consommation de capital fixe 10 = 125 ; soustraire la barre CI 25 → valeur ajoutée (VA) 100 k€ (milliers d’euros)."
     },
     {
      "title": "3 · Agréger sans double compte",
-     "text": "PIB = somme des VA brutes résidentes + impôts sur produits − subventions sur produits. Les VA sont au prix de base, le PIB au prix du marché. Les CI importées ont déjà été retirées.",
-     "visual": "4 flèches VA 80 + 60 + 90 + 100 → 330 k€ ; branche impôts +20 ; branche subventions −5 ; résultat PIB 345 k€ ; à côté, symbole barré ≠ somme des ventes."
+     "text": "Produit intérieur brut (PIB) = somme des valeurs ajoutées (VA) brutes résidentes + impôts sur produits − subventions sur produits. Les VA sont au prix de base, le PIB au prix du marché. Les consommations intermédiaires (CI) importées ont déjà été retirées.",
+     "visual": "4 flèches valeur ajoutée (VA) 80 + 60 + 90 + 100 → 330 k€ (milliers d’euros) ; branche impôts +20 ; branche subventions −5 ; résultat produit intérieur brut (PIB) 345 k€ ; à côté, symbole barré ≠ somme des ventes."
     },
     {
      "title": "4 · Comparer et interpréter",
-     "text": "PIB par habitant = PIB/population. Croissance = taux de variation du PIB en volume. En valeur, prix et quantités évoluent ensemble. IDH : santé, éducation, niveau de vie (RNB/hab en PPA). Le PIB ne mesure pas directement les inégalités ni le dommage environnemental.",
-     "visual": "Deux flèches depuis PIB : (population) → PIB/hab ; (neutraliser les prix) → PIB volume → croissance. Branche complémentaire vers IDH avec trois pictogrammes santé/éducation/revenu."
+     "text": "Produit intérieur brut (PIB) par habitant = PIB/population. Croissance = taux de variation du PIB en volume. En valeur, prix et quantités évoluent ensemble. Indice de développement humain (IDH) : santé, éducation, niveau de vie (revenu national brut (RNB)/hab en parité de pouvoir d’achat (PPA)). Le PIB ne mesure pas directement les inégalités ni le dommage environnemental.",
+     "visual": "Deux flèches depuis produit intérieur brut (PIB) : (population) → PIB/hab ; (neutraliser les prix) → PIB volume → croissance. Branche complémentaire vers indice de développement humain (IDH) avec trois pictogrammes santé/éducation/revenu."
     }
    ],
-   "key": "La VA isole la richesse créée ; le PIB agrège la richesse intérieure ; le PIB en volume mesure la croissance ; ni le PIB ni sa moyenne par habitant ne suffisent à décrire le bien-être."
+   "key": "La valeur ajoutée (VA) isole la richesse créée ; le produit intérieur brut (PIB) agrège la richesse intérieure ; le PIB en volume mesure la croissance ; ni le PIB ni sa moyenne par habitant ne suffisent à décrire le bien-être."
   },
   "memoriser": [
    {
     "id": "f01",
-    "front": "Comment calculer la VA ?",
-    "back": "VA brute = production au prix de base − CI au prix d’acquisition. Exemple fictif : 90 − 35 = 55 € de VA.",
+    "front": "Comment calculer la valeur ajoutée (VA) ?",
+    "back": "Valeur ajoutée (VA) brute = production au prix de base − consommations intermédiaires (CI) au prix d’acquisition. Exemple fictif : 90 − 35 = 55 € de VA.",
     "notionIds": [
      "n03"
     ]
    },
    {
     "id": "f02",
-    "front": "La farine utilisée pour fabriquer des pains est-elle une CI ?",
+    "front": "La farine utilisée pour fabriquer des pains est-elle une consommation intermédiaire ?",
     "back": "Oui : elle est consommée dans la production.",
     "notionIds": [
      "n02"
@@ -3742,7 +3756,7 @@ const Lessons009={
    },
    {
     "id": "f03",
-    "front": "Le salaire est-il une CI ?",
+    "front": "Le salaire est-il une consommation intermédiaire ?",
     "back": "Non : rémunération du travail, non bien/service consommé.",
     "notionIds": [
      "n02"
@@ -3750,7 +3764,7 @@ const Lessons009={
    },
    {
     "id": "f04",
-    "front": "Une machine durable est-elle une CI ?",
+    "front": "Une machine durable est-elle une consommation intermédiaire ?",
     "back": "Non : capital fixe, utilisé plusieurs périodes.",
     "notionIds": [
      "n02"
@@ -3767,23 +3781,23 @@ const Lessons009={
    {
     "id": "f06",
     "front": "Un service gratuit peut-il être produit ?",
-    "back": "Oui : un prix gratuit ou non significatif caractérise le non-marchand ; sa production s’estime à partir des coûts, avant de calculer la VA.",
+    "back": "Oui : un prix gratuit ou non significatif caractérise le non-marchand ; sa production s’estime à partir des coûts, avant de calculer la valeur ajoutée (VA).",
     "notionIds": [
      "n05"
     ]
    },
    {
     "id": "f07",
-    "front": "Une médiathèque gratuite a 90 k€ de coûts de production, dont 20 k€ de CI. Quelle est sa VA ?",
-    "back": "90 − 20 = 70 k€ de VA. Les CI sont retirées après estimation de la production par les coûts.",
+    "front": "Une médiathèque gratuite a 90 k€ (milliers d’euros) de coûts de production, dont 20 k€ de consommations intermédiaires (CI). Quelle est sa valeur ajoutée (VA) ?",
+    "back": "90 − 20 = 70 k€ (milliers d’euros) de valeur ajoutée (VA). Les consommations intermédiaires (CI) sont retirées après estimation de la production par les coûts.",
     "notionIds": [
      "n05"
     ]
    },
    {
     "id": "f08",
-    "front": "Formule du PIB, approche production ?",
-    "back": "PIB = somme des VA brutes des producteurs résidents + impôts sur les produits − subventions sur les produits (passage du prix de base au prix du marché).",
+    "front": "Formule du produit intérieur brut (PIB), approche production ?",
+    "back": "Produit intérieur brut (PIB) = somme des valeurs ajoutées (VA) brutes des producteurs résidents + impôts sur les produits − subventions sur les produits (passage du prix de base au prix du marché).",
     "notionIds": [
      "n06"
     ]
@@ -3791,14 +3805,14 @@ const Lessons009={
    {
     "id": "f09",
     "front": "Pourquoi ne pas additionner toutes les ventes de la chaîne ?",
-    "back": "Les intrants déjà produits seraient comptés plusieurs fois dans les ventes successives ; chaque VA retire ces intrants.",
+    "back": "Les intrants déjà produits seraient comptés plusieurs fois dans les ventes successives ; chaque valeur ajoutée (VA) retire ces intrants.",
     "notionIds": [
      "n03"
     ]
    },
    {
     "id": "f10",
-    "front": "Que mesure le PIB ?",
+    "front": "Que mesure le produit intérieur brut (PIB) ?",
     "back": "Richesse créée sur un territoire économique pendant une période.",
     "notionIds": [
      "n06"
@@ -3814,16 +3828,16 @@ const Lessons009={
    },
    {
     "id": "f12",
-    "front": "Comment calculer le PIB par habitant ?",
-    "back": "PIB ÷ population ; une moyenne, pas un revenu individuel.",
+    "front": "Comment calculer le produit intérieur brut (PIB) par habitant ?",
+    "back": "Produit intérieur brut (PIB) ÷ population ; une moyenne, pas un revenu individuel.",
     "notionIds": [
      "n08"
     ]
    },
    {
     "id": "f13",
-    "front": "PIB en valeur et PIB en volume : lequel permet de mesurer la croissance réelle ?",
-    "back": "PIB en volume (hors effet des prix). Sa variation mesure la croissance ; en valeur, les prix et les quantités peuvent évoluer.",
+    "front": "Produit intérieur brut (PIB) en valeur et PIB en volume : lequel permet de mesurer la croissance réelle ?",
+    "back": "Produit intérieur brut (PIB) en volume (hors effet des prix). Sa variation mesure la croissance ; en valeur, les prix et les quantités peuvent évoluer.",
     "notionIds": [
      "n09",
      "n10",
@@ -3832,15 +3846,15 @@ const Lessons009={
    },
    {
     "id": "f14",
-    "front": "Quelles dimensions combine l’IDH ?",
-    "back": "Santé (espérance de vie), éducation (durées de scolarisation), niveau de vie (RNB/habitant en PPA). L’indice est compris entre 0 et 1.",
+    "front": "Quelles dimensions combine l’indice de développement humain (IDH) ?",
+    "back": "Santé (espérance de vie à la naissance), éducation (durées moyenne et attendue de scolarisation), niveau de vie (revenu national brut par habitant en parité de pouvoir d’achat). L’indice est compris entre 0 et 1.",
     "notionIds": [
      "n12"
     ]
    },
    {
     "id": "f15",
-    "front": "Pourquoi le PIB ne mesure-t-il pas tout le bien-être ?",
+    "front": "Pourquoi le produit intérieur brut (PIB) ne mesure-t-il pas tout le bien-être ?",
     "back": "Il n'indique pas directement répartition des revenus, santé ou dommages écologiques.",
     "notionIds": [
      "n13"
@@ -3850,7 +3864,7 @@ const Lessons009={
   "tester": [
    {
     "id": "q01",
-    "prompt": "Dans un atelier, quel poste est une CI ?",
+    "prompt": "Dans un atelier, quel poste est une consommation intermédiaire ?",
     "options": [
      "Électricité utilisée pendant la fabrication",
      "Salaires des ouvriers",
@@ -3868,7 +3882,7 @@ const Lessons009={
    },
    {
     "id": "q02",
-    "prompt": "Production 500 €, CI 320 €. VA ?",
+    "prompt": "Production 500 €, consommations intermédiaires (CI) 320 €. Valeur ajoutée (VA) ?",
     "options": [
      "820 €",
      "180 €",
@@ -3886,7 +3900,7 @@ const Lessons009={
    },
    {
     "id": "q03",
-    "prompt": "Lequel n'est PAS une CI ?",
+    "prompt": "Lequel n'est PAS une consommation intermédiaire ?",
     "options": [
      "Farine consommée",
      "Emballage consommé",
@@ -3904,7 +3918,7 @@ const Lessons009={
    },
    {
     "id": "q04",
-    "prompt": "Une ferme vend pour 80 k€ de pommes au fabricant, qui les transforme en jus vendu 140 k€. Pourquoi 220 k€ ne mesure-t-il pas la VA totale de la chaîne ?",
+    "prompt": "Une ferme vend pour 80 k€ (milliers d’euros) de pommes au fabricant, qui les transforme en jus vendu 140 k€. Pourquoi 220 k€ ne mesure-t-il pas la valeur ajoutée (VA) totale de la chaîne ?",
     "options": [
      "La ferme ne produit rien.",
      "Les prix de vente sont nuls.",
@@ -3912,7 +3926,7 @@ const Lessons009={
      "Les pommes sont comptées dans les deux montants."
     ],
     "answerIndex": 3,
-    "explanation": "Les 80 k€ de pommes sont une CI du fabricant. Additionner les ventes les compterait deux fois ; additionner les VA élimine ce doublon.",
+    "explanation": "Les 80 k€ de pommes (80 milliers d’euros) sont une consommation intermédiaire du fabricant. Additionner les ventes compterait les pommes deux fois ; additionner les valeurs ajoutées élimine ce doublon.",
     "notionIds": [
      "n03"
     ],
@@ -3940,7 +3954,7 @@ const Lessons009={
    },
    {
     "id": "q06",
-    "prompt": "Centre de médiation gratuit : CI 16 k€, rémunérations 74 k€, consommation de capital fixe 10 k€, autres impôts nets 0. Production ?",
+    "prompt": "Centre de médiation gratuit : consommations intermédiaires (CI) 16 k€ (milliers d’euros), rémunérations 74 k€, consommation de capital fixe 10 k€, autres impôts nets 0. Production ?",
     "options": [
      "16 k€",
      "100 k€",
@@ -3948,7 +3962,7 @@ const Lessons009={
      "0 k€"
     ],
     "answerIndex": 1,
-    "explanation": "Pour le non-marchand, production = somme des coûts : 16+74+10+0 = 100 k€.",
+    "explanation": "Pour le non-marchand, production = somme des coûts : 16+74+10+0 = 100 k€ (milliers d’euros).",
     "notionIds": [
      "n05"
     ],
@@ -3958,7 +3972,7 @@ const Lessons009={
    },
    {
     "id": "q07",
-    "prompt": "Une médiathèque gratuite produit 140 k€ de services et utilise 30 k€ de CI. Quelle est sa VA ?",
+    "prompt": "Une médiathèque gratuite produit 140 k€ (milliers d’euros) de services et utilise 30 k€ de consommations intermédiaires (CI). Quelle est sa valeur ajoutée (VA) ?",
     "options": [
      "170 k€",
      "140 k€",
@@ -3966,7 +3980,7 @@ const Lessons009={
      "0 k€"
     ],
     "answerIndex": 2,
-    "explanation": "140−30 =110 k€. La production comprend les CI, mais la VA mesure seulement l’apport nouveau.",
+    "explanation": "140−30 =110 k€ (milliers d’euros). La production comprend les consommations intermédiaires (CI), mais la valeur ajoutée (VA) mesure seulement l’apport nouveau.",
     "notionIds": [
      "n03"
     ],
@@ -3994,15 +4008,15 @@ const Lessons009={
    },
    {
     "id": "q09",
-    "prompt": "Quelle formule est correcte ?",
+    "prompt": "Quelle formule du produit intérieur brut (PIB) est correcte ?",
     "options": [
-     "PIB = somme VA brutes + impôts produits − subventions produits",
-     "PIB = somme des CA",
-     "PIB = somme VA − impôts + subventions",
+     "PIB = somme des valeurs ajoutées brutes + impôts sur les produits − subventions sur les produits",
+     "PIB = somme des chiffres d’affaires",
+     "PIB = somme des valeurs ajoutées − impôts + subventions",
      "PIB = somme des patrimoines"
     ],
     "answerIndex": 0,
-    "explanation": "Les VA au prix de base sont corrigées de la fiscalité des produits.",
+    "explanation": "Les valeurs ajoutées (VA) au prix de base sont corrigées de la fiscalité des produits.",
     "notionIds": [
      "n06"
     ],
@@ -4012,7 +4026,7 @@ const Lessons009={
    },
    {
     "id": "q10",
-    "prompt": "VA 200, impôts produits 12, subventions produits 4. PIB ?",
+    "prompt": "Valeur ajoutée (VA) : 200 €, impôts sur les produits : 12 €, subventions sur les produits : 4 €. Quel produit intérieur brut (PIB), en euros ?",
     "options": [
      "216",
      "208",
@@ -4030,7 +4044,7 @@ const Lessons009={
    },
    {
     "id": "q11",
-    "prompt": "Que mesure le PIB ?",
+    "prompt": "Que mesure le produit intérieur brut (PIB) ?",
     "options": [
      "Tout le patrimoine à une date",
      "Toutes les dettes",
@@ -4038,7 +4052,7 @@ const Lessons009={
      "Le bonheur de chaque personne"
     ],
     "answerIndex": 2,
-    "explanation": "Le PIB est un flux de production, pas un stock ni un indice de bonheur.",
+    "explanation": "Le produit intérieur brut (PIB) est un flux de production, pas un stock ni un indice de bonheur.",
     "notionIds": [
      "n06"
     ],
@@ -4048,7 +4062,7 @@ const Lessons009={
    },
    {
     "id": "q12",
-    "prompt": "Un territoire fictif a 500 k€ de VA brutes, 30 k€ d’impôts sur les produits et 10 k€ de subventions sur les produits. PIB ?",
+    "prompt": "Un territoire fictif a 500 k€ (milliers d’euros) de valeurs ajoutées (VA) brutes, 30 k€ d’impôts sur les produits et 10 k€ de subventions sur les produits. Produit intérieur brut (PIB) ?",
     "options": [
      "460 k€",
      "500 k€",
@@ -4056,7 +4070,7 @@ const Lessons009={
      "520 k€"
     ],
     "answerIndex": 3,
-    "explanation": "500+30−10 =520 k€. Les subventions sur les produits se soustraient, les impôts s’ajoutent.",
+    "explanation": "500+30−10 =520 k€ (milliers d’euros). Les subventions sur les produits se soustraient, les impôts s’ajoutent.",
     "notionIds": [
      "n06"
     ],
@@ -4066,7 +4080,7 @@ const Lessons009={
    },
    {
     "id": "q13",
-    "prompt": "PIB de 360 Md€, population 12 millions. PIB par habitant ?",
+    "prompt": "Produit intérieur brut (PIB) de 360 Md€ (milliards d’euros), population 12 millions. PIB par habitant ?",
     "options": [
      "30 000 €",
      "30 €",
@@ -4084,15 +4098,15 @@ const Lessons009={
    },
    {
     "id": "q14",
-    "prompt": "PIB/habitant de 34 500 € : que peut-on affirmer ?",
+    "prompt": "En 2025, le produit intérieur brut (PIB) par habitant en standards de pouvoir d’achat vaut 98 en France et 115 en Allemagne (indice : Union européenne à 27 = 100). Que peut-on affirmer ?",
     "options": [
-     "Chacun gagne exactement cette somme.",
-     "C'est une moyenne de production rapportée à la population.",
-     "Tous les revenus sont identiques.",
-     "Le niveau de vie est intégralement connu."
+     "Chaque Allemand dispose d’un revenu de 115 €.",
+     "La production moyenne par habitant est plus élevée en Allemagne, à prix comparables.",
+     "Tous les revenus sont identiques dans les deux pays.",
+     "Les conditions de vie de chaque personne sont intégralement connues."
     ],
     "answerIndex": 1,
-    "explanation": "Le PIB/habitant ne renseigne ni revenu individuel ni distribution.",
+    "explanation": "Les indices 98 et 115 comparent la production moyenne par habitant en neutralisant les différences de prix ; ils n’indiquent ni le revenu individuel, ni sa répartition. Source : Insee/Eurostat, extraction du 17 juin 2026 (données provisoires 2025).",
     "notionIds": [
      "n08"
     ],
@@ -4102,7 +4116,7 @@ const Lessons009={
    },
    {
     "id": "q15",
-    "prompt": "PIB en valeur +7 %, en volume +2 %. Croissance ?",
+    "prompt": "Produit intérieur brut (PIB) en valeur +7 %, en volume +2 %. Croissance ?",
     "options": [
      "+7 %",
      "+9 %",
@@ -4120,7 +4134,7 @@ const Lessons009={
    },
    {
     "id": "q16",
-    "prompt": "PIB en volume : +4 % en N, +1 % en N+1. Que conclure ?",
+    "prompt": "Produit intérieur brut (PIB) en volume : +4 % en N (année actuelle), +1 % en N+1 (année suivante). Que conclure ?",
     "options": [
      "Récession en N+1",
      "La production est inférieure de 3 % en N+1",
@@ -4128,7 +4142,7 @@ const Lessons009={
      "La production augmente encore, mais moins vite"
     ],
     "answerIndex": 3,
-    "explanation": "Le taux reste positif et perd 3 points. Le PIB en volume continue d’augmenter ; son rythme ralentit.",
+    "explanation": "Le taux reste positif et perd 3 points. Le produit intérieur brut (PIB) en volume continue d’augmenter ; son rythme ralentit.",
     "notionIds": [
      "n11"
     ],
@@ -4138,15 +4152,15 @@ const Lessons009={
    },
    {
     "id": "q17",
-    "prompt": "Quelles dimensions couvre l'IDH ?",
+    "prompt": "Quelles dimensions couvre l'indice de développement humain (IDH) ?",
     "options": [
      "Santé, éducation, niveau de vie",
-     "PIB, inflation, emploi seulement",
+     "Produit intérieur brut (PIB), inflation, emploi seulement",
      "Dette, salaire, commerce",
      "Prix, monnaie, épargne"
     ],
     "answerIndex": 0,
-    "explanation": "Le niveau de vie est approché par le RNB par habitant en PPA.",
+    "explanation": "Le niveau de vie est approché par le revenu national brut (RNB) par habitant en parité de pouvoir d’achat (PPA).",
     "notionIds": [
      "n12"
     ],
@@ -4156,15 +4170,15 @@ const Lessons009={
    },
    {
     "id": "q18",
-    "prompt": "Le PIB augmente après une opération de dépollution. Quelle conclusion prudente ?",
+    "prompt": "Le produit intérieur brut (PIB) augmente après une opération de dépollution. Quelle conclusion prudente ?",
     "options": [
      "La pollution améliore toujours le bien-être.",
      "La production peut augmenter sans que l'environnement initial soit mieux préservé.",
      "Le PIB baisse nécessairement.",
-     "L'IDH augmente automatiquement."
+     "L'indice de développement humain (IDH) augmente automatiquement."
     ],
     "answerIndex": 1,
-    "explanation": "Le PIB mesure le service produit, pas directement le dommage.",
+    "explanation": "Le produit intérieur brut (PIB) mesure le service produit, pas directement le dommage.",
     "notionIds": [
      "n13"
     ],
@@ -4174,7 +4188,7 @@ const Lessons009={
    },
    {
     "id": "q19",
-    "prompt": "Territoire fictif : PIB en volume +3 % et pouvoir d’achat moyen par UC −1 %. Quelle lecture est justifiée ?",
+    "prompt": "Territoire fictif : produit intérieur brut (PIB) en volume +3 % et pouvoir d’achat moyen par unité de consommation (UC) −1 %. Quelle lecture est justifiée ?",
     "options": [
      "Le PIB réel a baissé.",
      "Tous les ménages sont plus riches.",
@@ -4182,7 +4196,7 @@ const Lessons009={
      "Chaque ménage a perdu exactement 1 %."
     ],
     "answerIndex": 2,
-    "explanation": "Croissance et pouvoir d’achat par UC mesurent deux phénomènes différents. Une moyenne ne décrit pas chaque situation individuelle.",
+    "explanation": "Croissance et pouvoir d’achat par unité de consommation (UC) mesurent deux phénomènes différents. Une moyenne ne décrit pas chaque situation individuelle.",
     "notionIds": [
      "n13"
     ],
@@ -4192,7 +4206,7 @@ const Lessons009={
    },
    {
     "id": "q20",
-    "prompt": "Une hausse du PIB informe-t-elle directement sur les inégalités ?",
+    "prompt": "Une hausse du produit intérieur brut (PIB) informe-t-elle directement sur les inégalités ?",
     "options": [
      "Oui, toujours.",
      "Oui, si elle dépasse 1 %.",
@@ -4623,14 +4637,14 @@ const Lessons009={
      "sourceId": "insee",
      "lines": [
       "L’observatoire rassemble deux séries de données nationales pour enrichir son dossier local.",
-      "Le revenu disponible brut permet de suivre les ressources dont disposent les ménages pour consommer ou épargner.",
+      "Le revenu disponible brut (RDB) permet de suivre les ressources dont disposent les ménages pour consommer ou épargner.",
       "Les prix des biens et services achetés par les ménages comptent pour apprécier leur pouvoir d'achat.",
       "L’évolution du pouvoir d’achat dépend à la fois des variations de revenu et des prix des produits consommés.",
       "La statistique française suit aussi les évolutions du revenu disponible brut.",
       "L'unité de consommation (UC) permet de tenir compte de la composition des ménages dans des comparaisons de niveau de vie.",
       "Selon la publication de mai 2026, le pouvoir d'achat du revenu disponible brut par UC progresse de 2,2 % en 2024.",
       "Ce même indicateur baisse de 0,7 % en 2025.",
-      "Le PNUD publie un indicateur complémentaire, l'indice de développement humain (source PNUD indiquée ci-dessous).",
+      "Le Programme des Nations unies pour le développement (PNUD) publie un indicateur complémentaire, l’indice de développement humain (IDH).",
       "Cet indice mobilise des mesures de santé, de scolarité et de niveau de vie ; il n'est pas une mesure directe de toutes les inégalités.",
       "Le dossier ne renseigne ni les revenus des familles prises individuellement ni une mesure de l’IDH pour Val-des-Sources."
      ],
@@ -4880,7 +4894,7 @@ const Lessons009={
     },
     {
      "id": "e04",
-     "prompt": "Le journaliste propose ce titre : « En 2025, la baisse du pouvoir d’achat français s’explique par une baisse de la production ». À l’aide de la méthode AEI et des documents 3 et 4, rédige une note qui examine la validité de ce titre. Mobilise deux données de 2025 puis indique une dimension de l’IDH qui permettrait de compléter l’analyse des conditions de vie.",
+     "prompt": "Le journaliste propose ce titre : « En 2025, la baisse du pouvoir d’achat français s’explique par une baisse de la production ». À l’aide de la méthode Affirmer, Expliquer, Illustrer (AEI) et des documents 3 et 4, rédige une note qui examine la validité de ce titre. Mobilise deux données de 2025 puis indique une dimension de l’IDH qui permettrait de compléter l’analyse des conditions de vie.",
      "docIds": [
       "d3",
       "d4"
@@ -5195,17 +5209,17 @@ const Lessons009={
    {
     "id": "N3",
     "term": "Excédent brut d’exploitation (EBE)",
-    "definition": "Solde de la VA après rémunération des salariés et autres impôts sur la production nets de subventions ; avant notamment l'usure du capital fixe, les intérêts et l'impôt sur les bénéfices. Ce n’est ni le bénéfice net, ni les dividendes."
+    "definition": "Solde de la valeur ajoutée (VA) après rémunération des salariés et autres impôts sur la production nets de subventions ; avant notamment l'usure du capital fixe, les intérêts et l'impôt sur les bénéfices. Ce n’est ni le bénéfice net, ni les dividendes."
    },
    {
     "id": "N4",
     "term": "Partage de la valeur ajoutée",
-    "definition": "Ventilation de la richesse créée entre rémunération des salariés, autres impôts sur la production nets de subventions et EBE (pour une société non financière)."
+    "definition": "Ventilation de la richesse créée entre rémunération des salariés, autres impôts sur la production nets de subventions et excédent brut d’exploitation (EBE) (pour une société non financière)."
    },
    {
     "id": "N5",
     "term": "Secteurs institutionnels",
-    "definition": "Groupes d’agents selon leur fonction principale : sociétés non financières, sociétés financières, administrations publiques, ménages et ISBLSM."
+    "definition": "Groupes d’agents selon leur fonction principale : sociétés non financières, sociétés financières, administrations publiques, ménages et institutions sans but lucratif au service des ménages (ISBLSM)."
    },
    {
     "id": "N6",
@@ -5230,7 +5244,7 @@ const Lessons009={
    {
     "id": "N10",
     "term": "Prélèvements obligatoires",
-    "definition": "Impôts et cotisations sociales obligatoires perçus par les administrations publiques."
+    "definition": "Impôts et cotisations sociales obligatoires perçus par les administrations publiques. L’impôt sur le revenu est un impôt direct sur les revenus imposables des personnes ; la taxe sur la valeur ajoutée (TVA) est un impôt sur la consommation."
    },
    {
     "id": "N11",
@@ -5294,42 +5308,42 @@ const Lessons009={
     "title": "Insee, Note de révisions des comptes annuels 2023 à 2025, figure 3-1, p.6",
     "url": "https://www.insee.fr/fr/statistiques/fichier/8988934/Note_revisions_2023a2025.pdf#page=6",
     "year": 2026,
-    "scope": "France, VAB 2025 par secteur institutionnel, milliards d’euros, base 2020, prix courants. Données de niveau 2025, pas colonnes de révisions."
+    "scope": "France, valeur ajoutée brute (VAB) 2025 par secteur institutionnel, milliards d’euros, base 2020, prix courants. Données de niveau 2025, pas colonnes de révisions."
    },
    {
     "id": "S2",
     "title": "Insee, Note de révisions des comptes annuels 2023 à 2025, figure 7.5, p.11",
     "url": "https://www.insee.fr/fr/statistiques/fichier/8988934/Note_revisions_2023a2025.pdf#page=11",
     "year": 2026,
-    "scope": "France, compte des SNF 2025, Md€, données 2025, base 2020 ; écarts d'arrondi de 0,1 Md€."
+    "scope": "France, compte des sociétés non financières (SNF) 2025, Md€ (milliards d’euros), données 2025, base 2020 ; écarts d'arrondi de 0,1 Md€."
    },
    {
     "id": "S3",
     "title": "Insee, Les comptes de la Nation en 2025, Insee Première n°2105, figure 5",
     "url": "https://www.insee.fr/fr/statistiques/fichier/8996855/IP2105.pdf#page=4",
     "year": 2026,
-    "scope": "France, évolution taux de marge SNF 2021–2025, base 2020."
+    "scope": "France, évolution taux de marge sociétés non financières (SNF) 2021–2025, base 2020."
    },
    {
     "id": "S4",
     "title": "Insee, définition de l’excédent brut d’exploitation",
     "url": "https://www.insee.fr/fr/metadonnees/definition/c1538",
     "year": 2026,
-    "scope": "Définition consultée en décembre 2026."
+    "scope": "Définition."
    },
    {
     "id": "S5",
     "title": "Insee, définition du revenu mixte",
     "url": "https://www.insee.fr/fr/metadonnees/definition/c1885",
     "year": 2026,
-    "scope": "Définition consultée en décembre 2026."
+    "scope": "Définition."
    },
    {
     "id": "S6",
     "title": "Insee, définition du revenu disponible brut des ménages",
     "url": "https://www.insee.fr/fr/metadonnees/definition/c1633",
     "year": 2026,
-    "scope": "Définition consultée en décembre 2026."
+    "scope": "Définition."
    },
    {
     "id": "S7",
@@ -5340,17 +5354,17 @@ const Lessons009={
    },
    {
     "id": "FIC",
-    "title": "Cas pédagogiques ÉduVision — données entièrement fictives",
+    "title": "ÉduVision — données pédagogiques fictives",
     "url": "",
     "year": 2026,
-    "scope": "Aucun montant de simulation ne correspond à un barème fiscal ou à une entreprise réelle."
+    "scope": "Situations fictives ; pas de barème fiscal réel."
    },
    {
     "id": "S8",
     "title": "Insee, Note de révisions des comptes annuels 2023 à 2025, figure 7.6, p.11 — sociétés financières",
     "url": "https://www.insee.fr/fr/statistiques/fichier/8988934/Note_revisions_2023a2025.pdf#page=11",
     "year": 2026,
-    "scope": "France 2025, colonne de niveau 2025 base 2020, milliards d’euros ; rémunérations 75,7, impôts nets de subventions 10,0, EBE 26,9, VA 112,6. Vérifié le 28/12/2026 sur PDF page 11."
+    "scope": "France 2025, colonne de niveau 2025 base 2020, milliards d’euros ; rémunérations 75,7, impôts nets de subventions 10,0, excédent brut d’exploitation (EBE) 26,9, valeur ajoutée (VA) 112,6. "
    }
   ],
   "comprendre": [
@@ -5708,34 +5722,34 @@ const Lessons009={
     },
     {
      "title": "2. Comment se partage la richesse ?",
-     "text": "Production − consommations intermédiaires = VA. Dans une société, VA = rémunérations + autres impôts sur la production nets de subventions + EBE. EBE ≠ bénéfice net ≠ dividendes.",
-     "visual": "Bande VA 120 k€ (fictif), découpée proportionnellement 72 / 6 / 42 k€, étiquettes 60 % / 5 % / 35 %. Note : calcul part = montant ÷ VA × 100."
+     "text": "Production − consommations intermédiaires = valeur ajoutée (VA). Dans une société, VA = rémunérations + autres impôts sur la production nets de subventions + excédent brut d’exploitation (EBE). EBE ≠ bénéfice net ≠ dividendes.",
+     "visual": "Bande valeur ajoutée (VA) 120 k€ (milliers d’euros) (fictif), découpée proportionnellement 72 / 6 / 42 k€, étiquettes 60 % / 5 % / 35 %. Note : calcul part = montant ÷ VA × 100."
     },
     {
      "title": "3. Lire les chiffres avec la bonne base",
-     "text": "Les secteurs institutionnels créent la VA. En 2025 les SNF créent 57,9 % de la VAB nationale et leur rémunération des salariés représente 65,6 % de leur propre VA. Source : Insee, note 3 juin 2026 fig. 3-1 et 7.5.",
-     "visual": "Deux mini-barres de 100 % : la première SNF / autres secteurs, la seconde rémunérations / reste de VA SNF ; titres, unités et dénominateurs différents, légende sous chaque visuel."
+     "text": "Les secteurs institutionnels créent la VA. En 2025 les sociétés non financières (SNF) créent 57,9 % de la valeur ajoutée brute (VAB) nationale et leur rémunération des salariés représente 65,6 % de leur propre VA. Source : Insee, note 3 juin 2026 fig. 3-1 et 7.5.",
+     "visual": "Deux mini-barres de 100 % : la première sociétés non financières (SNF) / autres secteurs, la seconde rémunérations / reste de valeur ajoutée (VA) SNF ; titres, unités et dénominateurs différents, légende sous chaque visuel."
     },
     {
      "title": "4. Que change la redistribution ?",
-     "text": "Revenus primaires + prestations en espèces − impôts directs et cotisations = revenu disponible (modèle simplifié) → consommation et épargne. Le niveau de vie nécessite de connaître les unités de consommation.",
+     "text": "Revenus primaires + prestations en espèces − impôts directs et cotisations = revenu disponible (modèle simplifié) → consommation et épargne. Le niveau de vie nécessite de connaître les unités de consommation. L’impôt sur le revenu est un impôt direct sur les revenus imposables ; à la différence de la TVA (taxe sur la valeur ajoutée), il n’est pas un impôt sur la consommation.",
      "visual": "Pont de calcul L : 1 100+420−90=1 430 € (fictif). Trois flèches : primaire, redistribution, disponible ; pictogrammes consommation et épargne."
     }
    ],
-   "key": "La VA est d’abord répartie entre agents ; les prélèvements et transferts modifient ensuite les ressources des ménages. Montant, part et niveau de vie ne sont pas interchangeables."
+   "key": "La valeur ajoutée (VA) est d’abord répartie entre agents ; les prélèvements et transferts modifient ensuite les ressources des ménages. Montant, part et niveau de vie ne sont pas interchangeables."
   },
   "memoriser": [
    {
     "id": "F01",
-    "front": "Une librairie produit 90 k€ et consomme 30 k€ de biens/services intermédiaires. Quelle richesse crée-t-elle ?",
-    "back": "VA = 90−30 = 60 k€ ; richesse nouvellement créée, non chiffre d’affaires.",
+    "front": "Une librairie produit 90 k€ (milliers d’euros) et consomme 30 k€ de biens/services intermédiaires. Quelle richesse crée-t-elle ?",
+    "back": "Valeur ajoutée (VA) = 90−30 = 60 k€ (milliers d’euros) ; richesse nouvellement créée, non chiffre d’affaires.",
     "notionIds": [
      "N1"
     ]
    },
    {
     "id": "F02",
-    "front": "Que comprennent les rémunérations des salariés dans le partage de la VA ?",
+    "front": "Que comprennent les rémunérations des salariés dans le partage de la valeur ajoutée (VA) ?",
     "back": "Salaires, avantages et cotisations sociales employeur en comptabilité nationale ; ne pas les confondre avec le salaire net reçu.",
     "notionIds": [
      "N2"
@@ -5743,7 +5757,7 @@ const Lessons009={
    },
    {
     "id": "F03",
-    "front": "Un EBE de 42 k€ signifie-t-il 42 k€ versés aux actionnaires ?",
+    "front": "Un excédent brut d’exploitation (EBE) de 42 k€ (milliers d’euros) signifie-t-il 42 k€ versés aux actionnaires ?",
     "back": "Non : solde brut après rémunérations et autres impôts nets de subventions sur la production ; les autres charges et décisions de distribution interviennent ensuite.",
     "notionIds": [
      "N3"
@@ -5751,7 +5765,7 @@ const Lessons009={
    },
    {
     "id": "F04",
-    "front": "Quels trois postes composent la VA d’une société dans le modèle du chapitre ?",
+    "front": "Quels trois postes composent la valeur ajoutée (VA) d’une société dans le modèle du chapitre ?",
     "back": "Rémunérations salariées + autres impôts sur production nets de subventions + excédent brut d’exploitation.",
     "notionIds": [
      "N4"
@@ -5760,7 +5774,7 @@ const Lessons009={
    {
     "id": "F05",
     "front": "Banque, association et maison de production : à quels secteurs appartiennent ces agents ?",
-    "back": "Banque : société financière ; association au service des ménages : ISBLSM (si elle remplit ces critères) ; société marchande non financière : SNF.",
+    "back": "Banque : société financière ; association non marchande au service des ménages : institution sans but lucratif au service des ménages (ISBLSM), si elle remplit ces critères ; société marchande non financière : société non financière (SNF).",
     "notionIds": [
      "N5"
     ]
@@ -5831,8 +5845,8 @@ const Lessons009={
    },
    {
     "id": "F14",
-    "front": "Un montant de rémunération augmente-t-il forcément sa part dans la VA ?",
-    "back": "Non : part = montant / VA ×100. Si la VA augmente plus vite, la part diminue.",
+    "front": "Un montant de rémunération augmente-t-il forcément sa part dans la valeur ajoutée (VA) ?",
+    "back": "Non : part = montant / valeur ajoutée (VA) ×100. Si la VA augmente plus vite, la part diminue.",
     "notionIds": [
      "N14"
     ]
@@ -5853,11 +5867,11 @@ const Lessons009={
     "options": [
      "Production − consommations intermédiaires",
      "Production + consommations intermédiaires",
-     "CA − salaires uniquement",
-     "EBE + dividendes"
+     "Chiffre d’affaires (CA) − salaires uniquement",
+     "Excédent brut d’exploitation (EBE) + dividendes"
     ],
     "answerIndex": 0,
-    "explanation": "On retire les biens et services consommés pendant la production. Le salaire rémunère le travail et relève du partage de la VA, non des CI.",
+    "explanation": "On retire les biens et services consommés pendant la production. Le salaire rémunère le travail et relève du partage de la valeur ajoutée (VA), non des consommations intermédiaires (CI).",
     "notionIds": [
      "N1"
     ],
@@ -5922,15 +5936,15 @@ const Lessons009={
    },
    {
     "id": "T05",
-    "prompt": "Quel ensemble correspond à la VA d’une SNF, dans ce modèle ?",
+    "prompt": "Quel ensemble correspond à la valeur ajoutée (VA) d’une société non financière (SNF), dans ce modèle ?",
     "options": [
-     "Rémunérations + autres impôts nets sur la production + EBE",
+     "Rémunérations + autres impôts nets sur la production + excédent brut d’exploitation (EBE)",
      "Rémunérations + dividendes + chiffre d’affaires",
-     "EBE + chiffre d’affaires + loyers",
+     "Excédent brut d’exploitation (EBE) + chiffre d’affaires + loyers",
      "Rémunérations + allocations familiales"
     ],
     "answerIndex": 0,
-    "explanation": "VA = rémunérations + autres impôts nets de subventions sur la production + EBE. Le dividende intervient lors d’une autre étape.",
+    "explanation": "Valeur ajoutée (VA) = rémunérations + autres impôts nets de subventions sur la production + excédent brut d’exploitation (EBE). Le dividende intervient lors d’une autre étape.",
     "notionIds": [
      "N2",
      "N3",
@@ -5942,7 +5956,7 @@ const Lessons009={
    },
    {
     "id": "T06",
-    "prompt": "VA 100 k€, rémunérations 65 k€, autres impôts nets 5 k€. Quel EBE ?",
+    "prompt": "Valeur ajoutée (VA) 100 k€ (milliers d’euros), rémunérations 65 k€, autres impôts nets 5 k€. Quel excédent brut d’exploitation (EBE) ?",
     "options": [
      "35 k€",
      "30 k€",
@@ -5950,7 +5964,7 @@ const Lessons009={
      "65 k€"
     ],
     "answerIndex": 1,
-    "explanation": "EBE = 100 − 65 − 5 = 30 k€. La rémunération augmente ou diminue le solde à VA et fiscalité données.",
+    "explanation": "Excédent brut d’exploitation (EBE) = 100 − 65 − 5 = 30 k€ (milliers d’euros). La rémunération augmente ou diminue le solde à valeur ajoutée (VA) et fiscalité données.",
     "notionIds": [
      "N3",
      "N4"
@@ -5961,7 +5975,7 @@ const Lessons009={
    },
    {
     "id": "T07",
-    "prompt": "VA 100 k€, rémunérations 60 k€. Quelle est leur part ?",
+    "prompt": "Valeur ajoutée (VA) 100 k€ (milliers d’euros), rémunérations 60 k€. Quelle est leur part ?",
     "options": [
      "40 %",
      "100 %",
@@ -5969,7 +5983,7 @@ const Lessons009={
      "6 %"
     ],
     "answerIndex": 2,
-    "explanation": "60 ÷ 100 × 100 = 60 %. Le dénominateur est la VA de l’entreprise.",
+    "explanation": "60 ÷ 100 × 100 = 60 %. Le dénominateur est la valeur ajoutée (VA) de l’entreprise.",
     "notionIds": [
      "N14"
     ],
@@ -5979,7 +5993,7 @@ const Lessons009={
    },
    {
     "id": "T08",
-    "prompt": "VA 100→110 k€ ; rémunérations 60→66 k€. Leur part :",
+    "prompt": "Valeur ajoutée (VA) 100→110 k€ (milliers d’euros) ; rémunérations 60→66 k€. Leur part :",
     "options": [
      "Baisse à 54,5 %",
      "Monte à 66 %",
@@ -5997,7 +6011,7 @@ const Lessons009={
    },
    {
     "id": "T09",
-    "prompt": "En 2025, 1 543,8 Md€ sur 2 664,9 Md€ de VAB française correspondent aux SNF. La part vaut environ :",
+    "prompt": "En 2025, 1 543,8 Md€ (milliards d’euros) sur 2 664,9 Md€ de valeur ajoutée brute (VAB) française correspondent aux sociétés non financières (SNF). La part vaut environ :",
     "options": [
      "57,9 %",
      "65,6 %",
@@ -6005,7 +6019,7 @@ const Lessons009={
      "42,1 %"
     ],
     "answerIndex": 0,
-    "explanation": "1 543,8 / 2 664,9 × 100 ≈ 57,9 %. C’est une contribution à la VAB de tous les secteurs, pas une part de salariés.",
+    "explanation": "1 543,8 / 2 664,9 × 100 ≈ 57,9 %. C’est une contribution à la valeur ajoutée brute (VAB) de tous les secteurs, pas une part de salariés.",
     "notionIds": [
      "N5",
      "N14"
@@ -6020,7 +6034,7 @@ const Lessons009={
     "options": [
      "Administrations publiques",
      "Sociétés financières",
-     "ISBLSM",
+     "Institutions sans but lucratif au service des ménages (ISBLSM)",
      "Ménages"
     ],
     "answerIndex": 1,
@@ -6034,7 +6048,7 @@ const Lessons009={
    },
    {
     "id": "T11",
-    "prompt": "Rémunérations SNF 1 012,4 Md€ / VA SNF 1 543,8 Md€. Part arrondie au dixième :",
+    "prompt": "Rémunérations des salariés des sociétés non financières (SNF) : 1 012,4 Md€ (milliards d’euros). Valeur ajoutée (VA) des SNF : 1 543,8 Md€. Quelle est la part des rémunérations, arrondie au dixième ?",
     "options": [
      "32,2 %",
      "57,9 %",
@@ -6042,7 +6056,7 @@ const Lessons009={
      "2,2 %"
     ],
     "answerIndex": 2,
-    "explanation": "1 012,4 / 1 543,8 × 100 ≈ 65,6 %. Le dénominateur n’est pas le total de VAB nationale.",
+    "explanation": "1 012,4 / 1 543,8 × 100 ≈ 65,6 %. Le dénominateur n’est pas le total de valeur ajoutée brute (VAB) nationale.",
     "notionIds": [
      "N4",
      "N14"
@@ -6053,7 +6067,7 @@ const Lessons009={
    },
    {
     "id": "T12",
-    "prompt": "Le taux de marge SNF passe de 32,7 % en 2024 à 32,2 % en 2025. Écart :",
+    "prompt": "Le taux de marge des sociétés non financières (SNF) passe de 32,7 % en 2024 à 32,2 % en 2025. Écart :",
     "options": [
      "−5 points",
      "−0,5 % exactement",
@@ -6143,15 +6157,15 @@ const Lessons009={
    },
    {
     "id": "T17",
-    "prompt": "La redistribution dans notre exemple réduit l’écart de 2 200 à 900 €. Cela établit :",
+    "prompt": "Dans l’exemple fictif du cours, l’écart de revenus entre deux ménages passe de 980 à 610 € après redistribution. Que peut-on en conclure ?",
     "options": [
      "Une réduction de l’écart observé dans cet exemple",
      "Une suppression de toute inégalité nationale",
-     "Une hausse de VA nationale certaine",
+     "Une hausse de valeur ajoutée (VA) nationale certaine",
      "Un revenu identique pour tous"
     ],
     "answerIndex": 0,
-    "explanation": "Le résultat décrit seulement trois foyers fictifs. Il illustre le mécanisme mais ne prouve rien sur le niveau des inégalités nationales.",
+    "explanation": "L’écart diminue de 980 − 610 = 370 €. Le résultat décrit deux ménages fictifs. Il illustre le mécanisme de redistribution mais ne prouve rien sur le niveau des inégalités nationales.",
     "notionIds": [
      "N12"
     ],
@@ -6181,10 +6195,10 @@ const Lessons009={
     "id": "T19",
     "prompt": "Pour comparer les niveaux de vie, quelle information supplémentaire manque si seuls les revenus disponibles sont connus ?",
     "options": [
-     "La VA des banques",
+     "La valeur ajoutée (VA) des banques",
      "Le prix de vente des vélos",
      "La composition des ménages",
-     "La part EBE des SNF"
+     "La part de l’excédent brut d’exploitation (EBE) des sociétés non financières (SNF)"
     ],
     "answerIndex": 2,
     "explanation": "Le revenu disponible doit être divisé par les unités de consommation : sans composition du ménage on ne peut comparer les niveaux de vie.",
@@ -6197,15 +6211,15 @@ const Lessons009={
    },
    {
     "id": "T20",
-    "prompt": "Un EBE de 25 k€ signifie nécessairement :",
+    "prompt": "Un excédent brut d’exploitation (EBE) de 25 k€ (milliers d’euros) signifie nécessairement :",
     "options": [
      "Que 25 k€ de dividendes sont versés",
      "Que le bénéfice net vaut 25 k€",
      "Que les salariés sont payés 25 k€",
-     "Qu’il reste 25 k€ après les éléments du partage VA, avant d’autres charges et opérations"
+     "Qu’il reste 25 k€ après les éléments du partage valeur ajoutée (VA), avant d’autres charges et opérations"
     ],
     "answerIndex": 3,
-    "explanation": "EBE est un solde avant notamment consommation de capital fixe, intérêts et impôt sur les bénéfices. Aucun montant de dividendes ou bénéfice net n’est déductible de l’EBE seul.",
+    "explanation": "Excédent brut d’exploitation (EBE) est un solde avant notamment consommation de capital fixe, intérêts et impôt sur les bénéfices. Aucun montant de dividendes ou bénéfice net n’est déductible de l’EBE seul.",
     "notionIds": [
      "N3",
      "N4"
@@ -6539,10 +6553,10 @@ const Lessons009={
      ],
      "visual": {
       "kind": "bar",
-      "title": "Décomposition de la VA des sociétés financières en France (2025)",
+      "title": "Décomposition de la valeur ajoutée des sociétés financières en France (2025)",
       "headers": [
        "Composante",
-       "Md€"
+       "Milliards d’euros (Md€)"
       ],
       "rows": [
        [
@@ -6551,14 +6565,14 @@ const Lessons009={
        ],
        [
         "Autres impôts nets sur la production",
-        10.0
+        10
        ],
        [
-        "EBE",
+        "Excédent brut d’exploitation (EBE)",
         26.9
        ]
       ],
-      "note": "Insee, comptes nationaux base 2020, figure 7.6, p.11 (03/06/2026). VA totale 112,6 Md€. Représentation originale à partir du tableau source, pas de réutilisation des graphiques du cours."
+      "note": "Insee, comptes nationaux base 2020, figure 7.6, p.11 (03/06/2026). Valeur ajoutée totale 112,6 Md€. Représentation originale à partir du tableau source, données de la figure 7.6."
      }
     },
     {
@@ -6580,7 +6594,7 @@ const Lessons009={
      ],
      "visual": {
       "kind": "table",
-      "title": "Extrait fictif des comptes d’exploitation — k€",
+      "title": "Extrait fictif des comptes d’exploitation — milliers d’euros (k€)",
       "headers": [
        "Poste",
        "Montant (k€)"
@@ -6660,7 +6674,7 @@ const Lessons009={
         0
        ]
       ],
-      "note": "Montants fictifs indépendants du cours, de l’immersion et de Raisonner. Aucun barème réel."
+      "note": "Montants fictifs. Aucun barème réel."
      }
     }
    ],
@@ -6720,7 +6734,7 @@ const Lessons009={
     },
     {
      "id": "Q2",
-     "prompt": "À partir du document 1, calculez la part des rémunérations et celle de l’EBE dans la VA des sociétés financières en 2025. En utilisant le document 2, calculez la VA, l’EBE puis la part des rémunérations de Répare & Roule. Comparez les parts de rémunération obtenues et expliquez pourquoi l’EBE n’est pas un montant de dividendes.",
+     "prompt": "À partir du document 1, calculez la part des rémunérations et celle de l’excédent brut d’exploitation (EBE) dans la valeur ajoutée (VA) des sociétés financières en 2025. En utilisant le document 2, calculez la VA, l’EBE puis la part des rémunérations de Répare & Roule. Comparez les parts de rémunération obtenues et expliquez pourquoi l’EBE n’est pas un montant de dividendes.",
      "docIds": [
       "D1",
       "D2"
@@ -7055,8 +7069,8 @@ const Lessons009={
     },
     {
      "capaciteId": "P2",
-     "module": "Raisonner",
-     "activityId": "AEI",
+     "module": "Comprendre",
+     "activityId": "L1",
      "evidence": "Relier activité, qualifications, patrimoine, revenu mixte ; critère Q1c et Q4a/b, pas une simple ouverture.",
      "evidenceIds": [
       "T04",

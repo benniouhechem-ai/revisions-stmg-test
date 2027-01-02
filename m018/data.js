@@ -2177,7 +2177,7 @@ Credits16.C07 = {
 Atlas9[7] = {
   "photo": "m018/C07-000.jpg",
   "photoExam": "m018/C07-003.jpg",
-  "summary": "le revenu de 2 400 € est consommé à hauteur de 2 040 € (85 %) et épargné à hauteur de 360 € (15 %). Sur 200 € supplémentaires, 130 sont consommés (65 %) et 70 épargnés (35 %). Avec le revenu nominal en hausse de 3 % et les prix en hausse de 5 %, le pouvoir d'achat baisse d'environ 1,9 %. Patrimoine brut médian début 2024 : quart de ménages le plus modeste 18 600 €, quart le plus aisé 569 100 €, source Insee. Coefficient alimentation 20 puis 16 %, baisse de 4 points. À quantités égales, la part des services passe de 50 à 55,6 % en valeur mais reste de 50 % aux prix initiaux.",
+  "summary": "Revenu disponible : ressources après redistribution. Il est soit consommé (biens et services pour satisfaire des besoins), soit épargné (revenu non consommé, projet ou précaution). R = C + E, où R est le revenu disponible, C la consommation, E l’épargne. Cas fictif : 2 400 € = 2 040 € + 360 €. Propensions moyennes : consommation ÷ revenu × 100 = 2 040/2 400 × 100 = 85 % ; épargne ÷ revenu × 100 = 360/2 400 × 100 = 15 %. Propensions marginales : sur 200 € supplémentaires, la consommation augmente de 130 €, l’épargne de 70 € ; 130/200 × 100 = 65 % et 70/200 × 100 = 35 %. Prix et revenu : +3 % de revenu nominal, +5 % de prix ; (1,03/1,05 − 1) × 100 ≈ −1,9 % de pouvoir d’achat. Niveau de vie : revenu disponible par unité de consommation. Le patrimoine est un stock à une date ; patrimoine net = patrimoine brut − dettes. Revenu et épargne sont des flux. Patrimoine brut médian début 2024 : quart de ménages au niveau de vie le plus faible 18 600 €, quart au niveau de vie le plus élevé 569 100 €, source Insee, enquête Histoire de vie et Patrimoine 2023–2024, fig. 3b, France hors Mayotte, logements ordinaires, revenu fiscal positif ou nul. Le coefficient budgétaire est la dépense d’un poste divisée par la consommation totale × 100. Alimentation fictive : 360/1 800 × 100 = 20 % puis 400/2 500 × 100 = 16 % (−4 points malgré +40 €). Prix relatif : rapport des prix de deux produits. La valeur est en euros courants, le volume neutralise l’effet des prix. À quantités égales, biens 100 €, services 100 puis 125 €, part des services : 100/200 × 100 = 50 % puis 125/225 × 100 ≈ 55,6 % en valeur ; à prix initiaux, 50 % en volume. Source : ÉduVision — exemples fictifs ; Insee pour le patrimoine.",
   "lessons": [
     "<div class=\"art9\"><img src=\"m018/C07-000.jpg\" alt=\"\"></div>",
     "<div class=\"art9\"><img src=\"m018/C07-001.jpg\" alt=\"\"></div>",
@@ -2225,37 +2225,37 @@ Lessons009[7] = {
     {
       "id": "K01",
       "term": "Revenu disponible, consommation et épargne",
-      "definition": "Ressources dont le ménage dispose après redistribution pour consommer ou épargner."
+      "definition": "Le revenu disponible est ce qui reste après redistribution pour consommer ou épargner. La consommation utilise des biens et services pour satisfaire les besoins ; l’épargne est la partie du revenu non consommée pendant la période."
     },
     {
       "id": "K02",
       "term": "Déterminants et motifs de consommation et d’épargne",
-      "definition": "Revenu, prix, composition du ménage ; les goûts et contraintes de budget comptent aussi."
+      "definition": "La consommation et l’épargne dépendent du revenu, des prix, des goûts, de la taille et de l’âge du ménage et des dépenses difficiles à modifier. Épargner peut permettre un projet futur ou de se protéger d’un imprévu."
     },
     {
       "id": "K03",
       "term": "Propensions moyennes et marginales",
-      "definition": "Consommation / revenu disponible × 100 (en %)."
+      "definition": "Les propensions moyennes indiquent les parts de consommation et d’épargne dans le revenu disponible total : consommation ou épargne ÷ revenu × 100. Les propensions marginales indiquent les parts d’une variation du revenu consacrées à la consommation ou à l’épargne : variation de consommation ou d’épargne ÷ variation du revenu × 100, si cette variation est non nulle."
     },
     {
       "id": "K04",
       "term": "Patrimoine brut et net, stock et flux, inégalités",
-      "definition": "Stock de biens et d’actifs à une date. Le revenu et l’épargne sont des flux par période."
+      "definition": "Le patrimoine brut est l’ensemble des biens et actifs détenus à une date (stock) ; le patrimoine net retranche les dettes. Le revenu et l’épargne sont des flux mesurés sur une période. Les différences de revenu, d’épargne accumulée, d’héritages et de valeur des actifs expliquent en partie les inégalités de patrimoine."
     },
     {
       "id": "K05",
       "term": "IPC, panier, inflation et pouvoir d’achat",
-      "definition": "Évolution moyenne des prix d’un panier représentatif de la consommation des ménages."
+      "definition": "L’indice des prix à la consommation (IPC) mesure l’évolution moyenne des prix d’un panier représentatif de biens et services. L’inflation est une hausse générale et durable des prix. Le pouvoir d’achat correspond à la quantité de biens et services accessible avec le revenu."
     },
     {
       "id": "K06",
       "term": "Structure de consommation et coefficients budgétaires",
-      "definition": "Part d’un poste dans la consommation totale : dépense du poste / consommation totale × 100."
+      "definition": "La structure de consommation est la répartition des dépenses entre les postes. Le coefficient budgétaire d’un poste est sa part dans la consommation totale : dépense du poste ÷ consommation totale × 100."
     },
     {
       "id": "K07",
       "term": "Valeur, volume, prix relatifs et évolution historique",
-      "definition": "Valeur : euros courants ; volume : mesure neutralisant l’effet des prix."
+      "definition": "La valeur mesure les dépenses en euros courants, le volume en neutralise les effets des prix. Un prix relatif compare le prix de deux produits. En France, entre 1960 et 2008, la part de l’alimentation a reculé et celle des services a progressé dans les dépenses en valeur."
     }
   ],
   "capacites": [
@@ -2338,7 +2338,7 @@ Lessons009[7] = {
       "id": "V1",
       "title": "Insee, mini-série Qu’est-ce que le pouvoir d’achat ?, 22 décembre 2026",
       "url": "https://www.insee.fr/fr/statistiques/9203998?sommaire=8071406",
-      "scope": "Épisodes 1 et 2 ; titre, date et page vidéo vérifiés ; lecture intégrale et scan physique non réalisés",
+      "scope": "Mini-série Insee, épisodes 1 et 2 : le pouvoir d’achat.",
       "verified": "30/12/2026 : page officielle consultée ; contenu ou tableau identifié"
     },
     {
@@ -2347,6 +2347,13 @@ Lessons009[7] = {
       "url": "https://www.insee.fr/fr/statistiques/2416808",
       "scope": "ERFS, France métropolitaine, individus en logements ordinaires, revenu déclaré positif ou nul, personne de référence non étudiante ; euros 2024 constants, D1/D5/D9",
       "verified": "30/12/2026 : tableau source lu et seuils vérifiés."
+    },
+    {
+      "id": "S8",
+      "title": "Insee, définition du niveau de vie et unités de consommation",
+      "url": "https://www.insee.fr/fr/metadonnees/definition/c1890",
+      "scope": "Échelle d’équivalence tenant compte de la taille et de l’âge des membres du ménage.",
+      "verified": "01/01/2027 : définition repérée et lue via la recherche officielle Insee."
     }
   ],
   "comprendre": [
@@ -2355,7 +2362,7 @@ Lessons009[7] = {
       "title": "Consommer ou épargner ?",
       "label": "L’arbitrage",
       "objective": "Comprendre le partage du revenu disponible et ses déterminants.",
-      "html": "<section><h3>Le revenu disponible : deux utilisations</h3><p>Après redistribution (C06), le revenu disponible R permet de consommer ou d’épargner. La consommation C satisfait des besoins présents par les biens et services. L’épargne E est la part du revenu non consommée durant la période : elle prépare d’autres choix.</p><p>À revenu inchangé, consommer plus réduit l’épargne. Si C dépasse R, l’épargne est négative : le ménage peut puiser dans ses économies.</p><aside class=\"ev-formula\"><strong>R = C + E ; E = R − C</strong></aside><p>Cas fictif : Nour et Élias disposent de 2 400 € par mois et consomment 2 040 €. E = 2 400 − 2 040 = 360 €. Ils mettent de côté 360 € ce mois-ci.</p></section><section><h3>Des choix différents selon les ménages</h3><p>Le revenu, les prix, les goûts, les projets et les dépenses pré-engagées (loyer, abonnement difficilement modifiable à court terme) influencent les choix. L’âge et la taille du ménage modifient ses besoins. L’incertitude sur l’emploi ou la santé favorise parfois l’épargne de précaution. Un taux d’intérêt plus rémunérateur peut encourager l’épargne, sans effet automatique.</p><p>Épargner permet de préparer un projet ou de faire face à un imprévu. Un ménage modeste ne peut pas toujours constituer la réserve souhaitée.</p></section>",
+      "html": "<section><h3>Le revenu disponible : deux utilisations</h3><p>Après redistribution (C06), le revenu disponible R permet de consommer ou d’épargner. La consommation C satisfait des besoins présents par les biens et services. L’épargne E est la part du revenu non consommée durant la période : elle prépare d’autres choix.</p><p>À revenu inchangé, consommer plus réduit l’épargne. Si C dépasse R, l’épargne est négative : le ménage peut puiser dans ses économies.</p><aside class=\"ev-formula\"><strong><span style=\"color:#174A83\">Revenu disponible</span> = <span style=\"color:#9B5411\">consommation</span> + <span style=\"color:#116B50\">épargne</span> ; <span style=\"color:#116B50\">épargne</span> = <span style=\"color:#174A83\">revenu disponible</span> − <span style=\"color:#9B5411\">consommation</span>.<br><span style=\"color:#174A83\">R</span> = <span style=\"color:#9B5411\">C</span> + <span style=\"color:#116B50\">E</span> ; <span style=\"color:#116B50\">E</span> = <span style=\"color:#174A83\">R</span> − <span style=\"color:#9B5411\">C</span></strong><p><span style=\"color:#174A83\">R</span> : <span style=\"color:#174A83\">revenu disponible</span> ; <span style=\"color:#9B5411\">C</span> : <span style=\"color:#9B5411\">consommation</span> ; <span style=\"color:#116B50\">E</span> : <span style=\"color:#116B50\">épargne</span>, tous en euros pour la même période.</p></aside><p>Cas fictif : Nour et Élias disposent de 2 400 € par mois et consomment 2 040 €. E = 2 400 − 2 040 = 360 €. Ils mettent de côté 360 € ce mois-ci.</p></section><section><h3>Des choix différents selon les ménages</h3><p>Le revenu, les prix, les goûts, les projets et les dépenses pré-engagées (loyer, abonnement difficilement modifiable à court terme) influencent les choix. L’âge et la taille du ménage modifient ses besoins. L’incertitude sur l’emploi ou la santé favorise parfois l’épargne de précaution. Un taux d’intérêt plus rémunérateur peut encourager l’épargne, sans effet automatique.</p><p>Épargner permet de préparer un projet ou de faire face à un imprévu. Un ménage modeste ne peut pas toujours constituer la réserve souhaitée.</p></section>",
       "video": null
     },
     {
@@ -2363,7 +2370,7 @@ Lessons009[7] = {
       "title": "Mesurer et comprendre l’épargne",
       "label": "Les propensions",
       "objective": "Calculer les propensions et distinguer revenu, épargne et patrimoine.",
-      "html": "<section><h3>Propensions moyenne et marginale</h3><p>La propension moyenne mesure l’utilisation du revenu total. La propension marginale mesure comment une variation du revenu se répartit entre consommation et épargne. Ne pas diviser une variation par le revenu total. Les deux taux de chaque paire totalisent 100 %.</p><aside class=\"ev-formula\"><strong>Moyennes : C/R × 100 ; E/R × 100. Marginales : ΔC/ΔR × 100 ; ΔE/ΔR × 100 (ΔR non nul).</strong></aside><p>Suite fictive : R passe de 2 400 à 2 600 €, C de 2 040 à 2 170 €. Taux moyens au départ : 85 % consommés, 15 % épargnés. Sur les 200 € de revenu supplémentaire, 130 € sont consommés : 65 % ; 70 € sont épargnés : 35 %. Ces propensions marginales décrivent ce changement précis.</p></section><section><h3>Revenu et patrimoine ne se confondent pas</h3><p>Revenu : flux par période. Patrimoine brut : stock de biens et d’actifs détenus à une date (logement, placements). Patrimoine net = patrimoine brut − dettes. L’épargne accumulée peut accroître le patrimoine ; héritages et variations de valeur le modifient aussi. Certains actifs procurent des revenus. Le niveau de vie (revenu disponible par unité de consommation, UC) tient compte de la taille du ménage.</p><p>L’enquête Insee Histoire de vie et patrimoine 2023–2024 montre le lien statistique avec le niveau de vie, non automatique pour chaque ménage (France hors Mayotte, logements ordinaires, revenu fiscal positif ou nul ; fig. 3b).</p><p>Autre enquête Insee (enquête Revenus fiscaux et sociaux, ERFS, France métropolitaine, personnes en logement ordinaire hors ménages étudiants, 2024) : niveau de vie annuel par UC, seuil des 10 % les moins aisés 13 970 €, médiane 26 740 €, seuil des 10 % les plus aisés 48 580 €. Les deux seuils sont dans un rapport de 3,48 ; ne pas assimiler ces personnes aux groupes de ménages du tableau de patrimoine.</p><div class=\"ev-table-scroll\"><table><thead><tr><th scope=\"col\">Quart de ménages selon le niveau de vie</th><th scope=\"col\">Patrimoine brut médian, début 2024</th></tr></thead><tbody><tr><th scope=\"row\">25 % les plus modestes</th><td>18 600 €</td></tr><tr><th scope=\"row\">25 % les plus aisés</th><td>569 100 €</td></tr></tbody></table></div></section>",
+      "html": "<section><h3>Propensions moyenne et marginale</h3><p>La propension moyenne mesure l’utilisation du revenu total. La propension marginale mesure comment une variation du revenu se répartit entre consommation et épargne. Ne pas diviser une variation par le revenu total. Les deux taux de chaque paire totalisent 100 % lorsque leur dénominateur est non nul.</p><aside class=\"ev-formula\"><strong>Moyennes : <span style=\"color:#9B5411\">consommation</span> ÷ <span style=\"color:#174A83\">revenu disponible</span> × 100 ; <span style=\"color:#116B50\">épargne</span> ÷ <span style=\"color:#174A83\">revenu disponible</span> × 100.<br><span style=\"color:#9B5411\">C</span>/<span style=\"color:#174A83\">R</span> × 100 ; <span style=\"color:#116B50\">E</span>/<span style=\"color:#174A83\">R</span> × 100.<br>Marginales : variation de <span style=\"color:#9B5411\">consommation</span> ou d’<span style=\"color:#116B50\">épargne</span> ÷ variation du <span style=\"color:#174A83\">revenu disponible</span> × 100.<br><span style=\"color:#9B5411\">ΔC</span>/<span style=\"color:#174A83\">ΔR</span> × 100 ; <span style=\"color:#116B50\">ΔE</span>/<span style=\"color:#174A83\">ΔR</span> × 100.</strong><p><span style=\"color:#174A83\">R</span> : <span style=\"color:#174A83\">revenu disponible</span> ; <span style=\"color:#9B5411\">C</span> : <span style=\"color:#9B5411\">consommation</span> ; <span style=\"color:#116B50\">E</span> : <span style=\"color:#116B50\">épargne</span> ; Δ : variation (valeur finale moins valeur initiale). Les montants sont en euros, les propensions en pourcentage. <span style=\"color:#174A83\">R</span> et <span style=\"color:#174A83\">ΔR</span> doivent être non nuls pour leurs quotients respectifs.</p></aside><p>Suite fictive : R passe de 2 400 à 2 600 €, C de 2 040 à 2 170 €. Au départ : 2 040 € d’achats et 360 € d’épargne. Propension moyenne à consommer = 2 040/2 400 × 100 = 85 % ; propension moyenne à épargner = 360/2 400 × 100 = 15 %. Le revenu supplémentaire vaut 2 600 − 2 400 = 200 €, la consommation supplémentaire 2 170 − 2 040 = 130 € ; l’épargne augmente de 200 − 130 = 70 €. Propension marginale à consommer = 130/200 × 100 = 65 % ; propension marginale à épargner = 70/200 × 100 = 35 %. Les 85 % et 15 % décrivent le revenu initial ; 65 % et 35 % décrivent seulement le revenu supplémentaire.</p></section><section><h3>Revenu et patrimoine ne se confondent pas</h3><p>Revenu : flux par période. Patrimoine brut : stock de biens et d’actifs détenus à une date (logement, placements). Patrimoine net = patrimoine brut − dettes. L’épargne accumulée peut accroître le patrimoine ; héritages et variations de valeur le modifient aussi. Certains actifs procurent des revenus. Le niveau de vie est le revenu disponible du ménage divisé par ses unités de consommation (UC). Ce nombre pondère sa composition : 1 pour le premier adulte, 0,5 par autre personne dès 14 ans et 0,3 par enfant plus jeune, car certaines dépenses sont partagées.</p><p>L’enquête Insee Histoire de vie et patrimoine 2023–2024 montre le lien statistique avec le niveau de vie, non automatique pour chaque ménage (France hors Mayotte, logements ordinaires, revenu fiscal positif ou nul ; fig. 3b).</p><p>Autre enquête Insee (enquête Revenus fiscaux et sociaux, ERFS, France métropolitaine, personnes en logement ordinaire hors ménages étudiants, 2024) : niveau de vie annuel par UC, seuil des 10 % les moins aisés 13 970 €, médiane 26 740 €, seuil des 10 % les plus aisés 48 580 €. Les deux seuils sont dans un rapport de 3,48 ; ne pas assimiler ces personnes aux groupes de ménages du tableau de patrimoine.</p><div class=\"ev-table-scroll\"><table><thead><tr><th scope=\"col\">Quart de ménages selon le niveau de vie</th><th scope=\"col\">Patrimoine brut médian, début 2024</th></tr></thead><tbody><tr><th scope=\"row\">25 % les plus modestes</th><td>18 600 €</td></tr><tr><th scope=\"row\">25 % les plus aisés</th><td>569 100 €</td></tr></tbody></table></div></section>",
       "video": null
     },
     {
@@ -2371,13 +2378,13 @@ Lessons009[7] = {
       "title": "Le pouvoir d’achat et les prix",
       "label": "Le pouvoir d’achat",
       "objective": "Distinguer hausse du revenu nominal et amélioration du pouvoir d’achat.",
-      "html": "<section><h3>Du panier de consommation au revenu réel</h3><p>Le pouvoir d’achat est la quantité de biens et services accessible avec un revenu. L’inflation est la hausse générale et durable des prix. L’indice des prix à la consommation (IPC) mesure l’évolution moyenne des prix d’un panier représentatif actualisé (base 100). Un indice 104 contre 100 indique +4 %.</p><p>Si le revenu nominal augmente moins vite que les prix, le pouvoir d’achat baisse malgré la hausse du revenu.</p><aside class=\"ev-formula\"><strong>Variation réelle = [(1 + taux nominal)/(1 + hausse des prix) − 1] × 100 (taux en décimal).</strong></aside><p>Ménage fictif : revenu +3 %, panier +5 %. (1,03/1,05 − 1) × 100 ≈ −1,9 %. Le revenu permet environ 1,9 % d’achats en moins. La soustraction 3 − 5 = −2 % est une approximation.</p></section><section><h3>Une évolution moyenne, des situations diverses</h3><p>L’Insee déflate le revenu disponible brut des ménages avec l’indice des prix de la dépense de consommation finale, différent de l’IPC. En 2024, le pouvoir d’achat du revenu disponible brut par unité de consommation (UC) est environ 3,2 fois celui de 1960 (Insee, Portrait social 2025, fig. 3). En 2025, il recule de 0,7 % par UC ; le taux d’épargne national atteint 17,9 % (Insee, 29/05/2026, provisoire).</p><p>Les moyennes masquent des différences de revenu, panier de prix et composition familiale.</p></section>",
+      "html": "<section><h3>Du panier de consommation au revenu réel</h3><p>Le pouvoir d’achat est la quantité de biens et services accessible avec un revenu. L’inflation est la hausse générale et durable des prix. L’indice des prix à la consommation (IPC) mesure l’évolution moyenne des prix d’un panier représentatif actualisé (base 100). Un indice 104 contre 100 indique +4 %.</p><p>Si le revenu nominal augmente moins vite que les prix, le pouvoir d’achat baisse malgré la hausse du revenu.</p><aside class=\"ev-formula\"><strong><span style=\"color:#67419B\">Variation réelle</span> = [(1 + <span style=\"color:#67419B\">taux nominal</span>)/(1 + <span style=\"color:#67419B\">hausse des prix</span>) − 1] × 100 (taux en décimal : par exemple, 3 % = 0,03).</strong></aside><p>Ménage fictif : revenu +3 %, panier +5 %. Le coefficient du revenu est 1 + 0,03 = 1,03 ; celui des prix 1 + 0,05 = 1,05. (1,03/1,05 − 1) × 100 ≈ −1,9 %. Le revenu permet environ 1,9 % d’achats en moins. La soustraction 3 − 5 = −2 % est une approximation.</p></section><section><h3>Une évolution moyenne, des situations diverses</h3><p>L’Insee retire l’effet des prix du revenu disponible brut (RDB) avec l’indice des prix de la dépense de consommation finale, différent de l’IPC. En 2024, le pouvoir d’achat du revenu disponible brut par unité de consommation (UC) est environ 3,2 fois celui de 1960 (Insee, Portrait social 2025, fig. 3). En 2025, il recule de 0,7 % par UC ; le taux d’épargne national atteint 17,9 % (Insee, 29/05/2026, provisoire).</p><p>Les moyennes masquent des différences de revenu, panier de prix et composition familiale.</p></section>",
       "video": {
         "source": "Insee",
         "titre": "Qu’est-ce que le pouvoir d’achat ? (mini-série, épisodes 1 et 2)",
         "url": "https://www.insee.fr/fr/statistiques/9203998?sommaire=8071406",
         "qrPng": "qr/C07-L3.svg",
-        "usage": "Internet nécessaire ; page vérifiée, lecture non exigée pour la progression.",
+        "usage": "Vidéo facultative. Connexion Internet nécessaire.",
         "connexion": ""
       }
     },
@@ -2386,12 +2393,30 @@ Lessons009[7] = {
       "title": "Lire la structure de consommation",
       "label": "Les dépenses",
       "objective": "Calculer un coefficient budgétaire et distinguer valeur, volume et prix relatifs.",
-      "html": "<section><h3>La place des différents postes</h3><p>Un coefficient budgétaire mesure la part d’un poste dans la consommation totale, et non dans le revenu. Cette part peut baisser malgré une hausse de dépense en euros.</p><aside class=\"ev-formula\"><strong>Coefficient budgétaire = dépense du poste / consommation totale × 100.</strong></aside><p>Cas fictif : 360 € d’alimentation sur 1 800 € consommés donnent 20 %. Plus tard, 400 € sur 2 500 € donnent 16 % : +40 € mais −4 points.</p></section><section><h3>Valeur, volume et prix relatifs</h3><p>Valeur : euros courants. Volume : mesure neutralisant l’effet des prix. Prix relatif : rapport des prix de deux produits. Des services plus chers relativement aux biens peuvent peser davantage en valeur, à volume constant.</p><p>Cas fictif : à quantités identiques, les biens restent à 100 €, les services passent de 100 à 125 €. Leur part en valeur devient 125/225 ≈ 55,6 %, contre 50 % au départ ; en volume (prix initiaux), elle reste à 50 %.</p><p>Entre 1960 et 2008 (étude Insee 2009), les parts de l’alimentation et de l’habillement reculent, celles notamment du logement, des transports et des services progressent. Prix, modes de vie et techniques influencent les structures en valeur et en volume.</p></section>",
+      "html": "<section><h3>La place des différents postes</h3><p>Un coefficient budgétaire mesure la part d’un poste dans la consommation totale, et non dans le revenu. Cette part peut baisser malgré une hausse de dépense en euros.</p><aside class=\"ev-formula\"><strong><span style=\"color:#67419B\">Coefficient budgétaire</span> = <span style=\"color:#9B5411\">dépense du poste</span> / <span style=\"color:#9B5411\">consommation totale</span> × 100.</strong></aside><p>Cas fictif : 360 € d’alimentation sur 1 800 € consommés : 360/1 800 × 100 = 20 %. Plus tard, 400 € sur 2 500 € : 400/2 500 × 100 = 16 %. La dépense augmente de 40 €, tandis que sa part baisse de 4 points.</p></section><section><h3>Valeur, volume et prix relatifs</h3><p>Valeur : euros courants. Volume : mesure neutralisant l’effet des prix. Prix relatif : rapport des prix de deux produits. Des services plus chers relativement aux biens peuvent peser davantage en valeur, à volume constant.</p><p>Cas fictif : à quantités identiques, les biens restent à 100 €, les services passent de 100 à 125 €. Leur part en valeur devient 125/225 × 100 ≈ 55,6 %, contre 100/200 × 100 = 50 % au départ ; en volume (prix initiaux et quantités inchangées), elle reste à 50 %.</p><p>Entre 1960 et 2008 (étude Insee 2009), les parts de l’alimentation et de l’habillement reculent, celles notamment du logement, des transports et des services progressent. Prix, modes de vie et techniques influencent les structures en valeur et en volume.</p></section>",
       "video": null
     }
   ],
   "retenir": {
-    "title": "L’utilisation du revenu des ménages"
+    "title": "L’utilisation du revenu des ménages",
+    "sections": [
+      {
+        "title": "Répartir le revenu",
+        "text": "Le revenu disponible R se partage entre consommation C et épargne E : R = C + E. La consommation satisfait les besoins présents et l’épargne est la part du revenu non consommée (projet, précaution). Exemple fictif : 2 400 € = 2 040 € + 360 €. Les choix varient selon revenu, prix, contraintes, famille, projets et anticipations."
+      },
+      {
+        "title": "Mesurer l’épargne",
+        "text": "Les propensions moyennes indiquent la part du revenu total : consommation ÷ revenu × 100 = 2 040/2 400 × 100 = 85 % ; épargne ÷ revenu × 100 = 360/2 400 × 100 = 15 %. Les propensions marginales indiquent la part d’une variation du revenu utilisée pour consommer ou épargner : sur 200 € supplémentaires, 130 € sont consommés (130/200 × 100 = 65 %) et 70 € épargnés (70/200 × 100 = 35 %). Les quotients exigent un dénominateur non nul."
+      },
+      {
+        "title": "Prix, niveau de vie et patrimoine",
+        "text": "Revenu nominal +3 %, prix +5 % : (1,03/1,05 − 1) × 100 ≈ −1,9 % de pouvoir d’achat. Niveau de vie = revenu disponible par unité de consommation. Le patrimoine est un stock à une date ; patrimoine net = patrimoine brut − dettes. Revenu et épargne sont des flux. Patrimoine brut médian, début 2024 : quart des ménages au niveau de vie le plus faible, 18 600 € ; quart au niveau de vie le plus élevé, 569 100 €. Source : Insee, enquête Histoire de vie et Patrimoine 2023–2024, fig. 3b, France hors Mayotte, logements ordinaires, revenu fiscal positif ou nul."
+      },
+      {
+        "title": "Lire les dépenses",
+        "text": "Coefficient budgétaire = dépense du poste ÷ consommation totale × 100. Alimentation fictive : 360/1 800 × 100 = 20 %, puis 400/2 500 × 100 = 16 % : −4 points malgré +40 €. Prix relatif : rapport des prix de deux produits. Valeur : euros courants ; volume : mesure neutralisant l’effet des prix. Biens 100 €, services 100 puis 125 €, quantités identiques : part des services 50 % initialement, 125/225 × 100 ≈ 55,6 % ensuite en valeur, mais 50 % en volume aux prix initiaux. Source : ÉduVision — exemples pédagogiques fictifs."
+      }
+    ]
   },
   "memoriser": [
     {
@@ -2415,7 +2440,7 @@ Lessons009[7] = {
     {
       "id": "F03",
       "front": "Définis l’épargne.",
-      "back": "Part du revenu disponible non consommée au cours d’une période ; E = R − C.",
+      "back": "Part du revenu disponible non consommée au cours d’une période. Épargne = revenu disponible − consommation (E = R − C).",
       "knowledgeId": "K01",
       "notionIds": [
         "K01"
@@ -2478,7 +2503,7 @@ Lessons009[7] = {
     {
       "id": "F10",
       "front": "Formule de la propension marginale à consommer.",
-      "back": "Variation de consommation / variation du revenu disponible × 100, si ΔR ≠ 0.",
+      "back": "Variation de la consommation ÷ variation du revenu disponible × 100, si la variation de revenu n’est pas nulle.",
       "knowledgeId": "K03",
       "notionIds": [
         "K03"
@@ -2487,7 +2512,7 @@ Lessons009[7] = {
     {
       "id": "F11",
       "front": "Formule de la propension marginale à épargner.",
-      "back": "Variation d’épargne / variation du revenu disponible × 100, si ΔR ≠ 0.",
+      "back": "Variation de l’épargne ÷ variation du revenu disponible × 100, si la variation de revenu n’est pas nulle.",
       "knowledgeId": "K03",
       "notionIds": [
         "K03"
@@ -2522,7 +2547,7 @@ Lessons009[7] = {
     },
     {
       "id": "F15",
-      "front": "Que mesure l’IPC ?",
+      "front": "Que mesure l’indice des prix à la consommation (IPC) ?",
       "back": "Évolution moyenne des prix d’un panier représentatif de la consommation des ménages.",
       "knowledgeId": "K05",
       "notionIds": [
@@ -2586,7 +2611,7 @@ Lessons009[7] = {
         "1 450 €"
       ],
       "answerIndex": 0,
-      "explanation": "E = 1 700 − 1 450 = 250 €.",
+      "explanation": "Épargne = revenu disponible − consommation = 1 700 − 1 450 = 250 €.",
       "notionIds": [
         "K01"
       ],
@@ -2676,7 +2701,7 @@ Lessons009[7] = {
         "300 %"
       ],
       "answerIndex": 1,
-      "explanation": "ΔC/ΔR × 100 = 300/400 × 100 = 75 %.",
+      "explanation": "Variation de consommation ÷ variation du revenu disponible × 100 = 300/400 × 100 = 75 %.",
       "notionIds": [
         "K03"
       ],
@@ -2694,7 +2719,7 @@ Lessons009[7] = {
         "50 %"
       ],
       "answerIndex": 2,
-      "explanation": "ΔE = 500 − 350 = 150 € ; 150/500 × 100 = 30 %.",
+      "explanation": "La variation de l’épargne vaut 500 − 350 = 150 € ; propension marginale = 150/500 × 100 = 30 %.",
       "notionIds": [
         "K03"
       ],
@@ -2817,7 +2842,7 @@ Lessons009[7] = {
         "L’inflation a le même effet sur tous",
         "Les paniers et revenus individuels sont différents",
         "Le pouvoir d’achat ne dépend que de l’âge",
-        "L’IPC mesure le patrimoine"
+        "L’indice des prix à la consommation (IPC) mesure le patrimoine"
       ],
       "answerIndex": 1,
       "explanation": "Chaque ménage ne subit pas le même panier de prix et ne connaît pas la même évolution de revenu.",
@@ -2928,7 +2953,7 @@ Lessons009[7] = {
         "Diminue de 90 €"
       ],
       "answerIndex": 3,
-      "explanation": "À revenu inchangé, ΔE = −ΔC.",
+      "explanation": "À revenu disponible inchangé, la variation de l’épargne est l’opposé de la variation de la consommation : −90 €.",
       "notionIds": [
         "K01"
       ],
@@ -2941,12 +2966,12 @@ Lessons009[7] = {
     {
       "id": "R1",
       "title": "Préserver sa marge de décision",
-      "context": "Cas fictif : Camille vit seule, compare deux mois de budget après une prime temporaire. Elle souhaite garder une réserve en cas de réparation. Les dépenses de logement demeurent inchangées.",
+      "context": "Camille vit seule. Ce mois-ci, son employeur lui verse une prime exceptionnelle ; elle hésite entre un achat attendu depuis longtemps et une réserve pour les imprévus. En relisant ses deux derniers budgets, elle veut savoir combien elle peut garder sans sacrifier ses dépenses habituelles.",
       "documents": [
         {
           "id": "D1",
           "title": "Budget mensuel (euros)",
-          "text": "",
+          "text": "Le relevé compare deux mois de même durée. Le mois A correspond au revenu habituel ; au mois B, la prime entre dans le revenu disponible. Aucun autre poste de consommation n’est à ajouter. Les dépenses liées au logement restent les mêmes.",
           "visual": {
             "headers": [
               "Poste",
@@ -2971,20 +2996,26 @@ Lessons009[7] = {
               ]
             ]
           },
-          "sourceId": "Données fictives"
+          "sourceId": "ÉduVision — données pédagogiques fictives."
+        },
+        {
+          "id": "D2",
+          "title": "Le carnet de Camille",
+          "text": "« Cette prime n’est pas prévue chaque mois. Mon logement est payé, mais j’aimerais garder de quoi faire réparer un équipement si nécessaire. Je peux aussi prévoir une sortie avec des amis. Je ne veux pas renoncer à tous mes loisirs pour autant. » Camille commence par relever ses dépenses sur son téléphone avant de faire son choix.",
+          "sourceId": "ÉduVision — situation pédagogique fictive."
         }
       ],
       "aei": {
-        "affirm": "Formule une réponse à la question sur l’effet d’un revenu supplémentaire.",
-        "explain": "Explique l’arbitrage entre consommation et épargne en mobilisant les motifs du ménage.",
-        "illustrate": "Appuie-toi sur les calculs des deux mois et interprète-les."
+        "affirm": "Réponds en une phrase en donnant la raison principale du choix de Camille.",
+        "explain": "Relie le revenu, la consommation et l’épargne ; explique l’intérêt de garder une réserve.",
+        "illustrate": "Compare les deux mois : calcule la part des 200 € de prime consommée et épargnée, puis interprète."
       },
       "model": [
-        "Une hausse temporaire de revenu peut accroître l’épargne de précaution.",
-        "Le ménage arbitre entre consommation présente et besoins futurs, notamment en cas d’imprévu.",
-        "Ici, sur 200 € de prime, Camille conserve 80 €, soit 40 %."
+        "Camille ne consomme pas toute sa prime parce qu’elle souhaite garder une réserve pour les imprévus.",
+        "Le revenu supplémentaire peut être utilisé immédiatement pour des biens et des services ou être épargné pour plus tard. Comme la prime est exceptionnelle, conserver une partie de cette recette permet à Camille de faire face à une éventuelle réparation sans déséquilibrer son prochain budget.",
+        "En mois A, elle consomme 690 + 930 = 1 620 € et épargne 230 €. En mois B, elle consomme 690 + 1 050 = 1 740 € et épargne 310 €. Sur 200 € de prime, elle dépense donc 120 € et épargne 80 €, soit 80/200 × 100 = 40 %."
       ],
-      "problem": "Affirmez, expliquez puis illustrez pourquoi le revenu supplémentaire ne se transforme pas totalement en consommation.",
+      "problem": "Pourquoi Camille choisit-elle de ne pas dépenser toute sa prime ?",
       "criteria": [
         "Affirmation explicite",
         "Mécanisme économique",
@@ -2994,12 +3025,12 @@ Lessons009[7] = {
     {
       "id": "R2",
       "title": "Des prix différents, des conséquences différentes",
-      "context": "Exemple fictif : deux ménages disposent du même revenu. Le budget des familles n’est toutefois pas composé de la même façon. On compare un panier simplifié constant sur deux périodes. Le revenu de chacun augmente de 4 %.",
+      "context": "Lors d’une réunion de quartier, deux familles, X et Y, comparent leurs dépenses. Elles disposent du même revenu et viennent chacune d’obtenir une augmentation de 4 %. Pourtant, l’une ressent la hausse des prix plus fortement que l’autre.",
       "documents": [
         {
           "id": "D1",
           "title": "Panier de consommation de référence",
-          "text": "",
+          "text": "Le tableau présente les montants de deux paniers initialement à 1 000 €. Chaque famille achète les mêmes quantités qu’avant ; seule la hausse des prix de l’alimentation et de l’énergie modifie le coût des paniers. Aucun autre prix ne varie.",
           "visual": {
             "headers": [
               "Poste",
@@ -3028,20 +3059,26 @@ Lessons009[7] = {
               ]
             ]
           },
-          "sourceId": "Données fictives, quantités inchangées, aucune autre variation."
+          "sourceId": "ÉduVision — données pédagogiques fictives."
+        },
+        {
+          "id": "D2",
+          "title": "Deux témoignages au centre social",
+          "text": "Le ménage X explique que ses courses et sa facture d’énergie occupent une large place dans ses dépenses, alors que le ménage Y consacre davantage de son panier à d’autres postes. La discussion a lieu après leur augmentation de revenu. Ils souhaitent comparer le coût de leurs achats habituels, sans modifier leurs quantités pour l’instant.",
+          "sourceId": "ÉduVision — situation pédagogique fictive."
         }
       ],
       "aei": {
-        "affirm": "Formule une réponse à la question sur les écarts de pouvoir d’achat.",
-        "explain": "Explique le rôle des prix et de la composition des dépenses.",
-        "illustrate": "Appuie-toi sur les deux ménages et interprète les calculs."
+        "affirm": "Explique en une phrase pourquoi les effets sur le pouvoir d’achat peuvent être différents.",
+        "explain": "Montre comment la hausse du coût du panier dépend de la place des postes dont les prix augmentent.",
+        "illustrate": "Calcule le nouveau coût des deux paniers et compare leur hausse à celle du revenu (+4 %)."
       },
       "model": [
-        "À hausse de revenu identique, le pouvoir d’achat varie selon la composition des dépenses.",
-        "Les prix de certains postes augmentent davantage et touchent plus fortement les ménages qui y consacrent une grande part.",
-        "Le panier X augmente de 6 % contre 2,5 % pour Y ; avec +4 % de revenu, X perd du pouvoir d’achat alors que Y en gagne."
+        "Une hausse de revenu identique ne garantit pas la même évolution du pouvoir d’achat : les paniers des ménages sont différents.",
+        "La hausse de l’alimentation et de l’énergie pèse davantage sur une famille qui y consacre une grande partie de son budget. Pour apprécier le pouvoir d’achat, il faut comparer l’évolution du revenu avec le coût du panier, à quantités identiques.",
+        "X : 600 × 1,10 + 400 = 1 060 €, soit +6 %. Y : 250 × 1,10 + 750 = 1 025 €, soit +2,5 %. Le revenu augmente de 4 % dans les deux cas : le pouvoir d’achat de X diminue et celui de Y progresse."
       ],
-      "problem": "Répondez : pourquoi une hausse de revenu identique ne garantit-elle pas un gain identique de pouvoir d’achat ? Utilisez AEI.",
+      "problem": "Pourquoi la même hausse de revenu n’a-t-elle pas le même effet pour les deux ménages ?",
       "criteria": [
         "Affirmation claire",
         "Explication des pondérations",
@@ -3056,7 +3093,7 @@ Lessons009[7] = {
       {
         "id": "D1",
         "title": "Deux foyers, une même préoccupation",
-        "source": "Données fictives créées pour le sujet.",
+        "source": "ÉduVision — situation et données pédagogiques fictives.",
         "table": [
           [
             "Situation fictive",
@@ -3127,14 +3164,14 @@ Lessons009[7] = {
           ]
         ],
         "paragraphs": [
-          "La comptabilité nationale permet de comparer le revenu disponible brut de l’ensemble des ménages et les prix des biens et services qu’ils consomment. La mesure statistique de leur pouvoir d’achat est construite au moyen de l’indice des prix de la dépense de consommation finale, et non directement de l’IPC. Dans ce tableau, les variations sont rapportées à l’année précédente pour chaque série, hors taux d’épargne qui représente un niveau.",
+          "La comptabilité nationale permet de comparer le revenu disponible brut (RDB) de l’ensemble des ménages et les prix des biens et services qu’ils consomment. La mesure statistique de leur pouvoir d’achat est construite au moyen de l’indice des prix de la dépense de consommation finale, et non directement de l’indice des prix à la consommation (IPC). Le pouvoir d’achat par unité de consommation (UC) tient compte de la composition des ménages. Dans ce tableau, les variations sont rapportées à l’année précédente pour chaque série, hors taux d’épargne qui représente un niveau.",
           "Les évolutions observées ne signifient pas que chaque personne a connu exactement le même changement. La composition des ménages et leurs dépenses diffèrent. De plus, une consommation en volume est distincte de son montant en euros courants. Le tableau est un extrait homogène des comptes publiés en mai 2026 (base 2020), concernant les ménages en France, entreprises individuelles comprises. Les années 2020 à 2023 présentées ici sont toutes définitives dans ce millésime."
         ]
       },
       {
         "id": "D3",
         "title": "Le budget du foyer Leclerc : deux périodes comparables",
-        "source": "Données et panier fictifs, aucune statistique locale réelle.",
+        "source": "ÉduVision — données et panier pédagogiques fictifs.",
         "table": [
           [
             "Montants mensuels (€)",
@@ -3455,7 +3492,7 @@ Lessons009[7] = {
       },
       {
         "id": "EV4",
-        "prompt": "En vous appuyant notamment sur les documents 1 et 4, rédigez un paragraphe argumenté suivant la méthode AEI : un revenu plus élevé garantit-il un patrimoine plus important ? Utilisez au moins deux données précises et nuancez votre conclusion.",
+        "prompt": "En vous appuyant notamment sur les documents 1 et 4, rédigez un paragraphe argumenté suivant la méthode AEI (Affirmer, Expliquer, Illustrer) : un revenu plus élevé garantit-il un patrimoine plus important ? Utilisez au moins deux données précises et nuancez votre conclusion.",
         "points": 4,
         "answer": "Affirmer : un revenu élevé peut faciliter la constitution d’un patrimoine, mais il ne la garantit pas.\nExpliquer : le revenu est un flux, tandis que le patrimoine est un stock. Un ménage dont les ressources dépassent ses dépenses peut accumuler l’épargne et acquérir des actifs. L’âge, les donations et les variations de valeur du patrimoine peuvent aussi modifier ce stock.\nIllustrer : selon l’Institut national de la statistique et des études économiques (Insee), le patrimoine brut médian atteint 569 100 € dans le quart supérieur de niveau de vie, contre 18 600 € dans le quart inférieur début 2024. Dans le dossier, la réserve du foyer Ben Salem vaut 850 €, contre 3 600 € chez Leclerc. Ces seules réserves, sans données sur tous les actifs et dettes, ne permettent pas d’établir leur patrimoine. La relation statistique ne signifie pas qu’un ménage au revenu plus élevé possède toujours davantage.",
         "criteria": [
@@ -3545,7 +3582,7 @@ Lessons009[7] = {
       {
         "group": "D1, D4",
         "id": "EV4",
-        "prompt": "En vous appuyant notamment sur les documents 1 et 4, rédigez un paragraphe argumenté suivant la méthode AEI : un revenu plus élevé garantit-il un patrimoine plus important ? Utilisez au moins deux données précises et nuancez votre conclusion.",
+        "prompt": "En vous appuyant notamment sur les documents 1 et 4, rédigez un paragraphe argumenté suivant la méthode AEI (Affirmer, Expliquer, Illustrer) : un revenu plus élevé garantit-il un patrimoine plus important ? Utilisez au moins deux données précises et nuancez votre conclusion.",
         "points": 4
       }
     ],
@@ -3948,7 +3985,7 @@ Credits16.C08 = {
 Atlas9[8] = {
   "photo": "m018/C08-000.jpg",
   "photoExam": "m018/C08-003.jpg",
-  "summary": "épargne moins investissement (autres opérations en capital nulles) donne une capacité si positif, un équilibre si nul, un besoin si négatif. Mécaflor épargne 50 000 € ; projet 75 000 € : besoin 25 000 € ; projet 40 000 € : capacité 10 000 €. SNF : +17,5 Md€ en 2024 et −3,9 Md€ en 2025, Insee base 2020. Ménages : taux d'épargne financière 9,0 % du revenu disponible brut en 2025, unité distincte. Les capacités peuvent contribuer aux projets en besoin. France : besoin net 8,0 Md€ (0,3 % PIB) en 2025. Solde flux, dette stock.",
+  "summary": "Épargne : part non consommée du revenu disponible pendant une période ; pour une société, ressources après opérations courantes. Investissement : acquisition de moyens durables utiles à la production, par exemple une machine ou un logement neuf ; une extension importante de logement est aussi un investissement. Épargne du ménage = revenu disponible − consommation finale (E = R − C). Cas fictif Leila : 28 800 − 23 400 = 5 400 € épargnés en un an. Solde simplifié de financement = épargne − investissement (S = E − I), autres opérations en capital supposées nulles. Solde supérieur à zéro : capacité ; égal à zéro : équilibre ; inférieur à zéro : besoin. Mécaflor (fictif) : 50 000 − 75 000 = −25 000 € (besoin) ; 50 000 − 40 000 = +10 000 € (capacité). Sociétés non financières (SNF) : +17,5 milliards d’euros (Md€) en 2024, −3,9 Md€ en 2025, soit −21,4 Md€ d’évolution. Taux d’épargne financière des ménages = capacité de financement ÷ revenu disponible brut × 100 ; 9,0 % en 2025 (unité différente des montants en Md€). Les capacités peuvent contribuer aux projets en besoin, sans financement garanti. France : besoin net de 8,0 Md€ (0,3 % du produit intérieur brut, PIB) en 2025. Le solde est un flux sur une période ; la dette est un stock à une date. Source : ÉduVision — exemples fictifs ; données Insee Première 2105, 29/05/2026, comptes nationaux base 2020, 2024 semi-définitif et 2025 provisoire à publication.",
   "lessons": [
     "<div class=\"art9\"><img src=\"m018/C08-000.jpg\" alt=\"\"></div>",
     "<div class=\"art9\"><img src=\"m018/C08-001.jpg\" alt=\"\"></div>",
@@ -3992,27 +4029,27 @@ Lessons009[8] = {
     {
       "id": "K1",
       "term": "Épargne et investissement des agents",
-      "definition": "Part du revenu disponible non consacrée à la consommation finale sur une période."
+      "definition": "L’épargne du ménage est le revenu disponible non consommé pendant une période ; pour une société, ce sont les ressources conservées après opérations courantes. L’investissement est l’acquisition de moyens durables de production ou la réalisation d’aménagements durables importants, par exemple une machine ou l’investissement immobilier d’un ménage."
     },
     {
       "id": "K2",
       "term": "Capacité, besoin et équilibre de financement",
-      "definition": "Épargne − investissement, en supposant les autres opérations en capital nulles."
+      "definition": "Le solde simplifié de financement est l’épargne moins l’investissement, lorsque les autres opérations en capital sont nulles. Il y a capacité si le solde est positif (excédent), équilibre s’il est nul, besoin s’il est négatif (ressources complémentaires nécessaires)."
     },
     {
       "id": "K3",
       "term": "Situations financières des secteurs institutionnels",
-      "definition": "Non : souvent globalement en capacité, mais certains ménages investissent plus que leur épargne."
+      "definition": "Les secteurs institutionnels regroupent les agents résidents selon des fonctions proches : ménages, sociétés non financières, sociétés financières, administrations publiques et institutions sans but lucratif au service des ménages. Le solde d’un secteur additionne les capacités et besoins de ses agents ; il n’indique pas la situation de chacun."
     },
     {
       "id": "K4",
       "term": "Financement de l’économie et complémentarité des agents",
-      "definition": "Mettre en relation les agents à ressources excédentaires et ceux qui nécessitent des ressources complémentaires."
+      "definition": "Le financement met en relation les agents disposant de ressources excédentaires et ceux dont les projets nécessitent des ressources complémentaires. Les premières peuvent couvrir tout ou partie des besoins, sans que la couverture de chaque projet soit garantie."
     },
     {
       "id": "K5",
       "term": "Distinction entre flux et stock de dette",
-      "definition": "Non : le besoin est un flux durant une période ; la dette est un stock à une date."
+      "definition": "Le solde de financement est un flux mesuré durant une période. La dette est un stock d’engagements restant à rembourser à une date : une capacité de financement peut donc coexister avec une dette antérieure."
     }
   ],
   "capacites": [
@@ -4094,7 +4131,7 @@ Lessons009[8] = {
       "title": "Des ressources pour réaliser des projets",
       "label": "Ressources et projets",
       "objective": "Distinguer épargne et investissement et relier les deux notions.",
-      "html": "<section><h3>Pourquoi les agents ont-ils des projets ?</h3><p>Les ménages consomment mais peuvent aussi préparer l’avenir. Une entreprise vend sa production et supporte des dépenses ; elle peut vouloir moderniser ses machines. Les administrations publiques fournissent des services collectifs et peuvent construire une école. Chaque agent doit disposer de ressources suffisantes pour mener ses projets.</p><p>Rappel C07 : le revenu disponible d’un ménage se partage entre consommation et épargne. L’épargne est la part du revenu qui n’est pas consacrée à la consommation finale pendant une période. Une somme économisée ce mois-ci est un flux : elle n’est pas la somme déjà présente sur le compte.</p></section><section><h3>L’investissement, une dépense pour l’avenir</h3><p>L’investissement est l’acquisition de biens durables utilisés pour la production sur plusieurs périodes. Une machine ou un logement neuf en sont des exemples. Un repas est une consommation, non un investissement. Acheter un bien financier n’est pas un investissement productif au sens utilisé ici.</p><p>Dans les comptes nationaux, les sociétés disposent elles aussi d’une épargne : elle correspond à des ressources conservées après leurs opérations courantes, et ne se confond pas avec leur chiffre d’affaires ni strictement avec leur bénéfice comptable.</p><aside class=\"ev-formula\"><strong>Épargne du ménage = revenu disponible − consommation finale</strong></aside><p>Exemple fictif, en un an : Leila perçoit 28 800 € de revenu disponible et consomme 23 400 €. Elle épargne 28 800 − 23 400 = 5 400 €. Si elle n’investit pas cette année, cette somme reste disponible pour d’autres usages.</p></section>",
+      "html": "<section><h3>Pourquoi les agents ont-ils des projets ?</h3><p>Les ménages consomment mais peuvent aussi préparer l’avenir. Une entreprise vend sa production et supporte des dépenses ; elle peut vouloir moderniser ses machines. Les administrations publiques fournissent des services collectifs et peuvent construire une école. Chaque agent doit disposer de ressources suffisantes pour mener ses projets.</p><p>Rappel C07 : le revenu disponible d’un ménage se partage entre consommation et épargne. L’épargne est la part du revenu qui n’est pas consacrée à la consommation finale pendant une période. Une somme économisée ce mois-ci est un flux : elle n’est pas la somme déjà présente sur le compte.</p></section><section><h3>L’investissement, une dépense pour l’avenir</h3><p>L’investissement est l’acquisition de biens durables utilisés pour la production sur plusieurs périodes. Une machine ou un logement neuf en sont des exemples ; des travaux importants qui améliorent durablement un logement (par exemple une extension) peuvent aussi constituer un investissement. Un repas est une consommation, non un investissement. Acheter un bien financier n’est pas un investissement productif au sens utilisé ici.</p><p>Dans les comptes nationaux, les sociétés disposent elles aussi d’une épargne : elle correspond à des ressources conservées après leurs opérations courantes, et ne se confond pas avec leur chiffre d’affaires ni strictement avec leur bénéfice comptable.</p><aside class=\"ev-formula\"><strong><span style=\"color:#116B50\">Épargne</span> du ménage = <span style=\"color:#174A83\">revenu disponible</span> − <span style=\"color:#9B5411\">consommation finale</span>.<br><span style=\"color:#116B50\">E</span> = <span style=\"color:#174A83\">R</span> − <span style=\"color:#9B5411\">C</span>.</strong><p><span style=\"color:#116B50\">E</span> : <span style=\"color:#116B50\">épargne</span> ; <span style=\"color:#174A83\">R</span> : <span style=\"color:#174A83\">revenu disponible</span> ; <span style=\"color:#9B5411\">C</span> : <span style=\"color:#9B5411\">consommation finale</span>, en euros pour une même période.</p></aside><p>Exemple fictif, en un an : Leila perçoit 28 800 € de revenu disponible et consomme 23 400 €. Elle épargne 28 800 − 23 400 = 5 400 €. Si elle n’investit pas cette année, cette somme reste disponible pour d’autres usages.</p></section>",
       "video": null
     },
     {
@@ -4102,7 +4139,7 @@ Lessons009[8] = {
       "title": "Calculer le solde de financement",
       "label": "Le solde",
       "objective": "Identifier capacité, besoin et équilibre à partir d’un calcul.",
-      "html": "<section><h3>Comparer disponibilité et projet</h3><p>Pour évaluer la situation d’un agent, on compare l’épargne dégagée au cours d’une période et les dépenses d’investissement prévues sur cette même période. Dans ce modèle simplifié, on suppose que les autres opérations en capital sont nulles. En comptabilité nationale, le solde tient aussi compte des transferts en capital et des autres acquisitions nettes d’actifs non financiers, notamment des stocks.</p><aside class=\"ev-formula\"><strong>Solde simplifié de financement = épargne − investissement</strong></aside><div class=\"ev-table-scroll\"><table><thead><tr><th scope=\"col\">Résultat</th><th scope=\"col\">Situation</th><th scope=\"col\">Sens économique</th></tr></thead><tbody><tr><th scope=\"row\">&gt; 0</th><td>Capacité</td><td>Ressources excédentaires</td></tr><tr><th scope=\"row\">= 0</th><td>Équilibre</td><td>Projet couvert exactement</td></tr><tr><th scope=\"row\">&lt; 0</th><td>Besoin</td><td>Ressources complémentaires nécessaires</td></tr></tbody></table></div></section><section><h3>Un même agent peut changer de situation</h3><p>La société fictive Mécaflor dégage une épargne annuelle de 50 000 € et prévoit un nouvel équipement de 75 000 €. Son solde est de 50 000 − 75 000 = −25 000 € : elle présente un besoin de financement de 25 000 €. Si elle revoit le projet à 40 000 €, son solde devient +10 000 €.</p><p>Un solde négatif ne signifie pas automatiquement faillite. Il peut correspondre à un investissement utile au développement. À l’inverse, une capacité de financement ne prouve pas qu’un agent est sans dette. Le signe du solde ne décrit que la période étudiée.</p></section>",
+      "html": "<section><h3>Comparer disponibilité et projet</h3><p>Pour évaluer la situation d’un agent, on compare l’épargne dégagée au cours d’une période et les dépenses d’investissement prévues sur cette même période. Dans ce modèle simplifié, on suppose que les autres opérations en capital sont nulles. En comptabilité nationale, le solde tient aussi compte des transferts en capital et des autres acquisitions nettes d’actifs non financiers, notamment des stocks.</p><aside class=\"ev-formula\"><strong><span style=\"color:#116B50\">Solde simplifié de financement</span> = <span style=\"color:#116B50\">épargne</span> − <span style=\"color:#9B5411\">investissement</span>.<br><span style=\"color:#116B50\">S</span> = <span style=\"color:#116B50\">E</span> − <span style=\"color:#9B5411\">I</span>.</strong><p><span style=\"color:#116B50\">S</span> : solde ; <span style=\"color:#116B50\">E</span> : <span style=\"color:#116B50\">épargne</span> ; <span style=\"color:#9B5411\">I</span> : <span style=\"color:#9B5411\">investissement</span>, en euros pour la même période. Cette identité simplifiée suppose les autres opérations en capital nulles.</p></aside><div class=\"ev-table-scroll\"><table><thead><tr><th scope=\"col\">Résultat</th><th scope=\"col\">Situation</th><th scope=\"col\">Sens économique</th></tr></thead><tbody><tr><th scope=\"row\">&gt; 0 (supérieur à zéro)</th><td>Capacité</td><td>Ressources excédentaires</td></tr><tr><th scope=\"row\">= 0 (égal à zéro)</th><td>Équilibre</td><td>Projet couvert exactement</td></tr><tr><th scope=\"row\">&lt; 0 (inférieur à zéro)</th><td>Besoin</td><td>Ressources complémentaires nécessaires</td></tr></tbody></table></div></section><section><h3>Un même agent peut changer de situation</h3><p>La société fictive Mécaflor dégage une épargne annuelle de 50 000 € et prévoit un nouvel équipement de 75 000 €. Son solde est de 50 000 − 75 000 = −25 000 € : elle présente un besoin de financement de 25 000 €. Si elle revoit le projet à 40 000 €, son solde devient 50 000 − 40 000 = +10 000 € : une capacité de financement de 10 000 €.</p><p>Un solde négatif ne signifie pas automatiquement faillite. Il peut correspondre à un investissement utile au développement. À l’inverse, une capacité de financement ne prouve pas qu’un agent est sans dette. Le signe du solde ne décrit que la période étudiée.</p></section>",
       "video": null
     },
     {
@@ -4110,7 +4147,7 @@ Lessons009[8] = {
       "title": "Observer les différents agents",
       "label": "Les secteurs",
       "objective": "Comparer les situations à partir de faits, sans généraliser à tous les individus.",
-      "html": "<section><h3>Des comportements différents</h3><p>Les ménages épargnent pour leurs projets et pour faire face à des imprévus. Certains disposent d’une capacité, tandis que d’autres engagent un investissement immobilier qui dépasse leur épargne annuelle. Une société non financière peut conserver des ressources importantes ou investir davantage qu’elle n’en a dégagé. Les administrations publiques peuvent avoir des dépenses annuelles supérieures à leurs recettes.</p><p>Les secteurs institutionnels regroupent des unités résidentes aux fonctions proches. On distingue ménages (y compris les entrepreneurs individuels), sociétés non financières, sociétés financières, administrations publiques et institutions sans but lucratif au service des ménages. Le résultat d’un secteur additionne des situations différentes, il ne caractérise pas chaque agent.</p></section><section><h3>Les chiffres français récents</h3><p>En 2025, le taux d’épargne financière des ménages atteint 9,0 % du revenu disponible brut : il est positif, donc le secteur dégage une capacité. Les sociétés non financières avaient une capacité de 17,5 milliards d’euros en 2024, puis présentent un besoin de 3,9 milliards en 2025. Leur solde diminue de 21,4 milliards d’euros. Ces chiffres annuels Insee, base 2020, publiés en mai 2026, illustrent la possibilité d’un changement de signe.</p><div class=\"ev-table-scroll\"><table><thead><tr><th scope=\"col\">Secteur</th><th scope=\"col\">2024</th><th scope=\"col\">2025</th><th scope=\"col\">Unité</th></tr></thead><tbody><tr><th scope=\"row\">Ménages : taux d’épargne financière</th><td>9,7</td><td>9,0</td><td>% du revenu disponible brut</td></tr><tr><th scope=\"row\">Sociétés non financières : solde</th><td>+17,5</td><td>−3,9</td><td>Md€</td></tr></tbody></table></div><p>Attention : comparer +9 % et −3,9 Md€ ne serait pas comparer des montants de même unité. On utilise le signe pour qualifier la situation, et deux valeurs de même unité pour calculer son évolution.</p></section>",
+      "html": "<section><h3>Des comportements différents</h3><p>Les ménages épargnent pour leurs projets et pour faire face à des imprévus. Certains disposent d’une capacité, tandis que d’autres engagent un investissement immobilier qui dépasse leur épargne annuelle. Une société non financière peut conserver des ressources importantes ou investir davantage qu’elle n’en a dégagé. Les administrations publiques peuvent avoir des dépenses annuelles supérieures à leurs recettes.</p><p>Les secteurs institutionnels regroupent des unités résidentes aux fonctions proches. On distingue ménages (y compris les entrepreneurs individuels), sociétés non financières, sociétés financières, administrations publiques et institutions sans but lucratif au service des ménages. Le résultat d’un secteur additionne des situations différentes, il ne caractérise pas chaque agent.</p></section><section><h3>Les chiffres français récents</h3><p>Le taux d’épargne financière des ménages rapporte leur capacité de financement au revenu disponible brut (RDB), à la différence du taux d’épargne ordinaire.</p><aside class=\"ev-formula\"><strong><span style=\"color:#67419B\">Taux d’épargne financière</span> = <span style=\"color:#116B50\">capacité de financement</span> ÷ <span style=\"color:#174A83\">revenu disponible brut</span> × 100 (en %).</strong></aside><p>En 2025, il atteint 9,0 % : il est positif, donc le secteur dégage globalement une capacité. Les sociétés non financières avaient une capacité de 17,5 milliards d’euros (Md€) en 2024, puis présentent un besoin de 3,9 milliards en 2025. Leur solde diminue de (−3,9) − (+17,5) = −21,4 Md€. Ces chiffres annuels Insee, base 2020, publiés en mai 2026, illustrent la possibilité d’un changement de signe.</p><div class=\"ev-table-scroll\"><table><thead><tr><th scope=\"col\">Secteur</th><th scope=\"col\">2024</th><th scope=\"col\">2025</th><th scope=\"col\">Unité</th></tr></thead><tbody><tr><th scope=\"row\">Ménages : taux d’épargne financière</th><td>9,7</td><td>9,0</td><td>% du revenu disponible brut</td></tr><tr><th scope=\"row\">Sociétés non financières : solde</th><td>+17,5</td><td>−3,9</td><td>Md€</td></tr></tbody></table></div><p>Attention : comparer +9 % et −3,9 Md€ ne serait pas comparer des montants de même unité. On utilise le signe pour qualifier la situation, et deux valeurs de même unité pour calculer son évolution.</p></section>",
       "video": null
     },
     {
@@ -4118,19 +4155,37 @@ Lessons009[8] = {
       "title": "Relier les agents dans l’économie",
       "label": "La mise en relation",
       "objective": "Expliquer la complémentarité et distinguer solde et dette.",
-      "html": "<section><h3>Des ressources qui peuvent circuler</h3><p>L’économie fonctionne lorsque les ressources peuvent être orientées vers les projets d’agents dont l’épargne ne suffit pas. Le financement met ainsi en relation les agents en capacité et ceux en besoin. Le besoin peut être couvert par des ressources provenant d’autres agents ; les différentes modalités seront étudiées au chapitre 9.</p><p>Dans une économie fictive simplifiée, les agents résidents dégagent ensemble 18 000 € de capacités et 22 000 € de besoins (en montants positifs). Leur solde agrégé est de 18 000 − 22 000 = −4 000 €. Si toutes les autres opérations s’annulent, l’économie doit obtenir ces ressources nettes auprès du reste du monde. La relation reste possible sans que chaque prêteur connaisse chaque porteur de projet.</p></section><section><h3>Ne pas confondre stock et flux</h3><p>Un besoin annuel mesure un écart de ressources et de dépenses au cours d’une période ; la dette désigne des engagements restant à rembourser à une date. Par exemple, une organisation peut avoir une dette antérieure de 36 000 € au 1er janvier et afficher une capacité de financement de 3 000 € durant l’année. Elle reste endettée tant que la dette n’est pas intégralement remboursée.</p><p>Pour comprendre une situation, il faut donc indiquer la période du solde, le signe, la valeur dans la bonne unité, et préciser si l’on observe une évolution ou un montant à une date.</p><p>France, 2025 : le besoin de financement de l’économie nationale est de 8,0 Md€ (0,3 % du produit intérieur brut (PIB)), selon l’Insee Première 2105, mai 2026. C’est un flux annuel agrégé, non l’endettement public.</p></section>",
+      "html": "<section><h3>Des ressources qui peuvent circuler</h3><p>L’économie fonctionne lorsque les ressources peuvent être orientées vers les projets d’agents dont l’épargne ne suffit pas. Le financement met ainsi en relation les agents en capacité et ceux en besoin. Le besoin peut être couvert par des ressources provenant d’autres agents ; les différentes modalités seront étudiées au chapitre 9.</p><p>Dans une économie fictive simplifiée, les agents résidents dégagent ensemble 18 000 € de capacités et 22 000 € de besoins (en montants positifs). Leur solde agrégé est de 18 000 − 22 000 = −4 000 €. Si toutes les autres opérations s’annulent, l’économie doit obtenir ces ressources nettes auprès du reste du monde. La relation reste possible sans que chaque prêteur connaisse chaque porteur de projet.</p></section><section><h3>Ne pas confondre stock et flux</h3><p>Un besoin annuel mesure un écart de ressources et de dépenses au cours d’une période ; la dette désigne des engagements restant à rembourser à une date. Par exemple, une organisation peut avoir une dette antérieure de 36 000 € au 1er janvier et afficher une capacité de financement de 3 000 € durant l’année. Elle reste endettée tant que la dette n’est pas intégralement remboursée.</p><p>Pour comprendre une situation, il faut donc indiquer la période du solde, le signe, la valeur dans la bonne unité, et préciser si l’on observe une évolution ou un montant à une date.</p><p>France, 2025 : le besoin de financement de l’économie nationale est de 8,0 milliards d’euros (Md€), soit 0,3 % du produit intérieur brut (PIB), selon l’Insee Première 2105, mai 2026. C’est un flux annuel agrégé, non l’endettement public.</p></section>",
       "video": {
         "source": "Banque de France – ABC de l’économie, diffusée par Citéco",
         "titre": "Qu’est-ce que la stabilité financière ?",
         "url": "https://www.citeco.fr/qu-est-ce-que-la-stabilite-financiere",
         "qrPng": "qr/C08-L4.svg",
-        "usage": "Vidéo facultative, pour saisir l’intérêt de la mise en relation des agents. Connexion Internet nécessaire ; les mécanismes du système financier seront repris en C09. Aucun effet sur la progression.",
+        "usage": "Vidéo facultative pour comprendre l’intérêt de la mise en relation des agents. Connexion Internet nécessaire ; les mécanismes du système financier seront repris en C09.",
         "connexion": ""
       }
     }
   ],
   "retenir": {
-    "title": "La situation financière des agents économiques"
+    "title": "La situation financière des agents économiques",
+    "sections": [
+      {
+        "title": "Ressources et projets",
+        "text": "L’épargne du ménage est le revenu disponible non consommé pendant une période ; pour les sociétés, ce sont les ressources conservées après opérations courantes. L’investissement est l’acquisition de moyens durables utiles à la production, par exemple une machine ou un logement neuf ; une extension importante de logement est aussi un investissement. Épargne du ménage = revenu disponible − consommation finale (E = R − C). Leila (fictif) : 28 800 − 23 400 = 5 400 € d’épargne annuelle."
+      },
+      {
+        "title": "Calculer le solde simplifié",
+        "text": "Solde = épargne − investissement (S = E − I), les autres opérations en capital étant supposées nulles. Solde supérieur à zéro : capacité de financement ; égal à zéro : équilibre ; inférieur à zéro : besoin. Mécaflor (fictif) : 50 000 − 75 000 = −25 000 € (besoin) ; 50 000 − 40 000 = +10 000 € (capacité)."
+      },
+      {
+        "title": "Observer les agents et leurs situations",
+        "text": "Ménages, sociétés non financières (SNF), administrations publiques : un solde agrégé n’est pas celui de chaque agent. Sociétés non financières : +17,5 milliards d’euros (Md€) en 2024 puis −3,9 Md€ en 2025, évolution −21,4 Md€. Taux d’épargne financière des ménages = capacité de financement ÷ revenu disponible brut × 100 : 9,0 % en 2025. Les pourcentages et les montants en Md€ ne sont pas directement comparables."
+      },
+      {
+        "title": "Complémentarité, flux et stock",
+        "text": "Les capacités peuvent contribuer aux projets en besoin, sans financement garanti. France : besoin net de 8,0 Md€ (0,3 % du produit intérieur brut, PIB) en 2025. Le solde est un flux sur une période ; la dette est un stock à une date. Source : ÉduVision — exemples fictifs ; Insee Première 2105, 29/05/2026, comptes nationaux base 2020, 2024 semi-définitif et 2025 provisoire à publication."
+      }
+    ]
   },
   "memoriser": [
     {
@@ -4216,8 +4271,8 @@ Lessons009[8] = {
     },
     {
       "id": "c08-F10",
-      "front": "Épargne 12 k€, investissement 17 k€ : solde ?",
-      "back": "−5 k€ : besoin de 5 k€.",
+      "front": "Épargne 12 k€ (milliers d’euros), investissement 17 k€ ; autres opérations en capital nulles. Quel solde ?",
+      "back": "12 − 17 = −5 k€ : besoin de 5 k€ (5 000 €).",
       "knowledgeId": "K2",
       "notionIds": [
         "K2"
@@ -4271,7 +4326,7 @@ Lessons009[8] = {
     {
       "id": "c08-F16",
       "front": "Que signifie un taux d’épargne financière positif ?",
-      "back": "Le secteur des ménages dégage une capacité, puisque ce taux rapporte le solde au revenu disponible brut.",
+      "back": "Le secteur des ménages dégage globalement une capacité, puisque le taux d’épargne financière = capacité de financement ÷ revenu disponible brut × 100.",
       "knowledgeId": "K3",
       "notionIds": [
         "K3"
@@ -4289,7 +4344,7 @@ Lessons009[8] = {
     {
       "id": "c08-F18",
       "front": "Et si les besoins agrégés excèdent les capacités résidentes ?",
-      "back": "L’économie nationale présente un besoin net envers le reste du monde, dans le modèle simplifié.",
+      "back": "L’économie nationale présente un besoin net envers le reste du monde lorsque ses autres opérations en capital sont prises en compte et que le solde agrégé est négatif (dans notre modèle simplifié, elles sont nulles).",
       "knowledgeId": "K4",
       "notionIds": [
         "K4"
@@ -4408,7 +4463,7 @@ Lessons009[8] = {
     },
     {
       "id": "c08-Q06",
-      "prompt": "Épargne 8 000 €, investissement 15 000 €. Quel solde ?",
+      "prompt": "Épargne 8 000 €, investissement 15 000 € ; autres opérations en capital nulles. Quel solde ?",
       "options": [
         "+7 000 €",
         "−7 000 €",
@@ -4465,7 +4520,7 @@ Lessons009[8] = {
     },
     {
       "id": "c08-Q09",
-      "prompt": "Une entreprise augmente son investissement de 6 k€, sans changement d’épargne. Effet sur le solde ?",
+      "prompt": "Une entreprise augmente son investissement de 6 k€ (milliers d’euros), sans changement d’épargne ; autres opérations en capital nulles. Effet sur le solde ?",
       "options": [
         "Il diminue de 6 k€",
         "Il augmente de 6 k€",
@@ -4549,7 +4604,7 @@ Lessons009[8] = {
         "Que tous les ménages disposent de 8 €"
       ],
       "answerIndex": 0,
-      "explanation": "Le numérateur du ratio est le solde de financement.",
+      "explanation": "Le taux d’épargne financière rapporte la capacité de financement au revenu disponible brut. Un taux positif indique une capacité agrégée du secteur.",
       "notionIds": [
         "K3"
       ],
@@ -4560,7 +4615,7 @@ Lessons009[8] = {
     },
     {
       "id": "c08-Q14",
-      "prompt": "Deux années fictives : une société passe de +9 k€ à −4 k€. Évolution de son solde ?",
+      "prompt": "Deux années fictives : une société passe de +9 k€ à −4 k€ (milliers d’euros). Évolution de son solde ?",
       "options": [
         "−5 k€",
         "−13 k€",
@@ -4597,7 +4652,7 @@ Lessons009[8] = {
     },
     {
       "id": "c08-Q16",
-      "prompt": "Une économie fictive cumule 11 k€ de capacités, 16 k€ de besoins. Quel solde net ?",
+      "prompt": "Une économie fictive cumule 11 k€ (milliers d’euros) de capacités, 16 k€ de besoins. Quel solde net ?",
       "options": [
         "+5 k€",
         "+27 k€",
@@ -4620,7 +4675,7 @@ Lessons009[8] = {
         "Oui lorsque l’économie résidente présente un besoin net",
         "Non, jamais",
         "Oui uniquement si les ménages n’épargnent rien",
-        "Seulement si le PIB est nul"
+        "Seulement si le produit intérieur brut (PIB) est nul"
       ],
       "answerIndex": 0,
       "explanation": "Les agents non résidents peuvent fournir des ressources nettes à l’économie résidente.",
@@ -4690,12 +4745,12 @@ Lessons009[8] = {
     {
       "id": "R1",
       "title": "Le réaménagement de l’atelier de céramique",
-      "context": "Cas fictif. La société Grès & Ligne (atelier qui fabrique et vend des céramiques) souhaite remplacer un four pour améliorer sa capacité de production. Les données sont annuelles, autres opérations en capital nulles.",
+      "context": "En stage chez Grès & Ligne, une jeune lycéenne observe un atelier de céramique : les commandes arrivent, mais le four vieillit et ralentit parfois la fabrication. L’équipe hésite entre un four neuf et un modèle reconditionné. La responsable souhaite comparer les projets aux ressources dégagées pendant l’année.",
       "documents": [
         {
           "id": "Doc1",
           "title": "Données du projet",
-          "text": "Épargne prévue : 46 000 €. Deux projets sont possibles : A, four neuf et travaux pour 58 000 € ; B, four reconditionné et adaptation pour 40 000 €. Les deux permettraient une production plus régulière.",
+          "text": "L’épargne annuelle prévue de la société est de 46 000 €. Le projet A comprend un four neuf et les travaux nécessaires pour 58 000 € ; le projet B un four reconditionné et son adaptation pour 40 000 €. Les deux permettraient une production plus régulière. Les autres opérations en capital sont supposées nulles.",
           "visual": {
             "headers": [
               "Projet",
@@ -4712,20 +4767,26 @@ Lessons009[8] = {
               ]
             ]
           },
-          "sourceId": "Données fictives Neoïs."
+          "sourceId": "ÉduVision — données pédagogiques fictives."
+        },
+        {
+          "id": "Doc2",
+          "title": "Un échange à l’atelier",
+          "text": "« Nous voulons continuer à livrer nos clients à temps », explique la responsable. Le four reconditionné est proposé par un fournisseur local et l’autre nécessite quelques aménagements. Un salarié indique que l’installation devra être organisée pour limiter l’interruption de la production. L’équipe souhaite surtout savoir si les ressources déjà dégagées suffisent à financer chaque projet. Aucun financement supplémentaire n’est encore décidé.",
+          "sourceId": "ÉduVision — situation pédagogique fictive."
         }
       ],
       "aei": {
-        "affirm": "Énonce l’idée à démontrer.",
-        "explain": "Mobilise le solde et le mécanisme de comparaison.",
-        "illustrate": "Utilise un chiffre du document et interprète-le."
+        "affirm": "Réponds à la question en expliquant dans quel cas le projet crée un besoin.",
+        "explain": "Utilise le solde simplifié : épargne moins investissement ; explique les conséquences de son signe.",
+        "illustrate": "Compare les coûts des projets A et B aux 46 000 € disponibles."
       },
       "model": [
-        "Un investissement peut dépasser les ressources dégagées par l’activité.",
-        "Dans le modèle simplifié, une hausse de l’investissement, à épargne inchangée, abaisse le solde et peut le rendre négatif.",
-        "Le four neuf coûte 58 000 € alors que l’atelier a dégagé 46 000 €, d’où un besoin de 12 000 €."
+        "Le choix d’un investissement de Grès & Ligne peut faire apparaître un besoin de financement s’il coûte plus que l’épargne de l’année.",
+        "Dans le modèle simplifié, à épargne inchangée, un investissement plus important réduit le solde de financement. Si le solde devient négatif, l’atelier doit obtenir des ressources complémentaires pour réaliser le projet ; cela ne signifie pas automatiquement qu’il fait faillite.",
+        "Pour le four neuf, le solde vaut 46 000 − 58 000 = −12 000 € : l’atelier a besoin de 12 000 €. Avec le four reconditionné, il vaut 46 000 − 40 000 = +6 000 € : l’atelier dispose d’une capacité de 6 000 €."
       ],
-      "problem": "En AEI, explique pourquoi un projet d’investissement peut faire apparaître un besoin de financement.",
+      "problem": "Pourquoi le choix du nouveau four peut-il créer un besoin de financement chez Grès & Ligne ?",
       "criteria": [
         "Affirmation claire",
         "Mécanisme expliqué",
@@ -4735,12 +4796,12 @@ Lessons009[8] = {
     {
       "id": "R2",
       "title": "Des situations financières qui se complètent",
-      "context": "Cas fictif : étude d’une petite économie insulaire fermée pour le premier scénario, puis ouverte pour le second. Les autres opérations en capital sont supposées nulles.",
+      "context": "Deux élèves préparent un article pour le journal de leur lycée sur une petite île fictive. Ils découvrent les projets des entreprises, des familles et de la mairie. Lors de leur première enquête, l’île fonctionne sans relation financière avec l’extérieur ; l’année suivante, elle peut se tourner vers des agents situés ailleurs.",
       "documents": [
         {
           "id": "Doc1",
-          "title": "Soldes annuels des secteurs, en k€",
-          "text": "Les capacités et besoins ont été calculés après les projets. Les autres secteurs résidents ont un solde nul dans cette maquette.",
+          "title": "Soldes annuels des secteurs, en milliers d’euros (k€)",
+          "text": "Les comptes annuels de l’île présentent les soldes après les projets. Un signe positif correspond à une capacité, un signe négatif à un besoin. Les autres opérations en capital sont supposées nulles et les autres secteurs résidents ont un solde nul dans cette situation fictive.",
           "visual": {
             "headers": [
               "Secteur",
@@ -4765,20 +4826,26 @@ Lessons009[8] = {
               ]
             ]
           },
-          "sourceId": "Données fictives Neoïs."
+          "sourceId": "ÉduVision — données pédagogiques fictives."
+        },
+        {
+          "id": "Doc2",
+          "title": "Rencontre à la maison de l’île",
+          "text": "Les familles mettent de côté des ressources au cours de l’année. Les entreprises souhaitent renouveler leurs équipements ; la mairie prépare des services collectifs. La première année, les échanges financiers de l’île se font entre résidents. L’année suivante, des contacts avec le continent deviennent possibles. Les élèves doivent déterminer si les ressources résidentes suffisent globalement, sans supposer que tout projet obtient automatiquement un financement.",
+          "sourceId": "ÉduVision — situation pédagogique fictive."
         }
       ],
       "aei": {
-        "affirm": "Réponds au problème posé.",
-        "explain": "Expose le rôle des capacités et besoins dans la réalisation des projets.",
-        "illustrate": "Appuie-toi sur les deux situations du tableau."
+        "affirm": "Indique le rôle des agents qui disposent de ressources excédentaires.",
+        "explain": "Explique comment ces ressources peuvent contribuer aux besoins des autres et ce qui se passe si elles ne suffisent pas.",
+        "illustrate": "Additionne les besoins et les capacités pour chacune des deux années ; interprète les soldes nets."
       },
       "model": [
-        "Non, il permet la réalisation de projets en mettant en relation des agents aux situations différentes.",
-        "Les ressources excédentaires de certains peuvent couvrir les besoins d’autres agents ; si elles ne suffisent pas globalement, une économie ouverte recourt à des ressources nettes extérieures.",
-        "A, 86 k€ de capacité couvrent 59+27=86 k€ de besoins. En B, il manque 4 k€."
+        "Les ressources dégagées par certains agents de l’île peuvent contribuer au financement des projets d’autres agents.",
+        "Le financement peut rapprocher capacités et besoins, mais il n’y a pas toujours assez de capacités résidentes pour financer l’ensemble des projets. Une économie ouverte peut alors obtenir des ressources nettes auprès du reste du monde ; le financement de chaque projet n’est toutefois pas garanti.",
+        "En A, le total des besoins est 59 + 27 = 86 k€ (milliers d’euros), autant que la capacité de 86 k€ : le solde net est nul. En B, 96 − (63 + 37) = −4 k€ : il manque 4 000 € au total, que l’île ouverte peut chercher à financer auprès du reste du monde."
       ],
-      "problem": "Le financement de l’économie consiste-t-il uniquement à constater un déficit ? Rédige une AEI.",
+      "problem": "Comment les situations financières des agents peuvent-elles se compléter sur l’île ?",
       "criteria": [
         "Position explicite",
         "Lien causal expliqué",
@@ -4793,7 +4860,7 @@ Lessons009[8] = {
       {
         "id": "D1",
         "title": "Des projets à Clairval : entretien avec trois agents",
-        "source": "Document original fictif, Neoïs.",
+        "source": "ÉduVision — situation pédagogique fictive.",
         "table": [
           [
             "Agent",
@@ -4809,11 +4876,11 @@ Lessons009[8] = {
           ],
           [
             "Ménage Marin",
-            "Acquisition d’un logement neuf"
+            "Extension durable du logement"
           ]
         ],
         "paragraphs": [
-          "Clairval est une commune fictive qui connaît une augmentation de sa population.\nLes habitants attendent de nouveaux équipements collectifs.\nLa municipalité prépare la rénovation de son centre aquatique, fréquenté par les familles.\nLe projet doit améliorer les conditions d’accueil et limiter les dépenses d’énergie à terme.\nLes élus souhaitent conserver la qualité des services publics existants.\nDans le quartier voisin, une boulangerie veut accroître sa production.\nElle envisage d’acheter un équipement durable, dont le prix figure dans les documents.\nLe propriétaire a demandé à son comptable une estimation des ressources dégagées cette année.\nDeux habitants envisagent parallèlement l’achat d’un logement neuf.\nLeur banque ne leur a donné aucune réponse sur un éventuel financement.\nLe dossier de Clairval permet de distinguer différents agents économiques et leurs projets.\nLes documents fournissent les données utiles sur leur situation annuelle.\nLa commune souhaite aussi éclairer sa décision avec les chiffres de l’économie française.\nLes données nationales ne décrivent pas chaque commune individuellement.\nLes données locales sont fictives et ne constituent pas une situation financière réelle.\nTu es chargé de produire un diagnostic économique argumenté.\nDans les cas fictifs, les autres opérations en capital sont supposées nulles.",
+          "Clairval est une commune fictive qui connaît une augmentation de sa population.\nLes habitants attendent de nouveaux équipements collectifs.\nLa municipalité prépare la rénovation de son centre aquatique, fréquenté par les familles.\nLe projet doit améliorer les conditions d’accueil et limiter les dépenses d’énergie à terme.\nLes élus souhaitent conserver la qualité des services publics existants.\nDans le quartier voisin, une boulangerie veut accroître sa production.\nElle envisage d’acheter un équipement durable, dont le prix figure dans les documents.\nLe propriétaire a demandé à son comptable une estimation des ressources dégagées cette année.\nDeux habitants envisagent parallèlement d’aménager une extension durable de leur logement.\nLeur banque ne leur a donné aucune réponse sur un éventuel financement.\nLe dossier de Clairval permet de distinguer différents agents économiques et leurs projets.\nLes documents fournissent les données utiles sur leur situation annuelle.\nLa commune souhaite aussi éclairer sa décision avec les chiffres de l’économie française.\nLes données nationales ne décrivent pas chaque commune individuellement.\nLes données locales sont fictives et ne constituent pas une situation financière réelle.\nTu es chargé de produire un diagnostic économique argumenté.\nDans les cas fictifs, les autres opérations en capital sont supposées nulles.",
           "Le centre aquatique est un équipement municipal accessible à la population.",
           "La commune perçoit notamment des recettes publiques et organise des services collectifs.",
           "La rénovation comprend une isolation et un dispositif économique de traitement de l’eau.",
@@ -4822,7 +4889,7 @@ Lessons009[8] = {
           "Elle s’est développée à partir de commandes locales et veut installer un pétrin supplémentaire.",
           "Le pétrin envisagé est destiné à servir pendant plusieurs années.",
           "Mme et M. Marin partagent leur logement et leurs revenus comme un ménage.",
-          "Ils ont travaillé et consommé au cours de l’année ; ils envisagent aussi un logement neuf.",
+          "Ils ont travaillé et consommé au cours de l’année ; ils envisagent aussi des travaux d’extension de leur logement.",
           "Chaque agent doit confronter ses ressources au montant des projets qu’il envisage."
         ]
       },
@@ -4832,7 +4899,7 @@ Lessons009[8] = {
         "source": "Insee Première 2106, mai 2026, figures 1/5 et texte. https://www.insee.fr/fr/statistiques/8997691 ; 2024 semi-définitif, 2025 provisoire à publication.",
         "table": [
           [
-            "Indicateur (Md€)",
+            "Indicateur (milliards d’euros (Md€))",
             "2024",
             "2025"
           ],
@@ -4863,7 +4930,7 @@ Lessons009[8] = {
       {
         "id": "D3",
         "title": "Les données annuelles des projets",
-        "source": "Données fictives, Neoïs, indépendantes des autres modules.",
+        "source": "ÉduVision — données pédagogiques fictives.",
         "table": [
           [
             "Agent",
@@ -4891,10 +4958,10 @@ Lessons009[8] = {
           "Il a retenu un pétrin entièrement neuf et son installation.",
           "La commune a évalué son épargne et les dépenses d’investissement de rénovation.",
           "Pour le ménage Marin, les données correspondent au revenu disponible annuel et à la consommation finale.",
-          "Son achat de logement neuf est comptabilisé parmi les investissements.",
+          "Les travaux d’extension ajoutent durablement une pièce au logement : cette dépense est comptabilisée parmi les investissements.",
           "Tous les montants présentés sont en euros, et se rapportent à une seule année.",
-          "Ces données locales sont une maquette pédagogique originale.",
-          "Les autres opérations en capital sont nulles dans cette maquette.",
+          "Ces données locales sont fictives.",
+          "Les autres opérations en capital sont nulles dans ce cas fictif.",
           "Aucun montant d’emprunt ni de financement extérieur n’est encore décidé.",
           "La présente étude vise à établir des soldes et non à juger la rentabilité des projets."
         ]
@@ -5071,7 +5138,7 @@ Lessons009[8] = {
       },
       {
         "id": "Q4",
-        "prompt": "Dans un développement structuré en AEI, explique pourquoi les situations de financement différentes des agents peuvent permettre la réalisation des projets économiques. Appuie-toi sur les documents et nuance ta conclusion.",
+        "prompt": "Dans un développement structuré en trois étapes (AEI : Affirmer, Expliquer, Illustrer), explique pourquoi les situations de financement différentes des agents peuvent permettre la réalisation des projets économiques. Appuie-toi sur les documents et nuance ta conclusion.",
         "points": 6,
         "answer": "Affirmer : les agents qui présentent des capacités de financement peuvent contribuer à couvrir une partie des besoins des autres et ainsi faciliter leurs projets.\nExpliquer : l’épargne dépasse parfois l’investissement ; pour d’autres agents, c’est l’investissement qui dépasse l’épargne. La mise en relation de ces situations permet de mobiliser des ressources supplémentaires, sans garantir que tout projet sera couvert ou rentable.\nIllustrer : dans ce dossier fictif, la société dispose de 12 000 € de capacité, tandis que la commune et le ménage totalisent 81 500 € de besoins. Cette capacité peut contribuer à couvrir les besoins, mais ne suffit pas à elle seule : l’écart atteint 69 500 € pour ces trois agents, sans préjuger de l’économie entière. Toute autre illustration correcte issue du dossier et une nuance cohérente sont acceptées.",
         "criteria": [
@@ -5159,7 +5226,7 @@ Lessons009[8] = {
       {
         "group": "D1, D2, D3",
         "id": "Q4",
-        "prompt": "Dans un développement structuré en AEI, explique pourquoi les situations de financement différentes des agents peuvent permettre la réalisation des projets économiques. Appuie-toi sur les documents et nuance ta conclusion.",
+        "prompt": "Dans un développement structuré en trois étapes (AEI : Affirmer, Expliquer, Illustrer), explique pourquoi les situations de financement différentes des agents peuvent permettre la réalisation des projets économiques. Appuie-toi sur les documents et nuance ta conclusion.",
         "points": 6
       }
     ],
